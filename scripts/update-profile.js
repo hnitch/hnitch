@@ -1319,6 +1319,7 @@ async function editTags(edit) {
     || new Set(next).size !== next.length || next.some(label => typeof label !== "string"
       || !label.trim() || label.trim() !== label || label.length > 58 || /[\x00-\x1f\x7f]/.test(label))
     || next.join("").length > 60) throw Error("Invalid tag text.");
+  if (JSON.stringify(next) === JSON.stringify(labels)) return;
   const overrides = await readOverrides();
   overrides[edit.key] = next;
   await fs.writeFile(manualTagsFile, JSON.stringify(overrides,null,2)+"\n");
