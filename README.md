@@ -3,7 +3,7 @@
   <br/><br/>
   <img src="https://hnitch-discord-card.haarshaan.workers.dev/visitors.svg?v=2" height="28" alt="visitors" />
   <!-- READING-BADGE:START -->
-  <img src="./assets/activity/reading-status.svg?v=f8e1138ac2" height="28" alt="currently reading , probably" />
+  <img src="./assets/activity/reading-status.svg?v=971e4e93b3" height="28" alt="between books , allegedly" />
   <!-- READING-BADGE:END -->
 </div>
 
@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-11-29T10:50:37.090Z" format="relative" format-style="long" title="2026-11-29T10:50:37.090Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-11-29T10:50:37.271Z" format="relative" format-style="long" title="2026-11-29T10:50:37.271Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-11-29T11:00:38.325Z" format="relative" format-style="long" title="2026-11-29T11:00:38.325Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-11-29T11:00:38.484Z" format="relative" format-style="long" title="2026-11-29T11:00:38.484Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,15 +34,15 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/book/show/243250179-scorpion-deep"><img src="./assets/activity/goodreads-current.svg?v=db68075558" width="100%" alt="currently reading Scorpion Deep" /></a>
+<a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/activity/goodreads-current.svg?v=728df2620d" width="100%" alt="not reading anything , rn" /></a>
 
-<a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=28daee7f0d" width="100%" alt="Read: Steelborn" /></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=1af6a004de" width="100%" alt="Read: Scorpion Deep" /></a>
 
-<a href="https://www.goodreads.com/review/show/9018606082"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=5368a052b7" width="100%" alt="Read: Reap &amp; Sow" /></a>
+<a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=28daee7f0d" width="100%" alt="Read: Steelborn" /></a>
 
-<a href="https://www.goodreads.com/review/show/8950713330"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=a5382a3101" width="100%" alt="Read: Under the Iron Sky" /></a>
+<a href="https://www.goodreads.com/review/show/9018606082"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=5368a052b7" width="100%" alt="Read: Reap &amp; Sow" /></a>
 
-<a href="https://www.goodreads.com/review/show/8886771684"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=47a470504c" width="100%" alt="Read: Victorious" /></a>
+<a href="https://www.goodreads.com/review/show/8950713330"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=a5382a3101" width="100%" alt="Read: Under the Iron Sky" /></a>
 <!-- GOODREADS-FEED:END -->
 
 <br/>
