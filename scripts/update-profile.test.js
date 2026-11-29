@@ -391,6 +391,7 @@ test("cached rendering keeps both timestamps and the compact strip without incre
   await fs.writeFile(path.join(root, "data/activity.json"), data);
   await fs.copyFile(new URL("README.md", repo), path.join(root, "README.md"));
   await fs.copyFile(new URL("data/book-notes.json", repo), path.join(root, "data/book-notes.json"));
+  await fs.copyFile(new URL("data/manual-book-tags.json", repo), path.join(root, "data/manual-book-tags.json"));
   execFileSync(process.execPath, [fileURLToPath(new URL("update-profile.js", import.meta.url)), "--render-cached"], { cwd: root });
   assert.equal(await fs.readFile(path.join(root, "data/activity.json"), "utf8"), data);
   const readme = await fs.readFile(path.join(root, "README.md"), "utf8");
@@ -566,4 +567,29 @@ test("Apple Music visibility survives refreshes while the preview stays renderab
   assert.match(shown, /last played New song by Artist/);
   assert.match(shown, /stalk\.svg/);
   assert.doesNotMatch(shown, /music widget hidden/);
+});
+
+test("manual tag edits preserve RTC, survive a rerender, and expire with the source review", async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(),"profile-tags-"));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  const repo = new URL("../",import.meta.url);
+  for(const file of ["data","assets","README.md"])await fs.cp(new URL(file,repo),path.join(dir,file),{recursive:true});
+  const file=path.join(dir,"data/activity.json");
+  const snapshot=JSON.parse(await fs.readFile(file));
+  snapshot.goodreads.recent[0].review="still deciding… rtc";
+  await fs.writeFile(file,JSON.stringify(snapshot));
+  const run=(mode,edit)=>execFileSync(process.execPath,[fileURLToPath(new URL("update-profile.js",import.meta.url)),mode],{
+    cwd:dir,stdio:"pipe",env:{...process.env,REVIEW_TAG_EDIT:JSON.stringify(edit)}});
+  const editor=async()=>JSON.parse(await fs.readFile(path.join(dir,"assets/activity/review-tags.json")));
+  run("--render-cached");
+  const [book]=await editor();
+  const edit={key:book.key,before:book.labels,labels:["undecided for now"]};
+  run("--edit-tags",edit);run("--render-cached");
+  assert.deepEqual((await editor())[0].labels,edit.labels);
+  assert.match(await fs.readFile(path.join(dir,"assets/activity/goodreads-1.svg"),"utf8"),/>rtc<\/text>/);
+  assert.throws(()=>run("--edit-tags",edit));
+  snapshot.goodreads.recent[0].review="the ending won me over";
+  await fs.writeFile(file,JSON.stringify(snapshot));run("--render-cached");
+  assert.deepEqual((await editor())[0].labels,["the ending won me over"]);
+  assert.throws(()=>run("--edit-tags",edit));
 });

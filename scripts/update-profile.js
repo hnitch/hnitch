@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
 import { goodreadsReview, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
 import fs from "node:fs/promises";
@@ -9,7 +10,7 @@ import { parseStringPromise } from "xml2js";
 import { ratingMood } from "./rating-colors.js";
 import { progressForCurrentBook, applyBookEditions, applySavedProgress } from "./reading-progress.js";
 
-import { bookNotes, applyBookNotes } from "./book-notes.js";
+import { bookNoteKey, bookNotes, applyBookNotes } from "./book-notes.js";
 
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, "assets", "activity");
@@ -741,6 +742,19 @@ function ratingPillBackground(width, background, perfect) {
   <rect ${shape} fill="url(#perfect-rating-sheen)" fill-opacity=".9" stroke="#9bf4dc" stroke-opacity=".58"/>`;
 }
 
+function reviewChips(book) {
+  const {review} = goodreadsReview(book.review);
+  // Some readers leave a first impression followed by a separate RTC sign-off.
+  // Keep the complete source review as the key for any later verified notes.
+  const signoff = review.match(/(?:[.!?…;,—–\-]+\s*|\n+\s*|\s+(?=r[.\s]*t[.\s]*c\b))(?:r[.\s]*t[.\s]*c|review\s+(?:to\s+come|pending|coming\s+soon))(?:[\s\p{P}]|\p{RGI_Emoji})*$/iv);
+  const reaction = (signoff ? review.slice(0, signoff.index) : review).trim();
+  const shortReaction = reaction && [...reaction].length <= 58;
+  const compactReaction = reaction.replace(/^(not sure how i feel) about (?:this one|this book|it)[.!…]*$/i, "$1");
+  const manual = book.manualTags?.key === bookNoteKey(book) && book.manualTags.labels;
+  const labels = manual || (shortReaction ? [compactReaction] : bookNotes(book).slice(0, signoff ? 2 : 3));
+  return { labels, signoff: Boolean(signoff) };
+}
+
 export function renderBookTile(book, artwork, index) {
   const facts = [book.pages && `${book.pages}p`, book.readAt && `read ${monthYear(book.readAt)}`].filter(Boolean).join(" · ");
   const publication = publicationLabel(book.published);
@@ -759,14 +773,8 @@ export function renderBookTile(book, artwork, index) {
   const ratingMarkup = rating > 0
     ? ratingIcons(rating, mood.color) + (ratingNumber ? `<text x="286" y="205" fill="${mood.color}" font-size="14" font-weight="800" text-anchor="start">${ratingNumber}</text>` : "")
     : `<text x="${164 + ratingWidth / 2}" y="205" fill="${mood.color}" font-size="16" font-weight="800" text-anchor="middle">${ratingText}</text>`;
-  // Some readers leave a first impression followed by a separate RTC sign-off.
-  // Keep the complete source review as the key for any later verified notes.
-  const signoff = review.match(/(?:[.!?…;,—–\-]+\s*|\n+\s*|\s+(?=r[.\s]*t[.\s]*c\b))(?:r[.\s]*t[.\s]*c|review\s+(?:to\s+come|pending|coming\s+soon))(?:[\s\p{P}]|\p{RGI_Emoji})*$/iv);
-  const reaction = (signoff ? review.slice(0, signoff.index) : review).trim();
-  const shortReaction = reaction && [...reaction].length <= 58;
-  const compactReaction = reaction.replace(/^(not sure how i feel) about (?:this one|this book|it)[.!…]*$/i, "$1");
-  const moods = shortReaction ? [compactReaction] : bookNotes(book).slice(0, signoff ? 2 : 3);
-  if (signoff) moods.push("rtc");
+  const { labels, signoff } = reviewChips(book);
+  const moods = signoff ? [...labels, "rtc"] : labels;
   let chipX = 164 + ratingWidth + 29;
   const chipColors = [
     { fill: "#332b4a", text: "#dccdff" },
@@ -1223,6 +1231,11 @@ async function updateReadme(data, updatedAt, now) {
   readme = replaceSection(readme, "PROFILE-FRESHNESS", freshnessMarkup(updatedAt, data.feedChecks, now));
   readme = replaceSection(readme, "READING-BADGE", `<img src="./assets/activity/reading-status.svg?v=${assetVersion(readingBadgeLabel(data.goodreads.current))}" height="28" alt="${readingBadgeLabel(data.goodreads.current)}" />`);
   await fs.writeFile(path.join(OUTPUT_DIR, "reading-status.svg"), renderReadingBadge(data.goodreads.current));
+  const editor = data.goodreads.recent.map((book,index) => ({
+    title:book.title, index, key:bookNoteKey(book), editable:Boolean(goodreadsReview(book.review).review),
+    ...reviewChips(book),
+  }));
+  await fs.writeFile(path.join(OUTPUT_DIR,"review-tags.json"),JSON.stringify(editor,null,2)+"\n");
   await fs.writeFile(README_FILE, readme);
 }
 
@@ -1254,6 +1267,62 @@ async function readBookEditions() {
 async function readBookNotes() {
   try { return JSON.parse(await fs.readFile(path.join(ROOT, "data/book-notes.json"), "utf8")); }
   catch (error) { if (error.code === "ENOENT") return {}; throw error; }
+}
+
+const manualTagsFile = path.join(ROOT, "data/manual-book-tags.json");
+async function readOverrides() {
+  try { return JSON.parse(await fs.readFile(manualTagsFile, "utf8")); }
+  catch (error) { if (error.code !== "ENOENT") throw error; return {}; }
+}
+
+async function applyOverrides(books) {
+  const overrides = await readOverrides();
+  for (const book of books.recent) {
+    delete book.manualTags;
+    const key = bookNoteKey(book);
+    if (overrides[key]) book.manualTags = {key, labels: overrides[key]};
+  }
+}
+
+async function checkMusicOnly() {
+  const snapshot = await readPrevious();
+  const previous = snapshot.appleMusic;
+  const result = await readSource("appleMusic", () => readAppleMusic(previous), snapshot);
+  const now = new Date();
+  const checks = recordFeedChecks(snapshot.feedChecks, {appleMusic:result}, now);
+  const check = checks.sources.appleMusic;
+  snapshot.feedChecks ??= {sources:{}};
+  snapshot.feedChecks.sources.appleMusic = check;
+  if (result.fresh) {
+    snapshot.appleMusic = result.data;
+    if (check.status === "ok") check.changed = !isDeepStrictEqual(previous,result.data);
+    if (!isDeepStrictEqual(previous,result.data)) snapshot.updatedAt = now.toISOString();
+    const same = previous.title === result.data.title && previous.artist === result.data.artist;
+    const art = result.artworkData || (same && await readEmbeddedImage("apple-music.svg"));
+    await fs.writeFile(path.join(OUTPUT_DIR,"apple-music.svg"),renderAppleMusic(result.data,art));
+  }
+  const track = music => music?.source === "unavailable" ? "" : [music?.title,music?.artist].filter(Boolean).join(" by ");
+  snapshot.feedChecks.musicRequest = {id:process.env.GITHUB_RUN_ID,status:check.status,at:now.toISOString(),
+    before:track(previous),after:track(snapshot.appleMusic)};
+  await fs.writeFile(DATA_FILE,JSON.stringify(snapshot,null,2)+"\n");
+  await updateReadme(snapshot,snapshot.updatedAt,now);
+}
+
+async function editTags(edit) {
+  const snapshot = await readPrevious();
+  const book = snapshot.goodreads.recent.find(item => bookNoteKey(item) === edit.key);
+  if (!book?.review?.trim()) throw Error("This review has changed. Reload its preview.");
+  const {labels,signoff} = reviewChips(book);
+  if (JSON.stringify(labels) !== JSON.stringify(edit.before)) throw Error("Tags changed since this preview.");
+  const next = edit.labels;
+  if (!Array.isArray(next) || !next.length || next.length > (signoff ? 2 : 3)
+    || new Set(next).size !== next.length || next.some(label => typeof label !== "string"
+      || !label.trim() || label.trim() !== label || label.length > 58 || /[\x00-\x1f\x7f]/.test(label))
+    || next.join("").length > 60) throw Error("Invalid tag text.");
+  const overrides = await readOverrides();
+  overrides[edit.key] = next;
+  await fs.writeFile(manualTagsFile, JSON.stringify(overrides,null,2)+"\n");
+  await renderCached();
 }
 
 async function main() {
@@ -1321,6 +1390,7 @@ async function main() {
   applySavedProgress(current.goodreads, savedReadingProgress);
   applyBookEditions(current.goodreads, editions);
   applyBookNotes(current.goodreads, await readBookNotes());
+  await applyOverrides(current.goodreads);
   const cachedGoodreadsArtwork = {
     current: previous.goodreads?.current?.bookId === current.goodreads?.current?.bookId
       ? cachedGoodreadsCurrentArtwork
@@ -1360,6 +1430,12 @@ async function main() {
     goodreads: goodreadsResult, letterboxd: letterboxdResult,
     appleMusic: appleMusicResult, instagram: instagramResult,
   }, new Date());
+  if (previous.feedChecks?.musicRequest) feedChecks.musicRequest = previous.feedChecks.musicRequest;
+  for (const [source,check] of Object.entries(feedChecks.sources)) {
+    if (check.status === "ok") check.changed = source === "instagram"
+      ? current.instagram?.avatarHash !== previous.instagram?.avatarHash || current.instagram?.username !== previous.instagram?.username
+      : !isDeepStrictEqual(previous[source],current[source]);
+  }
   const metadataChecks = {
     goodreads: goodreadsResult.metadataChecks ?? previous.metadataChecks?.goodreads ?? {},
     letterboxd: letterboxdResult.metadataChecks ?? previous.metadataChecks?.letterboxd ?? {},
@@ -1377,6 +1453,7 @@ async function renderCached() {
   const beforeEditions = JSON.stringify(snapshot);
   applyBookEditions(snapshot.goodreads, await readBookEditions());
   applyBookNotes(snapshot.goodreads, await readBookNotes());
+  await applyOverrides(snapshot.goodreads);
   if (!snapshot.goodreads || !snapshot.letterboxd || !snapshot.appleMusic || !snapshot.instagram) {
     throw new Error("Cannot render cached cards: data/activity.json is incomplete");
   }
@@ -1403,7 +1480,7 @@ async function renderCached() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  (process.argv[2] === "--music-visibility" ? setMusicVisibility(process.argv[3]) : process.argv.includes("--render-cached") ? renderCached() : main()).catch((error) => {
+  (process.argv[2] === "--check-music" ? checkMusicOnly() : process.argv[2] === "--edit-tags" ? editTags(JSON.parse(process.env.REVIEW_TAG_EDIT)) : process.argv[2] === "--music-visibility" ? setMusicVisibility(process.argv[3]) : process.argv.includes("--render-cached") ? renderCached() : main()).catch((error) => {
     console.error(error);
     process.exitCode = 1;
   });
