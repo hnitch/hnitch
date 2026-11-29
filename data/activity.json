@@ -193,8 +193,8 @@
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-29T01:05:38.691Z",
-        "lastSuccessAt": "2026-11-29T01:05:38.691Z",
+        "checkedAt": "2026-11-29T01:06:07.980Z",
+        "lastSuccessAt": "2026-11-29T01:06:07.980Z",
         "changed": false
       },
       "instagram": {
@@ -202,6 +202,13 @@
         "checkedAt": "2026-11-29T00:35:58.250Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
+    },
+    "musicRequest": {
+      "id": "46209519089",
+      "status": "ok",
+      "at": "2026-11-29T01:06:07.980Z",
+      "before": "Blink by Corbyn Besson & TZUYU",
+      "after": "Blink by Corbyn Besson & TZUYU"
     }
   },
   "metadataChecks": {
