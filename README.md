@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-11-28T17:20:37.179Z" format="relative" format-style="long" title="2026-11-28T17:20:37.179Z">6 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-11-29T00:15:42.210Z" format="relative" format-style="long" title="2026-11-29T00:15:42.210Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-11-29T00:25:40.447Z" format="relative" format-style="long" title="2026-11-29T00:25:40.447Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-11-29T00:25:40.633Z" format="relative" format-style="long" title="2026-11-29T00:25:40.633Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/book/show/243250179-scorpion-deep"><img src="./assets/activity/goodreads-current.svg?v=3c9037a70f" width="100%" alt="currently reading Scorpion Deep" /></a>
+<a href="https://www.goodreads.com/book/show/243250179-scorpion-deep"><img src="./assets/activity/goodreads-current.svg?v=db68075558" width="100%" alt="currently reading Scorpion Deep" /></a>
 
 <a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=28daee7f0d" width="100%" alt="Read: Steelborn" /></a>
 
