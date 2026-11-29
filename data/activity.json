@@ -136,13 +136,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "TNT",
+    "artist": "CORTIS",
+    "album": "GREENGREEN - EP",
+    "link": "https://music.apple.com/us/album/tnt/1887671065?i=1887671066&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -152,27 +152,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-11-29T18:40:31.862Z"
   },
-  "updatedAt": "2026-11-29T23:20:45.840Z",
-  "lastSignalRenderAt": "2026-11-29T23:20:45.840Z",
+  "updatedAt": "2026-11-29T23:26:05.932Z",
+  "lastSignalRenderAt": "2026-11-29T23:26:05.932Z",
   "feedChecks": {
-    "checkedAt": "2026-11-29T23:20:45.906Z",
+    "checkedAt": "2026-11-29T23:26:06.278Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-29T23:20:45.906Z",
-        "lastSuccessAt": "2026-11-29T23:20:45.906Z",
+        "checkedAt": "2026-11-29T23:26:06.278Z",
+        "lastSuccessAt": "2026-11-29T23:26:06.278Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-29T23:20:45.906Z",
-        "lastSuccessAt": "2026-11-29T23:20:45.906Z",
+        "checkedAt": "2026-11-29T23:26:06.278Z",
+        "lastSuccessAt": "2026-11-29T23:26:06.278Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-11-29T23:20:45.906Z",
-        "lastSuccessAt": "2026-11-29T23:10:39.035Z"
+        "status": "ok",
+        "checkedAt": "2026-11-29T23:26:06.278Z",
+        "lastSuccessAt": "2026-11-29T23:26:06.278Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
