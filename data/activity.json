@@ -172,31 +172,31 @@
     "username": "hnitch",
     "avatarHash": "bc623f7b849a",
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-11-28T18:30:27.858Z"
+    "lastAttemptAt": "2026-11-29T00:35:27.167Z"
   },
   "updatedAt": "2026-11-29T00:25:40.447Z",
   "lastSignalRenderAt": "2026-11-29T00:25:40.447Z",
   "feedChecks": {
-    "checkedAt": "2026-11-29T00:25:40.633Z",
+    "checkedAt": "2026-11-29T00:35:58.250Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-29T00:25:40.633Z",
-        "lastSuccessAt": "2026-11-29T00:25:40.633Z"
+        "checkedAt": "2026-11-29T00:35:58.250Z",
+        "lastSuccessAt": "2026-11-29T00:35:58.250Z"
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-29T00:25:40.633Z",
-        "lastSuccessAt": "2026-11-29T00:25:40.633Z"
+        "checkedAt": "2026-11-29T00:35:58.250Z",
+        "lastSuccessAt": "2026-11-29T00:35:58.250Z"
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-29T00:25:40.633Z",
-        "lastSuccessAt": "2026-11-29T00:25:40.633Z"
+        "checkedAt": "2026-11-29T00:35:58.250Z",
+        "lastSuccessAt": "2026-11-29T00:35:58.250Z"
       },
       "instagram": {
         "status": "delayed",
-        "checkedAt": "2026-11-28T18:30:53.667Z",
+        "checkedAt": "2026-11-29T00:35:58.250Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     }
