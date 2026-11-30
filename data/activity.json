@@ -150,10 +150,10 @@
     ]
   },
   "appleMusic": {
-    "title": "My Moon My Man",
-    "artist": "FINNEAS",
-    "album": "My Moon My Man - Single",
-    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
+    "title": "american jesus",
+    "artist": "Nessa Barrett",
+    "album": "american jesus - Single",
+    "link": "https://music.apple.com/us/album/american-jesus/1680487231?i=1680487569&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -166,28 +166,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-11-30T00:45:36.473Z"
   },
-  "updatedAt": "2026-11-30T04:24:17.288Z",
-  "lastSignalRenderAt": "2026-11-30T04:24:17.288Z",
+  "updatedAt": "2026-11-30T04:40:40.751Z",
+  "lastSignalRenderAt": "2026-11-30T04:40:40.751Z",
   "feedChecks": {
-    "checkedAt": "2026-11-30T04:30:38.454Z",
+    "checkedAt": "2026-11-30T04:40:40.946Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-30T04:30:38.454Z",
-        "lastSuccessAt": "2026-11-30T04:30:38.454Z",
+        "checkedAt": "2026-11-30T04:40:40.946Z",
+        "lastSuccessAt": "2026-11-30T04:40:40.946Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-30T04:30:38.454Z",
-        "lastSuccessAt": "2026-11-30T04:30:38.454Z",
+        "checkedAt": "2026-11-30T04:40:40.946Z",
+        "lastSuccessAt": "2026-11-30T04:40:40.946Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-30T04:30:38.454Z",
-        "lastSuccessAt": "2026-11-30T04:30:38.454Z",
-        "changed": false
+        "checkedAt": "2026-11-30T04:40:40.946Z",
+        "lastSuccessAt": "2026-11-30T04:40:40.946Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
