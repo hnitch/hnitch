@@ -18,7 +18,7 @@
 </div>
 
 <!-- SOCIAL-DIRECTORY:START -->
-<img src="./assets/stalk-no-music.svg" width="100%" alt="Social directory: books, films and presence" />
+<img src="./assets/stalk.svg" width="100%" alt="Social directory: books, films, music and presence" />
 <!-- SOCIAL-DIRECTORY:END -->
 
 <div align="center">
@@ -62,7 +62,9 @@
 <!-- LETTERBOXD-FEED:END -->
 
 <!-- APPLE-MUSIC-FEED:START -->
-<!-- music widget hidden -->
+<br/>
+
+<a href="https://music.apple.com/us/album/exile-feat-bon-iver-the-long-pond-studio-sessions/1541905871?i=1541907047&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=499e7205dd" width="100%" alt="last played exile (feat. Bon Iver) [the long pond studio sessions] by Taylor Swift" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
