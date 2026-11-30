@@ -150,10 +150,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Picture You",
-    "artist": "Chappell Roan",
-    "album": "The Rise and Fall of a Midwest Princess",
-    "link": "https://music.apple.com/us/album/picture-you/1698723205?i=1698723324&uo=4",
+    "title": "My Moon My Man",
+    "artist": "FINNEAS",
+    "album": "My Moon My Man - Single",
+    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -166,27 +166,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-11-30T06:50:32.749Z"
   },
-  "updatedAt": "2026-11-30T09:50:38.028Z",
-  "lastSignalRenderAt": "2026-11-30T09:50:38.028Z",
+  "updatedAt": "2026-11-30T10:00:40.665Z",
+  "lastSignalRenderAt": "2026-11-30T10:00:40.665Z",
   "feedChecks": {
-    "checkedAt": "2026-11-30T09:50:38.166Z",
+    "checkedAt": "2026-11-30T10:00:40.951Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-30T09:50:38.166Z",
-        "lastSuccessAt": "2026-11-30T09:50:38.166Z",
+        "checkedAt": "2026-11-30T10:00:40.951Z",
+        "lastSuccessAt": "2026-11-30T10:00:40.951Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-30T09:50:38.166Z",
-        "lastSuccessAt": "2026-11-30T09:50:38.166Z",
+        "checkedAt": "2026-11-30T10:00:40.951Z",
+        "lastSuccessAt": "2026-11-30T10:00:40.951Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-30T09:50:38.166Z",
-        "lastSuccessAt": "2026-11-30T09:50:38.166Z",
+        "checkedAt": "2026-11-30T10:00:40.951Z",
+        "lastSuccessAt": "2026-11-30T10:00:40.951Z",
         "changed": true
       },
       "instagram": {
