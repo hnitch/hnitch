@@ -17,6 +17,22 @@
     },
     "recent": [
       {
+        "bookId": "243250179",
+        "title": "Scorpion Deep",
+        "author": "C.G. Drews",
+        "link": "https://www.goodreads.com/review/show/8092370794",
+        "rating": 5,
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762011897i/243250179.jpg",
+        "pages": 352,
+        "averageRating": 4.37,
+        "published": "2026-10-27",
+        "dateAdded": "",
+        "readAt": "November 29, 2026 03:00",
+        "review": "YUP RIGHT HERE THIS IS THE BEST ONE !!! RTC",
+        "readingSessionId": "ea5b85b7-1280-4727-8d78-6f6b4a1dd5e2",
+        "ratingSource": "public-stars"
+      },
+      {
         "bookId": "257119361",
         "title": "Steelborn",
         "author": "Taylor J. LaRue",
@@ -46,22 +62,6 @@
             "ending had potential"
           ]
         }
-      },
-      {
-        "bookId": "243250179",
-        "title": "Scorpion Deep",
-        "author": "C.G. Drews",
-        "link": "https://www.goodreads.com/review/show/8092370794",
-        "rating": 5,
-        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762011897i/243250179.jpg",
-        "pages": 352,
-        "averageRating": 4.37,
-        "published": "2026-10-27",
-        "dateAdded": "",
-        "readAt": "November 29, 2026 03:00",
-        "review": "YUP RIGHT HERE THIS IS THE BEST ONE !!! RTC",
-        "readingSessionId": "ea5b85b7-1280-4727-8d78-6f6b4a1dd5e2",
-        "ratingSource": "public-stars"
       },
       {
         "bookId": "263425266",
@@ -111,6 +111,14 @@
             "that ending"
           ]
         }
+      }
+    ],
+    "earlier": [
+      {
+        "bookId": "259986702",
+        "title": "Victorious",
+        "readAt": "November 08, 2026 19:57",
+        "key": "bd52310806395dbeba5ab303ff7c16948eea8b98a0019015f9b36bf8fd8d8ad1"
       }
     ]
   },

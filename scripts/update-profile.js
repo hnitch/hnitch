@@ -1,3 +1,4 @@
+import {finishedShelf} from './finished-books.js';
 import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
 import { goodreadsReview, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
@@ -31,7 +32,7 @@ const FILM_RELEASE_REFRESH_MS = 24 * 60 * 60_000;
 const SOURCES = {
   goodreads: {
     current: "https://www.goodreads.com/review/list_rss/178629903?shelf=currently-reading",
-    read: "https://www.goodreads.com/review/list_rss/178629903?shelf=read",
+    read: "https://www.goodreads.com/review/list_rss/178629903?shelf=read&sort=date_read&order=d",
     progress: "https://www.goodreads.com/user_status/list/178629903?format=rss",
   },
   letterboxd: "https://letterboxd.com/hnitch/rss/",
@@ -213,7 +214,7 @@ async function findCurrentProgress(statusFeed, current) {
   return null;
 }
 
-export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText) {
+export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText, previous) {
   const readFeedText = url => {
     if (!reviewRun) return fetchFeed(url);
     const freshUrl = new URL(url);
@@ -237,7 +238,7 @@ export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText) {
   if (current) current.progress = await findCurrentProgress(progressFeed, current);
   return {
     current,
-    recent: readItems.slice(0, 4).map(normaliseBook),
+    ...finishedShelf(readItems.map(normaliseBook),previous,current?.bookId),
   };
 }
 
@@ -1241,6 +1242,9 @@ async function updateReadme(data, updatedAt, now) {
     title:book.title, index, key:bookNoteKey(book), editable:Boolean(goodreadsReview(book.review).review),
     ...reviewChips(book),
   }));
+  for (const book of data.goodreads.earlier || []) {
+    editor.push({title:book.title,key:book.key,offProfile:true,editable:false,labels:[]});
+  }
   await fs.writeFile(path.join(OUTPUT_DIR,"review-tags.json"),JSON.stringify(editor,null,2)+"\n");
   await fs.writeFile(README_FILE, readme);
 }
@@ -1377,7 +1381,7 @@ async function main() {
       };
       let books;
       try {
-        books = await readGoodreadsRss(reviewRun);
+        books = await readGoodreadsRss(reviewRun, fetchText, previous.goodreads);
         readShelfFetched = true;
       }
       catch (error) {
@@ -1415,11 +1419,7 @@ async function main() {
     current: previous.goodreads?.current?.bookId === current.goodreads?.current?.bookId
       ? cachedGoodreadsCurrentArtwork
       : null,
-    recent: current.goodreads.recent.map((book, index) => (
-      previous.goodreads?.recent?.[index]?.bookId === book.bookId
-        ? cachedGoodreadsRecentArtwork[index]
-        : null
-    )),
+    recent: current.goodreads.recent.map(book => cachedGoodreadsRecentArtwork[previous.goodreads?.recent?.findIndex(old => old.bookId === book.bookId)] || null),
   };
   const now = new Date();
   const changed = dataChanged(previous, current);
@@ -1452,7 +1452,12 @@ async function main() {
   }, new Date());
   if (reviewRun) {
     // RSS confirms the shelf; partial public updates confirm individual review bodies.
+    const knownEarlier = new Map((previous.goodreads?.earlier || []).map(b=>[b.bookId,b.key]));
+    const offProfileEdits = (current.goodreads.earlier || []).filter(b=>
+      (knownEarlier.has(b.bookId) && knownEarlier.get(b.bookId)!==b.key)
+      || (!readShelfFetched && observedReviews.has(b.key) && !knownEarlier.has(b.bookId)));
     feedChecks.reviewRequest = {
+      offProfileEdits: offProfileEdits.map(b=>b.title),
       id: reviewRun,
       confirmed: readShelfFetched && goodreadsResult.fresh,
       observedReviews: goodreadsResult.fresh ? [...observedReviews] : [],
@@ -1480,6 +1485,10 @@ async function main() {
 async function renderCached() {
   const snapshot = await readPrevious();
   const beforeEditions = JSON.stringify(snapshot);
+  const oldSlots = new Map(snapshot.goodreads.recent.map((book,index)=>[book.bookId,index]));
+  const finished=finishedShelf(snapshot.goodreads.recent,snapshot.goodreads,snapshot.goodreads.current?.bookId);
+  if(!finished.earlier)delete snapshot.goodreads.earlier;
+  Object.assign(snapshot.goodreads,finished);
   applyBookEditions(snapshot.goodreads, await readBookEditions());
   applyBookNotes(snapshot.goodreads, await readBookNotes());
   await applyOverrides(snapshot.goodreads);
@@ -1494,7 +1503,7 @@ async function renderCached() {
   ];
   for (const [index, book] of snapshot.goodreads.recent.entries()) {
     const filename = `goodreads-${index + 1}.svg`;
-    cards.push([filename, renderBookTile(book, await imageFrom(filename), index)]);
+    cards.push([filename, renderBookTile(book, await imageFrom(`goodreads-${oldSlots.get(book.bookId)+1}.svg`), index)]);
   }
   for (const [index, film] of snapshot.letterboxd.recent.entries()) {
     const filename = `letterboxd-${index + 1}.svg`;

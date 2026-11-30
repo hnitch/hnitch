@@ -1,3 +1,4 @@
+import {finishedShelf} from './finished-books.js';
 import {randomUUID} from "node:crypto";
 import {load} from 'cheerio';
 import {bookNoteKey} from './book-notes.js';
@@ -65,9 +66,21 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
    current.readingSessionId=randomUUID();
   }
  }
+ const archived=new Map((previous?.earlier||[]).map(b=>[b.bookId,b]));
+ const started=new Map();
+ const firstRating=new Map();
+ // Activity can contain several versions of the same review, newest first.
+ updates('tr.update').each((_,el)=>{
+  const row=updates(el),action=row.find('.updateAction').first();
+  if(!action.find('a[href*="/user/show/178629903"]').length)return;
+  const id=row.find('.bookTitle').attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
+  const date=row.attr('data-timestamp');
+  if(!id||!Number.isFinite(Date.parse(date)))return;
+  if(/^haarshaan\s+started reading/.test(action.text().trim()))started.set(id,date);
+  if(/^haarshaan\s+rated a book/.test(action.text().trim()))firstRating.set(id,date);
+ });
  const recent=[];
  updates('tr.update').each((_,el)=>{
-  if(recent.length>=4)return;
   const row=updates(el),action=row.find('.updateAction').first();
   if(!/^haarshaan\s+rated a book/.test(action.text().trim()))return;
   if(!action.find('a[href*="/user/show/178629903"]').length)return;
@@ -88,12 +101,16 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   const reviewId=reviewRow.find('[id^="reviewTextContainer"]').attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1]
    ?? footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
   const { progress, reviewPlaceholder, displayRating, ...metadata } = book;
+  const transitioned=previous?.current?.bookId===id;
+  const ratingDate=firstRating.get(id);
+  const startedBeforeRating=Date.parse(started.get(id))<=Date.parse(ratingDate);
+  const readAt=transitioned ? row.attr('data-timestamp') : book.readAt || archived.get(id)?.readAt || (startedBeforeRating && ratingDate);
   const entry={
    ...metadata,
    ...publicRating(fills, review, book, confirmedRatings[reviewId]),
    ...goodreadsReview(review),
    link: reviewId ? `https://www.goodreads.com/review/show/${reviewId}` : `https://www.goodreads.com/book/show/${id}`,
-   readAt: book.readAt || row.attr('data-timestamp') || '',
+   readAt: readAt || '',
   };
   recent.push(entry);
   // Only the parsed activity row has fresh review evidence. The shelf entries
@@ -102,14 +119,14 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
  });
  if(!recent.length)throw Error('No own reviews found in Goodreads public fallback');
  for(const book of previous?.recent||[])if(!recent.some(b=>b.bookId===book.bookId)&&book.bookId!==current?.bookId)recent.push(book);
- return {current,recent:recent.slice(0,4)};
+ return {current,...finishedShelf(recent,previous,current?.bookId)};
 }
 
 export function fallbackBookIds(profileHtml, updatesHtml) {
  const p=load(profileHtml), u=load(updatesHtml);
  const ids=p('#currentlyReadingReviews .bookTitle').toArray().map(e=>p(e).attr('href')?.match(/\/book\/show\/(\d+)/)?.[1]);
  u('tr.update').each((_,e)=>{const row=u(e),action=row.find('.updateAction').first();if(/^haarshaan\s+rated a book/.test(action.text().trim())&&action.find('a[href*="/user/show/178629903"]').length)ids.push(row.find('.bookTitle').attr('href')?.match(/\/book\/show\/(\d+)/)?.[1]);});
- return [...new Set(ids.filter(Boolean))].slice(0,8);
+ return [...new Set(ids.filter(Boolean))];
 }
 export function parseEdition(html, id) {
  const $ = load(html);
@@ -178,5 +195,5 @@ export async function refreshGoodreadsMetadata(books, previous, readEdition, { c
   return { ...book, ...details };
  };
  const [current, ...recent] = await Promise.all([books.current, ...books.recent].map(refresh));
- return { data: { current, recent }, metadataChecks };
+ return { data: { ...books, current, recent }, metadataChecks };
 }

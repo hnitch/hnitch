@@ -616,3 +616,14 @@ test("manual Goodreads reads bypass caches and compare review text independently
   assert.equal(reviewTextChanged(before,{recent:[{...note,review:"my full review"},other]}),true);
   assert.equal(reviewTextChanged(before,{recent:[{bookId:"1",review:""}]}),true);
 });
+
+test('finished cards rank all candidates before truncation and preserve known dates across edits',async()=>{
+  const {finishedShelf}=await import('./finished-books.js');
+  const book=day=>({bookId:String(day),title:'Book '+day,readAt:`2026-11-${day}`,review:'review'});
+  const old=book(10),latest=book(29),second=book(22),third=book(18),fourth=book(13);
+  const previous=finishedShelf([latest,second,third,fourth,old]);
+  const shelf=finishedShelf([{...old,readAt:'',review:'rewritten'},second,third,fourth,latest],previous);
+  assert.deepEqual(shelf.recent.map(b=>b.bookId),['29','22','18','13']);
+  assert.deepEqual(shelf.earlier.map(b=>b.readAt),['2026-11-10']);
+  assert.equal(shelf.earlier[0].review,undefined);
+});
