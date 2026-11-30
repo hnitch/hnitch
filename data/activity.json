@@ -150,10 +150,10 @@
     ]
   },
   "appleMusic": {
-    "title": "My Moon My Man",
-    "artist": "FINNEAS",
-    "album": "My Moon My Man - Single",
-    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
+    "title": "505",
+    "artist": "Nessa Barrett",
+    "album": "young forever (extended)",
+    "link": "https://music.apple.com/us/album/505/1654311505?i=1654311914&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -166,28 +166,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-11-30T00:45:36.473Z"
   },
-  "updatedAt": "2026-11-30T02:55:39.272Z",
-  "lastSignalRenderAt": "2026-11-30T03:15:46.677Z",
+  "updatedAt": "2026-11-30T03:35:38.783Z",
+  "lastSignalRenderAt": "2026-11-30T03:35:38.783Z",
   "feedChecks": {
-    "checkedAt": "2026-11-30T03:25:45.661Z",
+    "checkedAt": "2026-11-30T03:35:38.948Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-30T03:25:45.661Z",
-        "lastSuccessAt": "2026-11-30T03:25:45.661Z",
+        "checkedAt": "2026-11-30T03:35:38.948Z",
+        "lastSuccessAt": "2026-11-30T03:35:38.948Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-30T03:25:45.661Z",
-        "lastSuccessAt": "2026-11-30T03:25:45.661Z",
+        "checkedAt": "2026-11-30T03:35:38.948Z",
+        "lastSuccessAt": "2026-11-30T03:35:38.948Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-30T03:25:45.661Z",
-        "lastSuccessAt": "2026-11-30T03:25:45.661Z",
-        "changed": false
+        "checkedAt": "2026-11-30T03:35:38.948Z",
+        "lastSuccessAt": "2026-11-30T03:35:38.948Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
