@@ -185,8 +185,8 @@
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-30T14:48:19.564Z",
-        "lastSuccessAt": "2026-11-30T14:48:19.564Z",
+        "checkedAt": "2026-11-30T14:52:36.881Z",
+        "lastSuccessAt": "2026-11-30T14:52:36.881Z",
         "changed": false
       },
       "instagram": {
@@ -207,11 +207,11 @@
       "textChanged": false
     },
     "musicRequest": {
-      "id": "46209780857",
+      "id": "46443757528",
       "status": "ok",
-      "at": "2026-11-29T01:09:07.193Z",
-      "before": "Blink by Corbyn Besson & TZUYU",
-      "after": "Blink by Corbyn Besson & TZUYU"
+      "at": "2026-11-30T14:52:36.881Z",
+      "before": "exile (feat. Bon Iver) [the long pond studio sessions] by Taylor Swift",
+      "after": "exile (feat. Bon Iver) [the long pond studio sessions] by Taylor Swift"
     }
   },
   "metadataChecks": {
