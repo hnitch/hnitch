@@ -136,10 +136,10 @@
     ]
   },
   "appleMusic": {
-    "title": "TNT",
-    "artist": "CORTIS",
-    "album": "GREENGREEN - EP",
-    "link": "https://music.apple.com/us/album/tnt/1887671065?i=1887671066&uo=4",
+    "title": "Blink",
+    "artist": "Corbyn Besson & TZUYU",
+    "album": "Blink - Single",
+    "link": "https://music.apple.com/us/album/blink/1838563413?i=1838563679",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -152,28 +152,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-11-30T00:45:36.473Z"
   },
-  "updatedAt": "2026-11-29T23:26:05.932Z",
-  "lastSignalRenderAt": "2026-11-29T23:45:37.398Z",
+  "updatedAt": "2026-11-30T01:15:38.031Z",
+  "lastSignalRenderAt": "2026-11-30T01:15:38.031Z",
   "feedChecks": {
-    "checkedAt": "2026-11-30T01:05:39.813Z",
+    "checkedAt": "2026-11-30T01:15:38.154Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-11-30T01:05:39.813Z",
-        "lastSuccessAt": "2026-11-30T01:05:39.813Z",
+        "checkedAt": "2026-11-30T01:15:38.154Z",
+        "lastSuccessAt": "2026-11-30T01:15:38.154Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-11-30T01:05:39.813Z",
-        "lastSuccessAt": "2026-11-30T01:05:39.813Z",
+        "checkedAt": "2026-11-30T01:15:38.154Z",
+        "lastSuccessAt": "2026-11-30T01:15:38.154Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-11-30T01:05:39.813Z",
-        "lastSuccessAt": "2026-11-30T01:05:39.813Z",
-        "changed": false
+        "checkedAt": "2026-11-30T01:15:38.154Z",
+        "lastSuccessAt": "2026-11-30T01:15:38.154Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
