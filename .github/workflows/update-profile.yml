@@ -9,7 +9,7 @@ on:
       refresh_origin:
         description: "Refresh source (leave manual when starting an update yourself)"
         type: choice
-        options: [manual, cloud-scheduler]
+        options: [manual, manual-review, cloud-scheduler]
         default: manual
         required: false
       music_visibility:
@@ -96,6 +96,7 @@ jobs:
       - name: Refresh books , films , music , and Instagram
         if: ${{ inputs.music_visibility != 'show' && inputs.music_visibility != 'hide' && inputs.review_tag_edit == '' && !inputs.check_music }}
         env:
+          MANUAL_REVIEW_RUN_ID: ${{ inputs.refresh_origin == 'manual-review' && github.run_id || '' }}
           MUSIC_EVENT_JSON: ${{ toJson(github.event.client_payload) }}
           APPLE_MUSIC_HISTORY_UID: ${{ vars.APPLE_MUSIC_HISTORY_UID }}
         run: npm run update-profile
@@ -107,6 +108,8 @@ jobs:
         run: node scripts/save-reading-progress.js --verify
 
       - name: Commit meaningful changes
+        env:
+          MANUAL_REVIEW: ${{ inputs.refresh_origin == 'manual-review' }}
         run: |
           git add README.md assets/activity data/activity.json data/reading-progress.json data/book-editions.json data/manual-book-tags.json
           if git diff --cached --quiet; then
@@ -116,5 +119,9 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile activity"
+          message="chore: refresh profile activity"
+          if [ "$MANUAL_REVIEW" = "true" ]; then
+            message="chore: refresh Goodreads for manual review $GITHUB_RUN_ID"
+          fi
+          git commit -m "$message"
           bash scripts/push-profile.sh

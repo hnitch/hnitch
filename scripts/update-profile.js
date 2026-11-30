@@ -213,11 +213,17 @@ async function findCurrentProgress(statusFeed, current) {
   return null;
 }
 
-async function readGoodreadsRss() {
+export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText) {
+  const readFeedText = url => {
+    if (!reviewRun) return fetchFeed(url);
+    const freshUrl = new URL(url);
+    freshUrl.searchParams.set("refresh", reviewRun);
+    return fetchFeed(freshUrl.toString(), {bypassCache:true});
+  };
   const [currentXml, readXml, progressXml] = await Promise.all([
-    fetchText(SOURCES.goodreads.current),
-    fetchText(SOURCES.goodreads.read),
-    fetchText(SOURCES.goodreads.progress),
+    readFeedText(SOURCES.goodreads.current),
+    readFeedText(SOURCES.goodreads.read),
+    readFeedText(SOURCES.goodreads.progress),
   ]);
   const [currentFeed, readFeed, progressFeed] = await Promise.all([
     parseStringPromise(currentXml),
@@ -1326,6 +1332,13 @@ async function editTags(edit) {
   await renderCached();
 }
 
+export function reviewTextChanged(previous, current) {
+  const books = shelf => [shelf?.current, ...(shelf?.recent || [])].filter(Boolean);
+  const text = book => book.review || book.reviewPlaceholder || "";
+  const before = new Map(books(previous).map(book => [book.bookId, text(book)]));
+  return books(current).some(book => text(book) !== (before.get(book.bookId) || ""));
+}
+
 async function main() {
   const previous = await readPrevious();
   const editions = await readBookEditions();
@@ -1350,6 +1363,8 @@ async function main() {
     ? Buffer.from(generatedInstagramAvatar.split(",", 2)[1] || "", "base64").length
     : 0;
   const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 ? generatedInstagramAvatar : null;
+  const reviewRun = process.env.MANUAL_REVIEW_RUN_ID;
+  let readShelfFetched = false;
   const [goodreadsResult, letterboxdResult, appleMusicResult, instagramResult] = await Promise.all([
     readSource("goodreads", async () => {
       const editionRequests = new Map();
@@ -1360,7 +1375,10 @@ async function main() {
         return editionRequests.get(id);
       };
       let books;
-      try { books = await readGoodreadsRss(); }
+      try {
+        books = await readGoodreadsRss(reviewRun);
+        readShelfFetched = true;
+      }
       catch (error) {
         console.warn('Goodreads RSS unavailable; checking public profile updates.');
         const [profile, updates] = await Promise.all([
@@ -1431,6 +1449,15 @@ async function main() {
     goodreads: goodreadsResult, letterboxd: letterboxdResult,
     appleMusic: appleMusicResult, instagram: instagramResult,
   }, new Date());
+  if (reviewRun) {
+    // Public-profile fallback can retain earlier review bodies. Only the shelf
+    // response confirms the complete set of currently displayed reviews.
+    feedChecks.reviewRequest = {
+      id: reviewRun,
+      confirmed: readShelfFetched && goodreadsResult.fresh,
+      textChanged: reviewTextChanged(previous.goodreads,current.goodreads),
+    };
+  }
   if (previous.feedChecks?.musicRequest) feedChecks.musicRequest = previous.feedChecks.musicRequest;
   for (const [source,check] of Object.entries(feedChecks.sources)) {
     if (check.status === "ok") check.changed = source === "instagram"

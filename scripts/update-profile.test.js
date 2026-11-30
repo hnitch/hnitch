@@ -593,3 +593,20 @@ test("manual tag edits preserve RTC, survive a rerender, and expire with the sou
   assert.deepEqual((await editor())[0].labels,["the ending won me over"]);
   assert.throws(()=>run("--edit-tags",edit));
 });
+
+test("manual Goodreads reads bypass caches and compare review text independently of shelf order", async () => {
+  const {readGoodreadsRss,reviewTextChanged} = await import("./update-profile.js");
+  const urls=[];
+  await readGoodreadsRss("123", async (url,options)=>{
+    assert.equal(options.bypassCache,true);
+    assert.equal(new URL(url).searchParams.get("refresh"),"123");
+    urls.push(url);
+    return "<rss><channel><title>Goodreads</title></channel></rss>";
+  });
+  assert.equal(urls.length,3);
+  const note={bookId:"1",review:"",reviewPlaceholder:"rtc"},other={bookId:"2",review:"another review"};
+  const before={recent:[note,other]};
+  assert.equal(reviewTextChanged(before,{recent:[other,{...note,rating:5}]}),false);
+  assert.equal(reviewTextChanged(before,{recent:[{...note,review:"my full review"},other]}),true);
+  assert.equal(reviewTextChanged(before,{recent:[{bookId:"1",review:""}]}),true);
+});
