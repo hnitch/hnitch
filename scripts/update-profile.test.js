@@ -447,7 +447,13 @@ test('public Goodreads fallback moves a finished book and preserves full review 
  const previous={current:{bookId:'1',title:'Book',pages:266,review:'',rating:0,progress:{page:134}},recent:[]};
  const profile='<div id="shelves"><a href="?shelf=currently-reading">currently-reading (0)</a></div>';
  const updates=`<table class="newsfeedUpdates"><tr class="update" data-timestamp="October 28, 2026 07:32"><td><div class="updateAction"><a href="/user/show/178629903-haarshaan">haarshaan</a> rated a book ${[10,10,10,10,6].map(n=>`<span class="staticStar p${n}"></span>`).join('')}</div><a class="bookTitle" href="/book/show/1-book">Book</a></td></tr><tr class="update no_border"><td><span id="reviewTextContainer9"><span id="freeTextContainerreview9">short</span><span id="freeTextreview9">Full review<br>with context.</span><a data-text-id="9">more</a></span></td></tr></table>`;
- const result=parsePublicGoodreads(profile,updates,previous);
+ const {bookNoteKey}=await import('./book-notes.js');
+ const observed=new Set();
+ const cached={bookId:'99',title:'Earlier',review:'Cached review'};
+ const result=parsePublicGoodreads(profile,updates,{...previous,recent:[cached]},[],observed);
+ assert.deepEqual([...observed],[bookNoteKey(result.recent[0])]);
+ assert.ok(result.recent.some(book=>book.bookId===cached.bookId));
+ assert.ok(!observed.has(bookNoteKey(cached)));
  assert.equal(result.current,null);assert.equal(result.recent[0].rating,null);
  assert.equal(result.recent[0].ratingSource,"unavailable");
  assert.equal(result.recent[0].displayRating,4.6);

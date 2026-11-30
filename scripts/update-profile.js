@@ -1365,6 +1365,7 @@ async function main() {
   const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 ? generatedInstagramAvatar : null;
   const reviewRun = process.env.MANUAL_REVIEW_RUN_ID;
   let readShelfFetched = false;
+  const observedReviews = new Set();
   const [goodreadsResult, letterboxdResult, appleMusicResult, instagramResult] = await Promise.all([
     readSource("goodreads", async () => {
       const editionRequests = new Map();
@@ -1382,10 +1383,10 @@ async function main() {
       catch (error) {
         console.warn('Goodreads RSS unavailable; checking public profile updates.');
         const [profile, updates] = await Promise.all([
-          fetchText('https://www.goodreads.com/user/show/178629903-haarshaan'),
-          fetchText('https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false'),
+          fetchText('https://www.goodreads.com/user/show/178629903-haarshaan', {bypassCache:Boolean(reviewRun)}),
+          fetchText('https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false', {bypassCache:Boolean(reviewRun)}),
         ]);
-        books = await publicGoodreads(profile, updates, previous.goodreads, readEdition);
+        books = await publicGoodreads(profile, updates, previous.goodreads, readEdition, observedReviews);
       }
       const manuallyLogged = progressForCurrentBook(savedReadingProgress, books.current);
       if (manuallyLogged) books.current.progress = manuallyLogged;
@@ -1450,11 +1451,11 @@ async function main() {
     appleMusic: appleMusicResult, instagram: instagramResult,
   }, new Date());
   if (reviewRun) {
-    // Public-profile fallback can retain earlier review bodies. Only the shelf
-    // response confirms the complete set of currently displayed reviews.
+    // RSS confirms the shelf; partial public updates confirm individual review bodies.
     feedChecks.reviewRequest = {
       id: reviewRun,
       confirmed: readShelfFetched && goodreadsResult.fresh,
+      observedReviews: goodreadsResult.fresh ? [...observedReviews] : [],
       textChanged: reviewTextChanged(previous.goodreads,current.goodreads),
     };
   }

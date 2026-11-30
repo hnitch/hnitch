@@ -1,5 +1,6 @@
 import {randomUUID} from "node:crypto";
 import {load} from 'cheerio';
+import {bookNoteKey} from './book-notes.js';
 import confirmedRatings from '../data/book-ratings.json' with {type:'json'};
 
 export function goodreadsReview(text) {
@@ -44,7 +45,7 @@ function publicRating(fills, review, book, confirmed) {
 
 // The public profile still exposes complete reviews when its RSS routes are unavailable.
 // Only reuse metadata for known editions; missing evidence must never clear a shelf.
-export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = []) {
+export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews) {
  const profile=load(profileHtml), updates=load(updatesHtml);
  const shelf=profile('#shelves a[href*="shelf=currently-reading"]').text();
  const count=Number(shelf.match(/\((\d+)\)/)?.[1] ?? NaN);
@@ -87,13 +88,17 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   const reviewId=reviewRow.find('[id^="reviewTextContainer"]').attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1]
    ?? footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
   const { progress, reviewPlaceholder, displayRating, ...metadata } = book;
-  recent.push({
+  const entry={
    ...metadata,
    ...publicRating(fills, review, book, confirmedRatings[reviewId]),
    ...goodreadsReview(review),
    link: reviewId ? `https://www.goodreads.com/review/show/${reviewId}` : `https://www.goodreads.com/book/show/${id}`,
    readAt: book.readAt || row.attr('data-timestamp') || '',
-  });
+  };
+  recent.push(entry);
+  // Only the parsed activity row has fresh review evidence. The shelf entries
+  // appended below and the current book can contain previously saved text.
+  if(text.length || (!reviewRow.length && reviewId))observedReviews?.add(bookNoteKey(entry));
  });
  if(!recent.length)throw Error('No own reviews found in Goodreads public fallback');
  for(const book of previous?.recent||[])if(!recent.some(b=>b.bookId===book.bookId)&&book.bookId!==current?.bookId)recent.push(book);
@@ -134,10 +139,10 @@ export function parseEdition(html, id) {
  };
 }
 
-export async function publicGoodreads(profile, updates, previous, readEdition) {
+export async function publicGoodreads(profile, updates, previous, readEdition, observedReviews) {
  const known = new Set([previous?.current, ...(previous?.recent || [])].filter(Boolean).map(book => String(book.bookId)));
  const metadata = await Promise.all(fallbackBookIds(profile, updates).filter(id => !known.has(id)).map(readEdition));
- return parsePublicGoodreads(profile, updates, previous, metadata);
+ return parsePublicGoodreads(profile, updates, previous, metadata, observedReviews);
 }
 
 function hasPublicationMonth(value) {
