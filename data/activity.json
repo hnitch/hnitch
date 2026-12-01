@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "STARTAFIGHT",
-    "artist": "Joey Valence & Brae",
-    "album": "STARTAFIGHT - Single",
-    "link": "https://music.apple.com/us/album/startafight/1697552938?i=1697552950&uo=4",
+    "title": "hate to be you",
+    "artist": "Lexi Jayde",
+    "album": "Apple Music release",
+    "link": "https://music.apple.com/us/album/hate-to-be-you/6813603381?i=6813603388",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T10:00:41.727Z",
-  "lastSignalRenderAt": "2026-12-01T10:00:41.727Z",
+  "updatedAt": "2026-12-01T10:10:40.077Z",
+  "lastSignalRenderAt": "2026-12-01T10:10:40.077Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T10:00:41.856Z",
+    "checkedAt": "2026-12-01T10:10:40.464Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:00:41.856Z",
-        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
+        "checkedAt": "2026-12-01T10:10:40.464Z",
+        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:00:41.856Z",
-        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
+        "checkedAt": "2026-12-01T10:10:40.464Z",
+        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:00:41.856Z",
-        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
+        "checkedAt": "2026-12-01T10:10:40.464Z",
+        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
         "changed": true
       },
       "instagram": {
