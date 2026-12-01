@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T09:10:50.819Z" format="relative" format-style="long" title="2026-12-01T09:10:50.819Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T09:10:50.988Z" format="relative" format-style="long" title="2026-12-01T09:10:50.988Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T09:20:40.321Z" format="relative" format-style="long" title="2026-12-01T09:20:40.321Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T09:20:40.510Z" format="relative" format-style="long" title="2026-12-01T09:20:40.510Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/profile/hnitch"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=7836c23175" width="100%" alt="last played Ain&amp;apos;t In LA by ADÉLA" /></a>
+<a href="https://music.apple.com/us/album/cheshire/1654019775?i=1654019898&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=358ae948a9" width="100%" alt="last played Cheshire by ITZY" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>

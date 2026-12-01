@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Ain&apos;t In LA",
-    "artist": "ADÉLA",
-    "album": "album metadata not listed",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Cheshire",
+    "artist": "ITZY",
+    "album": "CHESHIRE - EP",
+    "link": "https://music.apple.com/us/album/cheshire/1654019775?i=1654019898&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T09:10:50.819Z",
-  "lastSignalRenderAt": "2026-12-01T09:10:50.819Z",
+  "updatedAt": "2026-12-01T09:20:40.321Z",
+  "lastSignalRenderAt": "2026-12-01T09:20:40.321Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T09:10:50.988Z",
+    "checkedAt": "2026-12-01T09:20:40.510Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:10:50.988Z",
-        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
+        "checkedAt": "2026-12-01T09:20:40.510Z",
+        "lastSuccessAt": "2026-12-01T09:20:40.510Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:10:50.988Z",
-        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
+        "checkedAt": "2026-12-01T09:20:40.510Z",
+        "lastSuccessAt": "2026-12-01T09:20:40.510Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:10:50.988Z",
-        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
+        "checkedAt": "2026-12-01T09:20:40.510Z",
+        "lastSuccessAt": "2026-12-01T09:20:40.510Z",
         "changed": true
       },
       "instagram": {
