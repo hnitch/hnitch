@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Rover",
-    "artist": "KAI",
-    "album": "Rover - The 3rd Mini Album - EP",
-    "link": "https://music.apple.com/us/album/rover/1676048221?i=1676048222&uo=4",
+    "title": "STARTAFIGHT",
+    "artist": "Joey Valence & Brae",
+    "album": "STARTAFIGHT - Single",
+    "link": "https://music.apple.com/us/album/startafight/1697552938?i=1697552950&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T09:50:41.639Z",
-  "lastSignalRenderAt": "2026-12-01T09:50:41.639Z",
+  "updatedAt": "2026-12-01T10:00:41.727Z",
+  "lastSignalRenderAt": "2026-12-01T10:00:41.727Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T09:50:41.967Z",
+    "checkedAt": "2026-12-01T10:00:41.856Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:50:41.967Z",
-        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
+        "checkedAt": "2026-12-01T10:00:41.856Z",
+        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:50:41.967Z",
-        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
+        "checkedAt": "2026-12-01T10:00:41.856Z",
+        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:50:41.967Z",
-        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
+        "checkedAt": "2026-12-01T10:00:41.856Z",
+        "lastSuccessAt": "2026-12-01T10:00:41.856Z",
         "changed": true
       },
       "instagram": {

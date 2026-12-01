@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T09:50:41.639Z" format="relative" format-style="long" title="2026-12-01T09:50:41.639Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T09:50:41.967Z" format="relative" format-style="long" title="2026-12-01T09:50:41.967Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T10:00:41.727Z" format="relative" format-style="long" title="2026-12-01T10:00:41.727Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T10:00:41.856Z" format="relative" format-style="long" title="2026-12-01T10:00:41.856Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/rover/1676048221?i=1676048222&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=f083dcd687" width="100%" alt="last played Rover by KAI" /></a>
+<a href="https://music.apple.com/us/album/startafight/1697552938?i=1697552950&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=4efee849ab" width="100%" alt="last played STARTAFIGHT by Joey Valence &amp; Brae" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
