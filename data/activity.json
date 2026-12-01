@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "hate to be you",
-    "artist": "Lexi Jayde",
-    "album": "Apple Music release",
-    "link": "https://music.apple.com/us/album/hate-to-be-you/6813603381?i=6813603388",
+    "title": "Reckless",
+    "artist": "Madison Beer",
+    "album": "Reckless - Single",
+    "link": "https://music.apple.com/us/album/reckless/1569570360?i=1569570611&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T10:10:40.077Z",
-  "lastSignalRenderAt": "2026-12-01T10:10:40.077Z",
+  "updatedAt": "2026-12-01T10:20:41.051Z",
+  "lastSignalRenderAt": "2026-12-01T10:20:41.051Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T10:10:40.464Z",
+    "checkedAt": "2026-12-01T10:20:41.301Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:10:40.464Z",
-        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
+        "checkedAt": "2026-12-01T10:20:41.301Z",
+        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:10:40.464Z",
-        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
+        "checkedAt": "2026-12-01T10:20:41.301Z",
+        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:10:40.464Z",
-        "lastSuccessAt": "2026-12-01T10:10:40.464Z",
+        "checkedAt": "2026-12-01T10:20:41.301Z",
+        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
         "changed": true
       },
       "instagram": {
