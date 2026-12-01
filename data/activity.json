@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Rush",
-    "artist": "Troye Sivan",
-    "album": "Rush - Single",
-    "link": "https://music.apple.com/us/album/rush/1704603042?i=1704603323&uo=4",
+    "title": "Ain&apos;t In LA",
+    "artist": "ADÉLA",
+    "album": "album metadata not listed",
+    "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T09:00:45.874Z",
-  "lastSignalRenderAt": "2026-12-01T09:00:45.874Z",
+  "updatedAt": "2026-12-01T09:10:50.819Z",
+  "lastSignalRenderAt": "2026-12-01T09:10:50.819Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T09:00:46.012Z",
+    "checkedAt": "2026-12-01T09:10:50.988Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:00:46.012Z",
-        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
+        "checkedAt": "2026-12-01T09:10:50.988Z",
+        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:00:46.012Z",
-        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
+        "checkedAt": "2026-12-01T09:10:50.988Z",
+        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:00:46.012Z",
-        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
+        "checkedAt": "2026-12-01T09:10:50.988Z",
+        "lastSuccessAt": "2026-12-01T09:10:50.988Z",
         "changed": true
       },
       "instagram": {

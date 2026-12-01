@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T09:00:45.874Z" format="relative" format-style="long" title="2026-12-01T09:00:45.874Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T09:00:46.012Z" format="relative" format-style="long" title="2026-12-01T09:00:46.012Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T09:10:50.819Z" format="relative" format-style="long" title="2026-12-01T09:10:50.819Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T09:10:50.988Z" format="relative" format-style="long" title="2026-12-01T09:10:50.988Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/rush/1704603042?i=1704603323&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=30a14791f5" width="100%" alt="last played Rush by Troye Sivan" /></a>
+<a href="https://music.apple.com/profile/hnitch"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=7836c23175" width="100%" alt="last played Ain&amp;apos;t In LA by ADÉLA" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
