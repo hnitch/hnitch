@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Anxiety",
-    "artist": "Doechii",
-    "album": "Alligator Bites Never Heal (Extended)",
-    "link": "https://music.apple.com/us/album/anxiety/1801819644?i=1801820501&uo=4",
+    "title": "Erica Western Teleport",
+    "artist": "Emperor X",
+    "album": "Western Teleport",
+    "link": "https://music.apple.com/us/album/erica-western-teleport/1518263184?i=1518263195&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T10:30:40.477Z",
-  "lastSignalRenderAt": "2026-12-01T10:50:38.946Z",
+  "updatedAt": "2026-12-01T11:10:38.894Z",
+  "lastSignalRenderAt": "2026-12-01T11:10:38.894Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T11:00:48.785Z",
+    "checkedAt": "2026-12-01T11:10:39.143Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T11:00:48.785Z",
-        "lastSuccessAt": "2026-12-01T11:00:48.785Z",
+        "checkedAt": "2026-12-01T11:10:39.143Z",
+        "lastSuccessAt": "2026-12-01T11:10:39.143Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T11:00:48.785Z",
-        "lastSuccessAt": "2026-12-01T11:00:48.785Z",
+        "checkedAt": "2026-12-01T11:10:39.143Z",
+        "lastSuccessAt": "2026-12-01T11:10:39.143Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T11:00:48.785Z",
-        "lastSuccessAt": "2026-12-01T11:00:48.785Z",
-        "changed": false
+        "checkedAt": "2026-12-01T11:10:39.143Z",
+        "lastSuccessAt": "2026-12-01T11:10:39.143Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
