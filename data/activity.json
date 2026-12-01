@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Reckless",
-    "artist": "Madison Beer",
-    "album": "Reckless - Single",
-    "link": "https://music.apple.com/us/album/reckless/1569570360?i=1569570611&uo=4",
+    "title": "Anxiety",
+    "artist": "Doechii",
+    "album": "Alligator Bites Never Heal (Extended)",
+    "link": "https://music.apple.com/us/album/anxiety/1801819644?i=1801820501&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T10:20:41.051Z",
-  "lastSignalRenderAt": "2026-12-01T10:20:41.051Z",
+  "updatedAt": "2026-12-01T10:30:40.477Z",
+  "lastSignalRenderAt": "2026-12-01T10:30:40.477Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T10:20:41.301Z",
+    "checkedAt": "2026-12-01T10:30:40.818Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:20:41.301Z",
-        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
+        "checkedAt": "2026-12-01T10:30:40.818Z",
+        "lastSuccessAt": "2026-12-01T10:30:40.818Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:20:41.301Z",
-        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
+        "checkedAt": "2026-12-01T10:30:40.818Z",
+        "lastSuccessAt": "2026-12-01T10:30:40.818Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T10:20:41.301Z",
-        "lastSuccessAt": "2026-12-01T10:20:41.301Z",
+        "checkedAt": "2026-12-01T10:30:40.818Z",
+        "lastSuccessAt": "2026-12-01T10:30:40.818Z",
         "changed": true
       },
       "instagram": {
@@ -231,9 +231,9 @@
     "goodreads": {
       "226052944": "2026-12-01T03:00:39.086Z",
       "243250179": "2026-12-01T00:40:31.784Z",
-      "248285113": "2026-11-30T10:25:34.782Z",
+      "248285113": "2026-12-01T10:30:33.698Z",
       "257119361": "2026-11-30T16:50:37.214Z",
-      "263425266": "2026-11-30T10:25:34.782Z"
+      "263425266": "2026-12-01T10:30:33.698Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-11-30T10:35:29.046Z",

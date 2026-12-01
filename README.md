@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T10:20:41.051Z" format="relative" format-style="long" title="2026-12-01T10:20:41.051Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T10:20:41.301Z" format="relative" format-style="long" title="2026-12-01T10:20:41.301Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T10:30:40.477Z" format="relative" format-style="long" title="2026-12-01T10:30:40.477Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T10:30:40.818Z" format="relative" format-style="long" title="2026-12-01T10:30:40.818Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/reckless/1569570360?i=1569570611&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=740a87c9a1" width="100%" alt="last played Reckless by Madison Beer" /></a>
+<a href="https://music.apple.com/us/album/anxiety/1801819644?i=1801820501&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=a76db92394" width="100%" alt="last played Anxiety by Doechii" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
