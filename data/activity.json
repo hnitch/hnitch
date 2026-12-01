@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Disease",
+    "artist": "Lady Gaga",
+    "album": "Disease - Single",
+    "link": "https://music.apple.com/us/album/disease/1775468356?i=1775468632&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,27 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T08:40:37.866Z",
-  "lastSignalRenderAt": "2026-12-01T08:40:37.866Z",
+  "updatedAt": "2026-12-01T08:50:39.434Z",
+  "lastSignalRenderAt": "2026-12-01T08:50:39.434Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T08:40:38.146Z",
+    "checkedAt": "2026-12-01T08:50:39.597Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T08:40:38.146Z",
-        "lastSuccessAt": "2026-12-01T08:40:38.146Z",
+        "checkedAt": "2026-12-01T08:50:39.597Z",
+        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T08:40:38.146Z",
-        "lastSuccessAt": "2026-12-01T08:40:38.146Z",
+        "checkedAt": "2026-12-01T08:50:39.597Z",
+        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-01T08:40:38.146Z",
-        "lastSuccessAt": "2026-12-01T08:30:51.879Z"
+        "status": "ok",
+        "checkedAt": "2026-12-01T08:50:39.597Z",
+        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",

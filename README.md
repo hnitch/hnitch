@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T08:40:37.866Z" format="relative" format-style="long" title="2026-12-01T08:40:37.866Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T08:40:38.146Z" format="relative" format-style="long" title="2026-12-01T08:40:38.146Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-01T08:50:39.434Z" format="relative" format-style="long" title="2026-12-01T08:50:39.434Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-01T08:50:39.597Z" format="relative" format-style="long" title="2026-12-01T08:50:39.597Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/profile/hnitch"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=24f0989896" width="100%" alt="Apple Music: awaiting a verified listening update" /></a>
+<a href="https://music.apple.com/us/album/disease/1775468356?i=1775468632&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=cc39dd0d0a" width="100%" alt="last played Disease by Lady Gaga" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
