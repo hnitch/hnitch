@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "exile (feat. Bon Iver) [the long pond studio sessions]",
-    "artist": "Taylor Swift",
-    "album": "folklore: the long pond studio sessions (from the Disney+ special) [deluxe edition]",
-    "link": "https://music.apple.com/us/album/exile-feat-bon-iver-the-long-pond-studio-sessions/1541905871?i=1541907047&uo=4",
+    "title": "waiting for a listening update",
+    "artist": "no verified playback available",
+    "album": "",
+    "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
-    "source": "apple-history",
-    "playbackState": "recent",
+    "source": "unavailable",
+    "playbackState": "unknown",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,28 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T01:10:38.807Z"
   },
-  "updatedAt": "2026-12-01T00:40:38.980Z",
-  "lastSignalRenderAt": "2026-12-01T01:00:41.367Z",
+  "updatedAt": "2026-12-01T01:30:43.584Z",
+  "lastSignalRenderAt": "2026-12-01T01:30:43.584Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T01:20:39.374Z",
+    "checkedAt": "2026-12-01T01:30:43.728Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T01:20:39.374Z",
-        "lastSuccessAt": "2026-12-01T01:20:39.374Z",
+        "checkedAt": "2026-12-01T01:30:43.728Z",
+        "lastSuccessAt": "2026-12-01T01:30:43.728Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T01:20:39.374Z",
-        "lastSuccessAt": "2026-12-01T01:20:39.374Z",
+        "checkedAt": "2026-12-01T01:30:43.728Z",
+        "lastSuccessAt": "2026-12-01T01:30:43.728Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "ok",
-        "checkedAt": "2026-12-01T01:20:39.374Z",
-        "lastSuccessAt": "2026-12-01T01:20:39.374Z",
-        "changed": false
+        "status": "delayed",
+        "checkedAt": "2026-12-01T01:30:43.728Z",
+        "lastSuccessAt": "2026-12-01T01:20:39.374Z"
       },
       "instagram": {
         "status": "delayed",
