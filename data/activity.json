@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Venice B***h",
-    "artist": "Lana Del Rey",
-    "album": "album metadata not listed",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Rover",
+    "artist": "KAI",
+    "album": "Rover - The 3rd Mini Album - EP",
+    "link": "https://music.apple.com/us/album/rover/1676048221?i=1676048222&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T09:30:46.803Z",
-  "lastSignalRenderAt": "2026-12-01T09:30:46.803Z",
+  "updatedAt": "2026-12-01T09:50:41.639Z",
+  "lastSignalRenderAt": "2026-12-01T09:50:41.639Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T09:40:41.498Z",
+    "checkedAt": "2026-12-01T09:50:41.967Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:40:41.498Z",
-        "lastSuccessAt": "2026-12-01T09:40:41.498Z",
+        "checkedAt": "2026-12-01T09:50:41.967Z",
+        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:40:41.498Z",
-        "lastSuccessAt": "2026-12-01T09:40:41.498Z",
+        "checkedAt": "2026-12-01T09:50:41.967Z",
+        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T09:40:41.498Z",
-        "lastSuccessAt": "2026-12-01T09:40:41.498Z",
-        "changed": false
+        "checkedAt": "2026-12-01T09:50:41.967Z",
+        "lastSuccessAt": "2026-12-01T09:50:41.967Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
