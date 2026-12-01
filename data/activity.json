@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Disease",
-    "artist": "Lady Gaga",
-    "album": "Disease - Single",
-    "link": "https://music.apple.com/us/album/disease/1775468356?i=1775468632&uo=4",
+    "title": "Rush",
+    "artist": "Troye Sivan",
+    "album": "Rush - Single",
+    "link": "https://music.apple.com/us/album/rush/1704603042?i=1704603323&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T07:20:31.874Z"
   },
-  "updatedAt": "2026-12-01T08:50:39.434Z",
-  "lastSignalRenderAt": "2026-12-01T08:50:39.434Z",
+  "updatedAt": "2026-12-01T09:00:45.874Z",
+  "lastSignalRenderAt": "2026-12-01T09:00:45.874Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T08:50:39.597Z",
+    "checkedAt": "2026-12-01T09:00:46.012Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T08:50:39.597Z",
-        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
+        "checkedAt": "2026-12-01T09:00:46.012Z",
+        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T08:50:39.597Z",
-        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
+        "checkedAt": "2026-12-01T09:00:46.012Z",
+        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-01T08:50:39.597Z",
-        "lastSuccessAt": "2026-12-01T08:50:39.597Z",
+        "checkedAt": "2026-12-01T09:00:46.012Z",
+        "lastSuccessAt": "2026-12-01T09:00:46.012Z",
         "changed": true
       },
       "instagram": {
