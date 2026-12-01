@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Erica Western Teleport",
+    "artist": "Emperor X",
+    "album": "Western Teleport",
+    "link": "https://music.apple.com/us/album/erica-western-teleport/1518263184?i=1518263195&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,27 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-01T19:30:31.955Z"
   },
-  "updatedAt": "2026-12-01T19:40:51.519Z",
-  "lastSignalRenderAt": "2026-12-01T19:40:51.519Z",
+  "updatedAt": "2026-12-01T19:50:47.065Z",
+  "lastSignalRenderAt": "2026-12-01T19:50:47.065Z",
   "feedChecks": {
-    "checkedAt": "2026-12-01T19:40:51.839Z",
+    "checkedAt": "2026-12-01T19:50:47.325Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-01T19:40:51.839Z",
-        "lastSuccessAt": "2026-12-01T19:40:51.839Z",
+        "checkedAt": "2026-12-01T19:50:47.325Z",
+        "lastSuccessAt": "2026-12-01T19:50:47.325Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-01T19:40:51.839Z",
-        "lastSuccessAt": "2026-12-01T19:40:51.839Z",
+        "checkedAt": "2026-12-01T19:50:47.325Z",
+        "lastSuccessAt": "2026-12-01T19:50:47.325Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-01T19:40:51.839Z",
-        "lastSuccessAt": "2026-12-01T19:31:05.803Z"
+        "status": "ok",
+        "checkedAt": "2026-12-01T19:50:47.325Z",
+        "lastSuccessAt": "2026-12-01T19:50:47.325Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
