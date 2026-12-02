@@ -71,7 +71,7 @@
         "rating": null,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1794409773i/263425266.jpg",
         "pages": 480,
-        "averageRating": 3.9,
+        "averageRating": 3.89,
         "published": "2026-10-06",
         "dateAdded": "",
         "readAt": "November 18, 2026 06:50",
@@ -96,7 +96,7 @@
         "rating": 3.75,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1780183215i/248285113.jpg",
         "pages": 544,
-        "averageRating": 4.45,
+        "averageRating": 4.44,
         "published": "2026-10-13",
         "dateAdded": "",
         "readAt": "November 13, 2026 08:02",
@@ -190,26 +190,26 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-02T07:35:31.029Z"
   },
-  "updatedAt": "2026-12-02T10:06:03.399Z",
-  "lastSignalRenderAt": "2026-12-02T10:26:00.937Z",
+  "updatedAt": "2026-12-02T10:36:03.016Z",
+  "lastSignalRenderAt": "2026-12-02T10:36:03.016Z",
   "feedChecks": {
-    "checkedAt": "2026-12-02T10:26:02.043Z",
+    "checkedAt": "2026-12-02T10:36:03.268Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-02T10:26:02.043Z",
-        "lastSuccessAt": "2026-12-02T10:26:02.043Z",
-        "changed": false
+        "checkedAt": "2026-12-02T10:36:03.268Z",
+        "lastSuccessAt": "2026-12-02T10:36:03.268Z",
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-02T10:26:02.043Z",
-        "lastSuccessAt": "2026-12-02T10:26:02.043Z",
+        "checkedAt": "2026-12-02T10:36:03.268Z",
+        "lastSuccessAt": "2026-12-02T10:36:03.268Z",
         "changed": false
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-02T10:26:02.043Z",
+        "checkedAt": "2026-12-02T10:36:03.268Z",
         "lastSuccessAt": "2026-12-02T09:55:58.087Z"
       },
       "instagram": {
@@ -230,9 +230,9 @@
     "goodreads": {
       "226052944": "2026-12-02T03:08:28.650Z",
       "243250179": "2026-12-02T00:40:32.508Z",
-      "248285113": "2026-12-01T10:30:33.698Z",
+      "248285113": "2026-12-02T10:35:34.630Z",
       "257119361": "2026-12-01T16:50:37.624Z",
-      "263425266": "2026-12-01T10:30:33.698Z"
+      "263425266": "2026-12-02T10:35:34.630Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-01T10:40:30.550Z",

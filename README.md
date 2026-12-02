@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-02T10:06:03.399Z" format="relative" format-style="long" title="2026-12-02T10:06:03.399Z">19 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-02T10:26:02.043Z" format="relative" format-style="long" title="2026-12-02T10:26:02.043Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-02T10:36:03.016Z" format="relative" format-style="long" title="2026-12-02T10:36:03.016Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-02T10:36:03.268Z" format="relative" format-style="long" title="2026-12-02T10:36:03.268Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -40,9 +40,9 @@
 
 <a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=2d5fd82b00" width="100%" alt="Read: Steelborn" /></a>
 
-<a href="https://www.goodreads.com/review/show/9018606082"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=5368a052b7" width="100%" alt="Read: Reap &amp; Sow" /></a>
+<a href="https://www.goodreads.com/review/show/9018606082"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=aaf41ab3a0" width="100%" alt="Read: Reap &amp; Sow" /></a>
 
-<a href="https://www.goodreads.com/review/show/8950713330"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=a5382a3101" width="100%" alt="Read: Under the Iron Sky" /></a>
+<a href="https://www.goodreads.com/review/show/8950713330"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=87dec815e4" width="100%" alt="Read: Under the Iron Sky" /></a>
 <!-- GOODREADS-FEED:END -->
 
 <br/>
