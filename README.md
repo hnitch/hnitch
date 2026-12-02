@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-02T02:40:43.335Z" format="relative" format-style="long" title="2026-12-02T02:40:43.335Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-02T02:40:43.639Z" format="relative" format-style="long" title="2026-12-02T02:40:43.639Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-02T02:40:43.335Z" format="relative" format-style="long" title="2026-12-02T02:40:43.335Z">10 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-02T02:51:01.170Z" format="relative" format-style="long" title="2026-12-02T02:51:01.170Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
