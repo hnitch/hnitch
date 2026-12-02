@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "I Want You",
+    "artist": "ENHYPEN",
+    "album": "THE SIN : PARALLEL WORLD - Single",
+    "link": "https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -188,33 +188,34 @@
     "username": "hnitch",
     "avatarHash": "bc623f7b849a",
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-12-02T01:30:41.325Z"
+    "lastAttemptAt": "2026-12-02T07:35:31.029Z"
   },
-  "updatedAt": "2026-12-02T06:56:04.308Z",
-  "lastSignalRenderAt": "2026-12-02T07:16:00.122Z",
+  "updatedAt": "2026-12-02T07:35:59.564Z",
+  "lastSignalRenderAt": "2026-12-02T07:35:59.564Z",
   "feedChecks": {
-    "checkedAt": "2026-12-02T07:26:04.870Z",
+    "checkedAt": "2026-12-02T07:35:59.762Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-02T07:26:04.870Z",
-        "lastSuccessAt": "2026-12-02T07:26:04.870Z",
+        "checkedAt": "2026-12-02T07:35:59.762Z",
+        "lastSuccessAt": "2026-12-02T07:35:59.762Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-02T07:26:04.870Z",
-        "lastSuccessAt": "2026-12-02T07:26:04.870Z",
+        "checkedAt": "2026-12-02T07:35:59.762Z",
+        "lastSuccessAt": "2026-12-02T07:35:59.762Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-02T07:26:04.870Z",
-        "lastSuccessAt": "2026-12-02T06:45:42.873Z"
+        "status": "ok",
+        "checkedAt": "2026-12-02T07:35:59.762Z",
+        "lastSuccessAt": "2026-12-02T07:35:59.762Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
-        "checkedAt": "2026-12-02T01:31:16.524Z",
+        "checkedAt": "2026-12-02T07:35:59.762Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     },
