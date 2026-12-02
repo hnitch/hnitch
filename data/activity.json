@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Erica Western Teleport",
-    "artist": "Emperor X",
-    "album": "Western Teleport",
-    "link": "https://music.apple.com/us/album/erica-western-teleport/1518263184?i=1518263195&uo=4",
+    "title": "I Want You",
+    "artist": "ENHYPEN",
+    "album": "THE SIN : PARALLEL WORLD - Single",
+    "link": "https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-02T01:30:41.325Z"
   },
-  "updatedAt": "2026-12-02T04:25:51.776Z",
-  "lastSignalRenderAt": "2026-12-02T04:25:51.776Z",
+  "updatedAt": "2026-12-02T04:45:46.832Z",
+  "lastSignalRenderAt": "2026-12-02T04:45:46.832Z",
   "feedChecks": {
-    "checkedAt": "2026-12-02T04:35:41.074Z",
+    "checkedAt": "2026-12-02T04:45:47.072Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-02T04:35:41.074Z",
-        "lastSuccessAt": "2026-12-02T04:35:41.074Z",
+        "checkedAt": "2026-12-02T04:45:47.072Z",
+        "lastSuccessAt": "2026-12-02T04:45:47.072Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-02T04:35:41.074Z",
-        "lastSuccessAt": "2026-12-02T04:35:41.074Z",
+        "checkedAt": "2026-12-02T04:45:47.072Z",
+        "lastSuccessAt": "2026-12-02T04:45:47.072Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-02T04:35:41.074Z",
-        "lastSuccessAt": "2026-12-02T04:35:41.074Z",
-        "changed": false
+        "checkedAt": "2026-12-02T04:45:47.072Z",
+        "lastSuccessAt": "2026-12-02T04:45:47.072Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
