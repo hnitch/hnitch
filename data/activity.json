@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "I Want You",
+    "artist": "ENHYPEN",
+    "album": "THE SIN : PARALLEL WORLD - Single",
+    "link": "https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,27 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-02T13:35:33.650Z"
   },
-  "updatedAt": "2026-12-02T16:36:11.782Z",
-  "lastSignalRenderAt": "2026-12-02T16:56:02.129Z",
+  "updatedAt": "2026-12-02T17:06:02.000Z",
+  "lastSignalRenderAt": "2026-12-02T17:06:02.000Z",
   "feedChecks": {
-    "checkedAt": "2026-12-02T16:56:02.291Z",
+    "checkedAt": "2026-12-02T17:06:02.138Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-02T16:56:02.291Z",
-        "lastSuccessAt": "2026-12-02T16:56:02.291Z",
+        "checkedAt": "2026-12-02T17:06:02.138Z",
+        "lastSuccessAt": "2026-12-02T17:06:02.138Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-02T16:56:02.291Z",
-        "lastSuccessAt": "2026-12-02T16:56:02.291Z",
+        "checkedAt": "2026-12-02T17:06:02.138Z",
+        "lastSuccessAt": "2026-12-02T17:06:02.138Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-02T16:56:02.291Z",
-        "lastSuccessAt": "2026-12-02T16:25:56.214Z"
+        "status": "ok",
+        "checkedAt": "2026-12-02T17:06:02.138Z",
+        "lastSuccessAt": "2026-12-02T17:06:02.138Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
