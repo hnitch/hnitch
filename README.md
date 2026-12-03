@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-03T11:30:47.066Z" format="relative" format-style="long" title="2026-12-03T11:30:47.066Z">5 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-03T17:20:30.827Z" format="relative" format-style="long" title="2026-12-03T17:20:30.827Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-03T17:30:45.251Z" format="relative" format-style="long" title="2026-12-03T17:30:45.251Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-03T17:30:45.500Z" format="relative" format-style="long" title="2026-12-03T17:30:45.500Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/zombie/1440735255?i=1440735264&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=f170760dd6" width="100%" alt="last played Zombie by The Cranberries" /></a>
+<a href="https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=94c5dc49a7" width="100%" alt="last played I Want You by ENHYPEN" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
