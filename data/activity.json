@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Zombie",
-    "artist": "The Cranberries",
-    "album": "Stars: The Best Of The Cranberries 1992-2002",
-    "link": "https://music.apple.com/us/album/zombie/1440735255?i=1440735264&uo=4",
+    "title": "Fatal Trouble",
+    "artist": "ENHYPEN",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-03T20:00:35.860Z"
   },
-  "updatedAt": "2026-12-03T17:40:38.025Z",
-  "lastSignalRenderAt": "2026-12-03T18:00:38.247Z",
+  "updatedAt": "2026-12-03T23:50:37.093Z",
+  "lastSignalRenderAt": "2026-12-03T23:50:37.093Z",
   "feedChecks": {
-    "checkedAt": "2026-12-03T23:40:33.072Z",
+    "checkedAt": "2026-12-03T23:50:37.885Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-03T23:40:33.072Z",
-        "lastSuccessAt": "2026-12-03T23:40:33.072Z",
+        "checkedAt": "2026-12-03T23:50:37.885Z",
+        "lastSuccessAt": "2026-12-03T23:50:37.885Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-03T23:40:33.072Z",
-        "lastSuccessAt": "2026-12-03T23:40:33.072Z",
+        "checkedAt": "2026-12-03T23:50:37.885Z",
+        "lastSuccessAt": "2026-12-03T23:50:37.885Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-03T23:40:33.072Z",
-        "lastSuccessAt": "2026-12-03T23:40:33.072Z",
-        "changed": false
+        "checkedAt": "2026-12-03T23:50:37.885Z",
+        "lastSuccessAt": "2026-12-03T23:50:37.885Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
