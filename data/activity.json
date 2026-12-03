@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "album": "Stars: The Best Of The Cranberries 1992-2002",
+    "link": "https://music.apple.com/us/album/zombie/1440735255?i=1440735264&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,27 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-03T08:00:32.900Z"
   },
-  "updatedAt": "2026-12-03T10:51:04.139Z",
-  "lastSignalRenderAt": "2026-12-03T11:11:04.365Z",
+  "updatedAt": "2026-12-03T11:30:47.066Z",
+  "lastSignalRenderAt": "2026-12-03T11:30:47.066Z",
   "feedChecks": {
-    "checkedAt": "2026-12-03T11:21:02.317Z",
+    "checkedAt": "2026-12-03T11:30:47.194Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-03T11:21:02.317Z",
-        "lastSuccessAt": "2026-12-03T11:21:02.317Z",
+        "checkedAt": "2026-12-03T11:30:47.194Z",
+        "lastSuccessAt": "2026-12-03T11:30:47.194Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-03T11:21:02.317Z",
-        "lastSuccessAt": "2026-12-03T11:21:02.317Z",
+        "checkedAt": "2026-12-03T11:30:47.194Z",
+        "lastSuccessAt": "2026-12-03T11:30:47.194Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-03T11:21:02.317Z",
-        "lastSuccessAt": "2026-12-03T10:40:56.740Z"
+        "status": "ok",
+        "checkedAt": "2026-12-03T11:30:47.194Z",
+        "lastSuccessAt": "2026-12-03T11:30:47.194Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
