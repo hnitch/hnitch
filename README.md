@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-02T23:55:43.032Z" format="relative" format-style="long" title="2026-12-02T23:55:43.032Z">1 hour ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-03T01:15:43.500Z" format="relative" format-style="long" title="2026-12-03T01:15:43.500Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-03T01:26:09.829Z" format="relative" format-style="long" title="2026-12-03T01:26:09.829Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-03T01:26:09.996Z" format="relative" format-style="long" title="2026-12-03T01:26:09.996Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=94c5dc49a7" width="100%" alt="last played I Want You by ENHYPEN" /></a>
+<a href="https://music.apple.com/profile/hnitch"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=24f0989896" width="100%" alt="Apple Music: awaiting a verified listening update" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
