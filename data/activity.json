@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "I Want You",
-    "artist": "ENHYPEN",
-    "album": "THE SIN : PARALLEL WORLD - Single",
-    "link": "https://music.apple.com/us/album/i-want-you/6824959794?i=6824959795&uo=4",
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "album": "Stars: The Best Of The Cranberries 1992-2002",
+    "link": "https://music.apple.com/us/album/zombie/1440735255?i=1440735264&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-03T14:00:33.959Z"
   },
-  "updatedAt": "2026-12-03T17:30:45.251Z",
-  "lastSignalRenderAt": "2026-12-03T17:30:45.251Z",
+  "updatedAt": "2026-12-03T17:40:38.025Z",
+  "lastSignalRenderAt": "2026-12-03T17:40:38.025Z",
   "feedChecks": {
-    "checkedAt": "2026-12-03T17:30:45.500Z",
+    "checkedAt": "2026-12-03T17:40:38.253Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-03T17:30:45.500Z",
-        "lastSuccessAt": "2026-12-03T17:30:45.500Z",
+        "checkedAt": "2026-12-03T17:40:38.253Z",
+        "lastSuccessAt": "2026-12-03T17:40:38.253Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-03T17:30:45.500Z",
-        "lastSuccessAt": "2026-12-03T17:30:45.500Z",
+        "checkedAt": "2026-12-03T17:40:38.253Z",
+        "lastSuccessAt": "2026-12-03T17:40:38.253Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-03T17:30:45.500Z",
-        "lastSuccessAt": "2026-12-03T17:30:45.500Z",
+        "checkedAt": "2026-12-03T17:40:38.253Z",
+        "lastSuccessAt": "2026-12-03T17:40:38.253Z",
         "changed": true
       },
       "instagram": {
