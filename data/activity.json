@@ -174,13 +174,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "album": "Stars: The Best Of The Cranberries 1992-2002",
+    "link": "https://music.apple.com/us/album/zombie/1440735255?i=1440735264&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -190,27 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-03T08:00:32.900Z"
   },
-  "updatedAt": "2026-12-03T10:11:01.751Z",
-  "lastSignalRenderAt": "2026-12-03T10:31:04.059Z",
+  "updatedAt": "2026-12-03T10:40:56.546Z",
+  "lastSignalRenderAt": "2026-12-03T10:40:56.546Z",
   "feedChecks": {
-    "checkedAt": "2026-12-03T10:31:04.296Z",
+    "checkedAt": "2026-12-03T10:40:56.740Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-03T10:31:04.296Z",
-        "lastSuccessAt": "2026-12-03T10:31:04.296Z",
+        "checkedAt": "2026-12-03T10:40:56.740Z",
+        "lastSuccessAt": "2026-12-03T10:40:56.740Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-03T10:31:04.296Z",
-        "lastSuccessAt": "2026-12-03T10:31:04.296Z",
+        "checkedAt": "2026-12-03T10:40:56.740Z",
+        "lastSuccessAt": "2026-12-03T10:40:56.740Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-03T10:31:04.296Z",
-        "lastSuccessAt": "2026-12-03T10:01:03.176Z"
+        "status": "ok",
+        "checkedAt": "2026-12-03T10:40:56.740Z",
+        "lastSuccessAt": "2026-12-03T10:40:56.740Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
@@ -230,9 +231,9 @@
     "goodreads": {
       "226052944": "2026-12-03T03:10:48.761Z",
       "243250179": "2026-12-03T00:45:43.580Z",
-      "248285113": "2026-12-02T10:35:34.630Z",
+      "248285113": "2026-12-03T10:40:32.671Z",
       "257119361": "2026-12-02T16:55:33.967Z",
-      "263425266": "2026-12-02T10:35:34.630Z"
+      "263425266": "2026-12-03T10:40:32.671Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-02T10:45:30.645Z",
