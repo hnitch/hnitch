@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Fatal Trouble",
-    "artist": "ENHYPEN",
-    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
-    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
+    "title": "REDRED",
+    "artist": "CORTIS",
+    "album": "GREENGREEN - EP",
+    "link": "https://music.apple.com/us/album/redred/1887671065?i=1887671067&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-03T20:00:35.860Z"
   },
-  "updatedAt": "2026-12-03T23:50:37.093Z",
-  "lastSignalRenderAt": "2026-12-04T00:10:58.083Z",
+  "updatedAt": "2026-12-04T01:20:45.211Z",
+  "lastSignalRenderAt": "2026-12-04T01:20:45.211Z",
   "feedChecks": {
-    "checkedAt": "2026-12-04T01:10:33.304Z",
+    "checkedAt": "2026-12-04T01:20:45.709Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-04T01:10:33.304Z",
-        "lastSuccessAt": "2026-12-04T01:10:33.304Z",
+        "checkedAt": "2026-12-04T01:20:45.709Z",
+        "lastSuccessAt": "2026-12-04T01:20:45.709Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-04T01:10:33.304Z",
-        "lastSuccessAt": "2026-12-04T01:10:33.304Z",
+        "checkedAt": "2026-12-04T01:20:45.709Z",
+        "lastSuccessAt": "2026-12-04T01:20:45.709Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-04T01:10:33.304Z",
-        "lastSuccessAt": "2026-12-04T01:10:33.304Z",
-        "changed": false
+        "checkedAt": "2026-12-04T01:20:45.709Z",
+        "lastSuccessAt": "2026-12-04T01:20:45.709Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
