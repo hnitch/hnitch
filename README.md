@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-04T06:50:45.552Z" format="relative" format-style="long" title="2026-12-04T06:50:45.552Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed; Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-04T06:50:45.762Z" format="relative" format-style="long" title="2026-12-04T06:50:45.762Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-04T07:00:38.975Z" format="relative" format-style="long" title="2026-12-04T07:00:38.975Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-04T07:00:39.204Z" format="relative" format-style="long" title="2026-12-04T07:00:39.204Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/profile/hnitch"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=24f0989896" width="100%" alt="Apple Music: awaiting a verified listening update" /></a>
+<a href="https://music.apple.com/us/album/redred/1887671065?i=1887671067&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=a52755f4aa" width="100%" alt="last played REDRED by CORTIS" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
