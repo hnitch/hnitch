@@ -24,7 +24,7 @@
         "rating": 5,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762011897i/243250179.jpg",
         "pages": 352,
-        "averageRating": 4.36,
+        "averageRating": 4.35,
         "published": "2026-10-27",
         "dateAdded": "",
         "readAt": "November 29, 2026 03:00",
@@ -190,27 +190,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-04T20:15:40.478Z"
   },
-  "updatedAt": "2026-12-04T07:00:38.975Z",
-  "lastSignalRenderAt": "2026-12-04T07:20:35.070Z",
+  "updatedAt": "2026-12-05T01:00:41.649Z",
+  "lastSignalRenderAt": "2026-12-05T01:00:41.649Z",
   "feedChecks": {
-    "checkedAt": "2026-12-05T00:50:32.475Z",
+    "checkedAt": "2026-12-05T01:00:41.742Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-05T00:50:32.475Z",
-        "lastSuccessAt": "2026-12-05T00:50:32.475Z",
-        "changed": false
+        "checkedAt": "2026-12-05T01:00:41.742Z",
+        "lastSuccessAt": "2026-12-05T01:00:41.742Z",
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-05T00:50:32.475Z",
-        "lastSuccessAt": "2026-12-05T00:50:32.475Z",
+        "checkedAt": "2026-12-05T01:00:41.742Z",
+        "lastSuccessAt": "2026-12-05T01:00:41.742Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-05T00:50:32.475Z",
-        "lastSuccessAt": "2026-12-05T00:50:32.475Z",
+        "checkedAt": "2026-12-05T01:00:41.742Z",
+        "lastSuccessAt": "2026-12-05T01:00:41.742Z",
         "changed": false
       },
       "instagram": {
@@ -230,7 +230,7 @@
   "metadataChecks": {
     "goodreads": {
       "226052944": "2026-12-04T03:20:32.788Z",
-      "243250179": "2026-12-04T00:50:36.964Z",
+      "243250179": "2026-12-05T01:00:41.104Z",
       "248285113": "2026-12-04T10:40:36.873Z",
       "257119361": "2026-12-04T17:05:33.279Z",
       "263425266": "2026-12-04T10:40:36.873Z"

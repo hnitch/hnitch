@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-04T07:00:38.975Z" format="relative" format-style="long" title="2026-12-04T07:00:38.975Z">17 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-05T00:50:32.475Z" format="relative" format-style="long" title="2026-12-05T00:50:32.475Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-05T01:00:41.649Z" format="relative" format-style="long" title="2026-12-05T01:00:41.649Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-05T01:00:41.742Z" format="relative" format-style="long" title="2026-12-05T01:00:41.742Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -36,7 +36,7 @@
 
 <a href="https://www.goodreads.com/book/show/226052944-the-knight-and-the-moth"><img src="./assets/activity/goodreads-current.svg?v=63a35609e1" width="100%" alt="currently reading The Knight and the Moth" /></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=862f5d4cbd" width="100%" alt="Read: Scorpion Deep" /></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=17b52349bf" width="100%" alt="Read: Scorpion Deep" /></a>
 
 <a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=2d5fd82b00" width="100%" alt="Read: Steelborn" /></a>
 
