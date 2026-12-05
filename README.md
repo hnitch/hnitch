@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-05T01:00:41.649Z" format="relative" format-style="long" title="2026-12-05T01:00:41.649Z">9 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-05T10:45:38.101Z" format="relative" format-style="long" title="2026-12-05T10:45:38.101Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-05T10:55:33.747Z" format="relative" format-style="long" title="2026-12-05T10:55:33.747Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-05T10:55:33.957Z" format="relative" format-style="long" title="2026-12-05T10:55:33.957Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/redred/1887671065?i=1887671067&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=a52755f4aa" width="100%" alt="last played REDRED by CORTIS" /></a>
+<a href="https://music.apple.com/us/album/youngcreatorcrew/1887671065?i=1887671072&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=2b54047788" width="100%" alt="last played YOUNGCREATORCREW by CORTIS" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
