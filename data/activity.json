@@ -174,10 +174,10 @@
     ]
   },
   "appleMusic": {
-    "title": "YOUNGCREATORCREW",
+    "title": "REDRED",
     "artist": "CORTIS",
     "album": "GREENGREEN - EP",
-    "link": "https://music.apple.com/us/album/youngcreatorcrew/1887671065?i=1887671072&uo=4",
+    "link": "https://music.apple.com/us/album/redred/1887671065?i=1887671067&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -190,28 +190,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-05T20:30:31.442Z"
   },
-  "updatedAt": "2026-12-05T10:55:33.747Z",
-  "lastSignalRenderAt": "2026-12-05T11:15:39.727Z",
+  "updatedAt": "2026-12-06T01:55:33.522Z",
+  "lastSignalRenderAt": "2026-12-06T01:55:33.522Z",
   "feedChecks": {
-    "checkedAt": "2026-12-06T01:45:35.053Z",
+    "checkedAt": "2026-12-06T01:55:33.650Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-06T01:45:35.053Z",
-        "lastSuccessAt": "2026-12-06T01:45:35.053Z",
+        "checkedAt": "2026-12-06T01:55:33.650Z",
+        "lastSuccessAt": "2026-12-06T01:55:33.650Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-06T01:45:35.053Z",
-        "lastSuccessAt": "2026-12-06T01:45:35.053Z",
+        "checkedAt": "2026-12-06T01:55:33.650Z",
+        "lastSuccessAt": "2026-12-06T01:55:33.650Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-06T01:45:35.053Z",
-        "lastSuccessAt": "2026-12-06T01:45:35.053Z",
-        "changed": false
+        "checkedAt": "2026-12-06T01:55:33.650Z",
+        "lastSuccessAt": "2026-12-06T01:55:33.650Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
