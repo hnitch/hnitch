@@ -103,7 +103,7 @@
         "rating": 3.75,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1780183215i/248285113.jpg",
         "pages": 544,
-        "averageRating": 4.44,
+        "averageRating": 4.43,
         "published": "2026-10-13",
         "dateAdded": "",
         "readAt": "November 13, 2026 08:02",
@@ -195,34 +195,34 @@
     "username": "hnitch",
     "avatarHash": "bc623f7b849a",
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-12-08T04:58:04.550Z"
+    "lastAttemptAt": "2026-12-08T16:18:15.217Z"
   },
-  "updatedAt": "2026-12-08T04:58:37.415Z",
-  "lastSignalRenderAt": "2026-12-08T04:58:37.415Z",
+  "updatedAt": "2026-12-08T16:18:39.247Z",
+  "lastSignalRenderAt": "2026-12-08T16:18:39.247Z",
   "feedChecks": {
-    "checkedAt": "2026-12-08T04:58:37.843Z",
+    "checkedAt": "2026-12-08T16:18:39.477Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-08T04:58:37.843Z",
-        "lastSuccessAt": "2026-12-08T04:58:37.843Z",
+        "checkedAt": "2026-12-08T16:18:39.477Z",
+        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
         "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-08T04:58:37.843Z",
-        "lastSuccessAt": "2026-12-08T04:58:37.843Z",
+        "checkedAt": "2026-12-08T16:18:39.477Z",
+        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-08T04:58:37.843Z",
-        "lastSuccessAt": "2026-12-08T04:58:37.843Z",
+        "checkedAt": "2026-12-08T16:18:39.477Z",
+        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
         "changed": false
       },
       "instagram": {
         "status": "delayed",
-        "checkedAt": "2026-12-08T04:58:37.843Z",
+        "checkedAt": "2026-12-08T16:18:39.477Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     },
@@ -237,16 +237,16 @@
   "metadataChecks": {
     "goodreads": {
       "243250179": "2026-12-08T04:58:07.229Z",
-      "248285113": "2026-12-07T11:00:35.879Z",
+      "248285113": "2026-12-08T16:18:16.874Z",
       "257119361": "2026-12-07T17:25:37.346Z",
       "259505186": "2026-12-08T04:58:07.229Z",
-      "263425266": "2026-12-07T11:00:35.879Z"
+      "263425266": "2026-12-08T16:18:16.874Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-07T11:20:30.839Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-07T11:20:30.839Z",
-      "https://letterboxd.com/film/clayface/": "2026-12-07T11:20:30.839Z",
-      "https://letterboxd.com/film/carrie-2026/": "2026-12-07T11:20:30.839Z"
+      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-08T16:18:15.215Z",
+      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-08T16:18:15.215Z",
+      "https://letterboxd.com/film/clayface/": "2026-12-08T16:18:15.215Z",
+      "https://letterboxd.com/film/carrie-2026/": "2026-12-08T16:18:15.215Z"
     }
   }
 }
