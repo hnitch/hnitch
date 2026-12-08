@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-06T01:55:33.522Z" format="relative" format-style="long" title="2026-12-06T01:55:33.522Z">1 day ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-07T19:05:32.441Z" format="relative" format-style="long" title="2026-12-07T19:05:32.441Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-08T04:58:37.415Z" format="relative" format-style="long" title="2026-12-08T04:58:37.415Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-08T04:58:37.843Z" format="relative" format-style="long" title="2026-12-08T04:58:37.843Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,9 +34,9 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/book/show/226052944-the-knight-and-the-moth"><img src="./assets/activity/goodreads-current.svg?v=63a35609e1" width="100%" alt="currently reading The Knight and the Moth" /></a>
+<a href="https://www.goodreads.com/book/show/259505186-bodies-of-magic"><img src="./assets/activity/goodreads-current.svg?v=6fb37b92d9" width="100%" alt="currently reading Bodies of Magic" /></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=0108e8e390" width="100%" alt="Read: Scorpion Deep" /></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=7608813281" width="100%" alt="Read: Scorpion Deep" /></a>
 
 <a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=2d5fd82b00" width="100%" alt="Read: Steelborn" /></a>
 
