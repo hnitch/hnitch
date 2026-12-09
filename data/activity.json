@@ -200,24 +200,24 @@
   "updatedAt": "2026-12-09T14:13:15.439Z",
   "lastSignalRenderAt": "2026-12-09T15:13:45.014Z",
   "feedChecks": {
-    "checkedAt": "2026-12-09T16:10:46.106Z",
+    "checkedAt": "2026-12-09T16:20:34.572Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-09T16:10:46.106Z",
-        "lastSuccessAt": "2026-12-09T16:10:46.106Z",
+        "checkedAt": "2026-12-09T16:20:34.572Z",
+        "lastSuccessAt": "2026-12-09T16:20:34.572Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-09T16:10:46.106Z",
-        "lastSuccessAt": "2026-12-09T16:10:46.106Z",
+        "checkedAt": "2026-12-09T16:20:34.572Z",
+        "lastSuccessAt": "2026-12-09T16:20:34.572Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-09T16:10:46.106Z",
-        "lastSuccessAt": "2026-12-09T16:10:46.106Z",
+        "checkedAt": "2026-12-09T16:20:34.572Z",
+        "lastSuccessAt": "2026-12-09T16:20:34.572Z",
         "changed": false
       },
       "instagram": {
@@ -238,15 +238,15 @@
     "goodreads": {
       "240370688": "2026-12-09T14:12:56.491Z",
       "243250179": "2026-12-09T14:12:56.491Z",
-      "248285113": "2026-12-08T16:18:16.874Z",
+      "248285113": "2026-12-09T16:20:32.989Z",
       "257119361": "2026-12-09T01:56:46.919Z",
-      "263425266": "2026-12-08T16:18:16.874Z"
+      "263425266": "2026-12-09T16:20:32.989Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-08T16:18:15.215Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-08T16:18:15.215Z",
-      "https://letterboxd.com/film/clayface/": "2026-12-08T16:18:15.215Z",
-      "https://letterboxd.com/film/carrie-2026/": "2026-12-08T16:18:15.215Z"
+      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-09T16:20:31.277Z",
+      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-09T16:20:31.277Z",
+      "https://letterboxd.com/film/clayface/": "2026-12-09T16:20:31.277Z",
+      "https://letterboxd.com/film/carrie-2026/": "2026-12-09T16:20:31.277Z"
     }
   }
 }
