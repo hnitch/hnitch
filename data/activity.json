@@ -1,20 +1,6 @@
 {
   "goodreads": {
-    "current": {
-      "bookId": "259505186",
-      "title": "Bodies of Magic",
-      "author": "Freya Marske",
-      "link": "https://www.goodreads.com/book/show/259505186-bodies-of-magic",
-      "rating": 0,
-      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1790094051i/259505186.jpg",
-      "pages": 466,
-      "averageRating": 3.91,
-      "published": "2026-09-17",
-      "dateAdded": "",
-      "readAt": "",
-      "review": "",
-      "readingSessionId": "9eefc710-0878-4c61-af49-0e9e3d7c35dc"
-    },
+    "current": null,
     "recent": [
       {
         "bookId": "243250179",
@@ -195,34 +181,34 @@
     "username": "hnitch",
     "avatarHash": "bc623f7b849a",
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-12-08T16:18:15.217Z"
+    "lastAttemptAt": "2026-12-09T01:56:45.080Z"
   },
-  "updatedAt": "2026-12-08T16:18:39.247Z",
-  "lastSignalRenderAt": "2026-12-08T16:18:39.247Z",
+  "updatedAt": "2026-12-09T01:57:25.421Z",
+  "lastSignalRenderAt": "2026-12-09T01:57:25.421Z",
   "feedChecks": {
-    "checkedAt": "2026-12-08T16:18:39.477Z",
+    "checkedAt": "2026-12-09T01:57:25.603Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-08T16:18:39.477Z",
-        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
+        "checkedAt": "2026-12-09T01:57:25.603Z",
+        "lastSuccessAt": "2026-12-09T01:57:25.603Z",
         "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-08T16:18:39.477Z",
-        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
+        "checkedAt": "2026-12-09T01:57:25.603Z",
+        "lastSuccessAt": "2026-12-09T01:57:25.603Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-08T16:18:39.477Z",
-        "lastSuccessAt": "2026-12-08T16:18:39.477Z",
+        "checkedAt": "2026-12-09T01:57:25.603Z",
+        "lastSuccessAt": "2026-12-09T01:57:25.603Z",
         "changed": false
       },
       "instagram": {
         "status": "delayed",
-        "checkedAt": "2026-12-08T16:18:39.477Z",
+        "checkedAt": "2026-12-09T01:57:25.603Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     },
@@ -238,8 +224,7 @@
     "goodreads": {
       "243250179": "2026-12-08T04:58:07.229Z",
       "248285113": "2026-12-08T16:18:16.874Z",
-      "257119361": "2026-12-07T17:25:37.346Z",
-      "259505186": "2026-12-08T04:58:07.229Z",
+      "257119361": "2026-12-09T01:56:46.919Z",
       "263425266": "2026-12-08T16:18:16.874Z"
     },
     "letterboxd": {
