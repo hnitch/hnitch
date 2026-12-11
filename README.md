@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-10T14:15:37.406Z" format="relative" format-style="long" title="2026-12-10T14:15:37.406Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-11T01:25:33.322Z" format="relative" format-style="long" title="2026-12-11T01:25:33.322Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-11T01:35:34.171Z" format="relative" format-style="long" title="2026-12-11T01:35:34.171Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-11T01:35:34.396Z" format="relative" format-style="long" title="2026-12-11T01:35:34.396Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/redred/1887671065?i=1887671067&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=a52755f4aa" width="100%" alt="last played REDRED by CORTIS" /></a>
+<a href="https://music.apple.com/us/album/hate-that-i-made-you-love-me/1895420874?i=6763656725&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=87b35fdc2d" width="100%" alt="last played hate that i made you love me by Ariana Grande" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>

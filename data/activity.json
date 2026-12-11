@@ -181,10 +181,10 @@
     ]
   },
   "appleMusic": {
-    "title": "REDRED",
-    "artist": "CORTIS",
-    "album": "GREENGREEN - EP",
-    "link": "https://music.apple.com/us/album/redred/1887671065?i=1887671067&uo=4",
+    "title": "hate that i made you love me",
+    "artist": "Ariana Grande",
+    "album": "petal",
+    "link": "https://music.apple.com/us/album/hate-that-i-made-you-love-me/1895420874?i=6763656725&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -197,28 +197,28 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-10T20:45:34.294Z"
   },
-  "updatedAt": "2026-12-10T14:15:37.406Z",
-  "lastSignalRenderAt": "2026-12-10T14:36:14.956Z",
+  "updatedAt": "2026-12-11T01:35:34.171Z",
+  "lastSignalRenderAt": "2026-12-11T01:35:34.171Z",
   "feedChecks": {
-    "checkedAt": "2026-12-11T01:25:33.322Z",
+    "checkedAt": "2026-12-11T01:35:34.396Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-11T01:25:33.322Z",
-        "lastSuccessAt": "2026-12-11T01:25:33.322Z",
+        "checkedAt": "2026-12-11T01:35:34.396Z",
+        "lastSuccessAt": "2026-12-11T01:35:34.396Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-11T01:25:33.322Z",
-        "lastSuccessAt": "2026-12-11T01:25:33.322Z",
+        "checkedAt": "2026-12-11T01:35:34.396Z",
+        "lastSuccessAt": "2026-12-11T01:35:34.396Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-11T01:25:33.322Z",
-        "lastSuccessAt": "2026-12-11T01:25:33.322Z",
-        "changed": false
+        "checkedAt": "2026-12-11T01:35:34.396Z",
+        "lastSuccessAt": "2026-12-11T01:35:34.396Z",
+        "changed": true
       },
       "instagram": {
         "status": "delayed",
