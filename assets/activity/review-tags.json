@@ -1,7 +1,17 @@
 [
   {
-    "title": "Scorpion Deep",
+    "title": "Immortal Consequences",
     "index": 0,
+    "key": "c706f79f1183f78a794fdf77a776557967df4df97613beccb3fbcdff2e54c1b0",
+    "editable": true,
+    "labels": [
+      "bit of a reading slump but WE’RE SO BACK"
+    ],
+    "signoff": true
+  },
+  {
+    "title": "Scorpion Deep",
+    "index": 1,
     "key": "ac2a8f93b0bbed5172fac7a01e783d147c52cb9b03e6849d3aca36df67d50280",
     "editable": true,
     "labels": [
@@ -12,7 +22,7 @@
   },
   {
     "title": "Steelborn",
-    "index": 1,
+    "index": 2,
     "key": "490dade39a21508e5efccafb3fd9465809265cb6b2a84e82ca79de1ba9bf8d8a",
     "editable": true,
     "labels": [
@@ -24,7 +34,7 @@
   },
   {
     "title": "Reap & Sow",
-    "index": 2,
+    "index": 3,
     "key": "2b1793d114dda122df70c9b32f2b3fe1195bbc0dd3b8a466b550175c51881cea",
     "editable": true,
     "labels": [
@@ -36,15 +46,10 @@
   },
   {
     "title": "Under the Iron Sky",
-    "index": 3,
     "key": "c3cc702491df326fa68eae44dd7601c3de77aae4e5f06d819f8341fdf1a17d06",
-    "editable": true,
-    "labels": [
-      "my kind of dystopia",
-      "wanted more perspectives",
-      "that ending"
-    ],
-    "signoff": false
+    "offProfile": true,
+    "editable": false,
+    "labels": []
   },
   {
     "title": "Victorious",
