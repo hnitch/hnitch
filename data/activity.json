@@ -176,26 +176,26 @@
     "lastAttemptAt": "2026-12-11T21:05:32.315Z"
   },
   "updatedAt": "2026-12-12T01:00:43.161Z",
-  "lastSignalRenderAt": "2026-12-12T01:00:43.161Z",
+  "lastSignalRenderAt": "2026-12-12T01:20:35.544Z",
   "feedChecks": {
-    "checkedAt": "2026-12-12T01:10:42.325Z",
+    "checkedAt": "2026-12-12T01:20:35.715Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-12T01:10:42.325Z",
-        "lastSuccessAt": "2026-12-12T01:10:42.325Z",
+        "checkedAt": "2026-12-12T01:20:35.715Z",
+        "lastSuccessAt": "2026-12-12T01:20:35.715Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-12T01:10:42.325Z",
-        "lastSuccessAt": "2026-12-12T01:10:42.325Z",
+        "checkedAt": "2026-12-12T01:20:35.715Z",
+        "lastSuccessAt": "2026-12-12T01:20:35.715Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-12T01:10:42.325Z",
-        "lastSuccessAt": "2026-12-12T01:10:42.325Z",
+        "checkedAt": "2026-12-12T01:20:35.715Z",
+        "lastSuccessAt": "2026-12-12T01:20:35.715Z",
         "changed": false
       },
       "instagram": {
