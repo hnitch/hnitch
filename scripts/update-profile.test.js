@@ -598,6 +598,12 @@ test("manual tag edits preserve RTC, survive a rerender, and expire with the sou
   await fs.writeFile(file,JSON.stringify(snapshot));run("--render-cached");
   assert.deepEqual((await editor())[0].labels,["the ending won me over"]);
   assert.throws(()=>run("--edit-tags",edit));
+
+  const [current] = await editor();
+  const extended = {key: current.key, before: current.labels, labels: ["a".repeat(21), "b".repeat(21), "c".repeat(22)]};
+  assert.throws(() => run("--edit-tags", {...extended, labels: [...extended.labels.slice(0,2), "c".repeat(23)]}));
+  run("--edit-tags", extended);
+  assert.deepEqual((await editor())[0].labels, extended.labels);
 });
 
 test("manual Goodreads reads bypass caches and compare review text independently of shelf order", async () => {

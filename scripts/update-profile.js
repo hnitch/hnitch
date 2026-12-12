@@ -788,7 +788,11 @@ export function renderBookTile(book, artwork, index) {
     { fill: "#36302d", text: "#f3d4aa" },
     { fill: "#243a3a", text: "#b1e9e1" },
   ];
-  const desiredWidths = moods.map((label) => 27 + label.length * 7.1);
+  // Use a little of the side padding for the last four characters of a full row.
+  // This keeps the same type size as a 60-character row, even with a wide rating.
+  const extra = labels.length === 3 ? Math.max(0, labels.join("").length - 60) : 0;
+  const padding = 27 - Math.min(4, extra) * 7.1 / 3;
+  const desiredWidths = moods.map((label) => padding + label.length * 7.1);
   const availableWidth = 836 - chipX - Math.max(0, moods.length - 1) * 10;
   const chipScale = Math.min(1, availableWidth / (desiredWidths.reduce((sum, width) => sum + width, 0) || 1));
   const chips = moods.map((label, chipIndex) => {
@@ -1328,7 +1332,7 @@ async function editTags(edit) {
   if (!Array.isArray(next) || !next.length || next.length > (signoff ? 2 : 3)
     || new Set(next).size !== next.length || next.some(label => typeof label !== "string"
       || !label.trim() || label.trim() !== label || label.length > 58 || /[\x00-\x1f\x7f]/.test(label))
-    || next.join("").length > 60) throw Error("Invalid tag text.");
+    || next.join("").length > (next.length === 3 ? 64 : 60)) throw Error("Invalid tag text.");
   if (JSON.stringify(next) === JSON.stringify(labels)) return;
   const overrides = await readOverrides();
   overrides[edit.key] = next;
