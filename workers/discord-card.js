@@ -148,7 +148,7 @@ async function fetchDataUri(url, fetcher) {
   }
 }
 
-export function renderDiscordCard(data, avatar, guildBadge) {
+export function renderDiscordCard(data, avatar, guildBadge, compact = false) {
   const statuses = {
     online: { color: "#3ba55d", label: "online" },
     idle: { color: "#faa81a", label: "idle" },
@@ -162,6 +162,19 @@ export function renderDiscordCard(data, avatar, guildBadge) {
   const avatarMarkup = avatar
     ? `<image href="${avatar}" x="34" y="32" width="132" height="132" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar)"/>`
     : `<circle cx="100" cy="98" r="66" fill="#4b3a67"/><text x="100" y="112" fill="#fffaf5" class="sans" font-size="38" font-weight="800" text-anchor="middle">HN</text>`;
+  if (compact) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="344" height="164" viewBox="0 0 344 164" role="img" aria-label="${escapeDisplay(data.username)} · ${presence.label}">
+    <defs><clipPath id="avatar"><circle cx="100" cy="98" r="66"/></clipPath><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1b2531"/><stop offset="1" stop-color="#28364a"/></linearGradient></defs>
+    <rect x="1" y="1" width="342" height="162" rx="19" fill="url(#bg)" stroke="#526378" stroke-width="1.5"/>
+    <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <g transform="translate(-4 -2) scale(.65)">${avatarMarkup}</g>
+    <circle cx="92" cy="94" r="9" fill="${presence.color}" stroke="#1b2531" stroke-width="3"/>
+    <text x="121" y="30" font-size="12" font-weight="800" fill="#abb1ff">DISCORD   ↗</text>
+    ${wrappedText({x:121,y:39,width:205,height:30,value:data.displayName,size:22,weight:800,lineHeight:1})}
+    ${wrappedText({x:121,y:71,width:205,height:36,value:"@"+data.username+" · "+presence.label,size:14,color:"#d4c4df",weight:650,lineHeight:1.1})}
+    ${wrappedText({x:16,y:112,width:312,height:36,value:data.activity+" · "+deviceText,size:14,color:"#c1b4ce",weight:600,lineHeight:1.1})}
+    </g></svg>`;
+  }
   const guildX = Math.min(500, 196 + data.displayName.length * 19 + 16);
   const guildIdentity = data.guildTag
     ? `<g transform="translate(${guildX - 636} 8)"><rect x="636" y="45" width="78" height="32" rx="16" fill="#fff" opacity=".08"/>${guildBadge ? `<image href="${guildBadge}" x="648" y="52" width="18" height="18" preserveAspectRatio="xMidYMid meet"/>` : `<path d="M656 51l8 9-8 9-8-9z" fill="#ded5e5" opacity=".9"/>`}<text x="687" y="66" fill="#ded5e5" font-size="11.5" font-weight="800" text-anchor="middle">${escapeDisplay(data.guildTag)}</text></g>`
@@ -309,7 +322,7 @@ export async function handleRequest(request, fetcher = globalThis.fetch) {
     // The public card remains usable and on-brand during upstream outages.
   }
 
-  const svg = renderDiscordCard(data, avatar, guildBadge);
+  const svg = renderDiscordCard(data, avatar, guildBadge, url.searchParams.get("compact") === "1");
   return new Response(request.method === "HEAD" ? null : svg, { status: 200, headers: svgHeaders });
 }
 

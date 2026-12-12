@@ -183,3 +183,10 @@ test("preserves the custom card during an upstream outage", async () => {
   assert.match(svg, /presence unavailable/);
   assert.match(svg, /suspiciously long coffee break/);
 });
+
+test("compact presence keeps the status during a service outage", async () => {
+  const response = await handleRequest(new Request("https://example.com/discord.svg?compact=1"),async()=>{throw Error("offline")});
+  const svg=await response.text();
+  assert.match(svg,/viewBox="0 0 344 164"/);
+  assert.match(svg,/presence unavailable/);
+});

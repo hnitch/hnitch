@@ -408,7 +408,7 @@ test("cached rendering keeps both timestamps and the compact strip without incre
   execFileSync(process.execPath, [fileURLToPath(new URL("update-profile.js", import.meta.url)), "--render-cached"], { cwd: root });
   const corrected = JSON.parse(await fs.readFile(path.join(root, "data/activity.json"), "utf8"));
   assert.equal(corrected.goodreads.recent[0].pages, 777);
-  assert.equal(corrected.updatedAt, snapshot.updatedAt);
+  assert.notEqual(corrected.updatedAt, snapshot.updatedAt); // An edition change is visible on the card.
   assert.deepEqual(corrected.feedChecks, snapshot.feedChecks);
   assert.match(await fs.readFile(path.join(root, "assets/activity/goodreads-1.svg"), "utf8"), /777p/);
 });
@@ -610,6 +610,14 @@ test("manual tag edits preserve RTC, survive a rerender, and expire with the sou
   const edit={key:book.key,before:book.labels,labels:["undecided for now"]};
   run("--edit-tags",edit);run("--render-cached");
   assert.deepEqual((await editor())[0].labels,edit.labels);
+  assert.deepEqual((await editor())[0].history,[book.labels]);
+  assert.notEqual(JSON.parse(await fs.readFile(file)).updatedAt,snapshot.updatedAt);
+  const mobile=await fs.readFile(path.join(dir,"assets/activity/goodreads-1-mobile.svg"),"utf8");
+  assert.match(mobile,/undecided for now/);
+  assert.match(mobile,/>rtc<\/text>/);
+  const html=await fs.readFile(path.join(dir,"README.md"),"utf8");
+  assert.match(html,/<picture><source media="\(max-width: 767px\)" srcset="[^"]+goodreads-1-mobile.svg/);
+  assert.doesNotMatch(html,/<picture>[^<]*<picture>/);
   assert.match(await fs.readFile(path.join(dir,"assets/activity/goodreads-1.svg"),"utf8"),/>rtc<\/text>/);
   assert.throws(()=>run("--edit-tags",edit));
   snapshot.goodreads.recent[0].review="the ending won me over";
@@ -650,4 +658,42 @@ test('finished cards rank all candidates before truncation and preserve known da
   assert.deepEqual(shelf.recent.map(b=>b.bookId),['29','22','18','13']);
   assert.deepEqual(shelf.earlier.map(b=>b.readAt),['2026-11-10']);
   assert.equal(shelf.earlier[0].review,undefined);
+});
+
+test("visible signal ignores hidden plays, out-of-view books, and expired diary rows", () => {
+  const a={goodreads:{recent:[]},letterboxd:{recent:[]},musicStatus:{enabled:false},appleMusic:{title:"a"}};
+  const b={goodreads:{recent:[],earlier:[{title:"old"}]},letterboxd:{recent:[],history:[{rating:4}]},musicStatus:{enabled:false},appleMusic:{title:"b"}};
+  assert.equal(dataChanged(a,b),false);
+  assert.equal(dataChanged(b,{...b,musicStatus:{enabled:true}}),true);
+  assert.equal(dataChanged({...b,musicStatus:{}},{...b,musicStatus:{},appleMusic:{title:"b",observedAt:"now",position:6}}),false);
+});
+
+test("music outages, repeats and intentional hides are independent",async()=>{
+  const {observeMusic,musicChoice,visible}=await import("./music-status.js");
+  const song={title:"Track",artist:"Artist",source:"apple-history"};
+  const snapshot={musicStatus:{enabled:true,autoHide:true},appleMusic:song};
+  const observe=(h,checkStatus)=>snapshot.musicStatus=observeMusic(snapshot,{checkStatus,data:song},new Date(h*3600000));
+  observe(0,"ok");observe(24,"ok");
+  assert.ok(song.stale);assert.ok(visible(snapshot.musicStatus));
+  observe(25,"delayed");assert.ok(visible(snapshot.musicStatus));
+  observe(31,"delayed");assert.ok(!visible(snapshot.musicStatus));
+  observe(32,"ok");assert.ok(visible(snapshot.musicStatus));
+  snapshot.musicStatus=musicChoice(snapshot.musicStatus,"hide",new Date());
+  observe(33,"ok");assert.ok(!visible(snapshot.musicStatus));
+  assert.ok(!visible(musicChoice(snapshot.musicStatus,"auto-off",new Date())));
+});
+
+test("a diary log leaving RSS keeps its rating and count, edits replace the same log",async()=>{
+  const entry=(slug,date,rating)=>`<item><title>Same</title><link>https://letterboxd.com/hnitch/film/same/${slug}</link><letterboxd:rewatch>${slug?"Yes":"No"}</letterboxd:rewatch><letterboxd:watchedDate>${date}</letterboxd:watchedDate><letterboxd:memberRating>${rating}</letterboxd:memberRating></item>`;
+  const read=async(previous,logs)=>(await readLetterboxd(previous,{},async url=>url.endsWith("/rss/")?`<rss><channel>${logs}</channel></rss>`:"")).data;
+  const first=await read(null,entry("","2026-11-04",4));
+  const second=await read(first,entry("1/","2026-11-05",4.5));
+  const third=await read(second,entry("1/","2026-11-05",3));
+  assert.deepEqual(third.recent[0].rewatchStats,{logged:2,partial:false,daysApart:1,previousRating:4});
+  assert.equal(third.history.length,2);
+  const svg=renderFilmTile(third.recent[0],null,0);
+  assert.match(svg,/4 → 3/);
+  assert.match(svg,/watched Nov 2026/);
+  assert.match(svg,/>no written review</);
+  assert.doesNotMatch(svg,/“/);
 });

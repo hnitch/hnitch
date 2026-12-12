@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseReadingProgress, editionTotal } from "./reading-progress.js";
 
-export async function saveReadingProgress({ bookId, input, root = process.cwd() }) {
+export async function saveReadingProgress({ bookId, input, session, root = process.cwd() }) {
   if (!bookId && !input) return false;
   if (!/^\d+$/.test(String(bookId ?? "")) || !String(input ?? "").trim()) {
     throw new Error("Both the current Goodreads book ID and progress are required");
@@ -13,6 +13,9 @@ export async function saveReadingProgress({ bookId, input, root = process.cwd() 
   const current = activity.goodreads?.current;
   if (!current || String(current.bookId) !== String(bookId)) {
     throw new Error("The book changed since the shortcut opened. Run it again to load the current book.");
+  }
+  if (session && session !== (current.readingSessionId || current.dateAdded)) {
+    throw Error("Reading session changed. Reload the current book.");
   }
   const editionsFile = path.join(root, "data", "book-editions.json");
   let editions = {};
@@ -57,7 +60,7 @@ export async function verifyReadingProgress({ bookId, root = process.cwd() }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const operation = process.argv.includes("--verify")
     ? verifyReadingProgress({ bookId: process.env.READING_BOOK_ID })
-    : saveReadingProgress({ bookId: process.env.READING_BOOK_ID, input: process.env.READING_PROGRESS });
+    : saveReadingProgress({ bookId: process.env.READING_BOOK_ID, session: process.env.READING_SESSION, input: process.env.READING_PROGRESS });
   operation
     .catch((error) => { console.error(error.message); process.exitCode = 1; });
 }

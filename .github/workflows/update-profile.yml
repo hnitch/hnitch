@@ -15,7 +15,7 @@ on:
       music_visibility:
         description: "Apple Music widget visibility"
         type: choice
-        options: [unchanged, show, hide]
+        options: [unchanged, show, hide, auto-on, auto-off]
         default: unchanged
       check_music:
         description: "Check only Apple Music"
@@ -27,6 +27,14 @@ on:
         required: false
       reading_book_id:
         description: "Current Goodreads book ID (leave blank for a normal refresh)"
+        required: false
+        type: string
+      instagram_action:
+        description: "Retry Instagram or publish a prepared avatar from settings"
+        required: false
+        type: string
+      reading_session:
+        description: "Expected reading session from settings"
         required: false
         type: string
       reading_progress:
@@ -72,14 +80,21 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           READING_BOOK_ID: ${{ inputs.reading_book_id }}
+          READING_SESSION: ${{ inputs.reading_session }}
           READING_PROGRESS: ${{ inputs.reading_progress }}
         run: node scripts/save-reading-progress.js
 
       - name: Apply music widget visibility
-        if: ${{ inputs.music_visibility == 'show' || inputs.music_visibility == 'hide' }}
+        if: ${{ inputs.music_visibility != '' && inputs.music_visibility != 'unchanged' }}
         env:
           VISIBILITY: ${{ inputs.music_visibility }}
         run: node scripts/update-profile.js --music-visibility "$VISIBILITY"
+
+      - name: Update Instagram avatar
+        if: ${{ inputs.instagram_action != '' }}
+        env:
+          INSTAGRAM_ACTION: ${{ inputs.instagram_action }}
+        run: node scripts/update-profile.js --instagram
 
       - name: Check Apple Music
         if: ${{ inputs.check_music }}
@@ -94,7 +109,7 @@ jobs:
         run: node scripts/update-profile.js --edit-tags
 
       - name: Refresh books , films , music , and Instagram
-        if: ${{ inputs.music_visibility != 'show' && inputs.music_visibility != 'hide' && inputs.review_tag_edit == '' && !inputs.check_music }}
+        if: ${{ (inputs.music_visibility == 'unchanged' || inputs.music_visibility == '') && inputs.instagram_action == '' && inputs.review_tag_edit == '' && !inputs.check_music }}
         env:
           MANUAL_REVIEW_RUN_ID: ${{ inputs.refresh_origin == 'manual-review' && github.run_id || '' }}
           MUSIC_EVENT_JSON: ${{ toJson(github.event.client_payload) }}

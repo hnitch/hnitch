@@ -1,3 +1,6 @@
+import {compactCard, introductions} from './mobile-cards.js';
+import {tagLayout} from './tag-layout.mjs';
+import {visible, observeMusic, musicChoice} from './music-status.js';
 import {finishedShelf} from './finished-books.js';
 import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
@@ -22,7 +25,7 @@ const README_FILE = path.join(ROOT, "README.md");
 const DISCORD_USER_ID = "690729789702537336";
 const MUSIC_PROFILE_URL = "https://music.apple.com/profile/hnitch";
 const LIVE_DISCORD_CARD_URL = "https://hnitch-discord-card.haarshaan.workers.dev/discord.svg?v=3.11.0";
-const RENDER_VERSION = "3.11.1";
+const RENDER_VERSION = "3.12.0";
 const INSTAGRAM_REFRESH_MS = 24 * 60 * 60_000;
 const INSTAGRAM_RETRY_MS = 6 * 60 * 60_000;
 const SIGNAL_FRESH_MS = 15 * 60_000;
@@ -278,26 +281,29 @@ function letterboxdFilmUrl(link) {
   return slug ? `https://letterboxd.com/film/${slug}/` : null;
 }
 
-// RSS contains one item per diary entry. Title cards use only the newest item,
-// but older entries can still supply a comparison for that specific viewing.
-function rewatchStats(current, items) {
-  const link = first(current.link);
-  const filmUrl = letterboxdFilmUrl(link);
-  if (!filmUrl) return;
+// Persist only dated diary observations. A corrected entry replaces its
+// earlier value, while a disappearing RSS item keeps its last known rating.
+function diaryHistory(items, saved = []) {
   const entries = new Map();
   for (const item of items) {
     const itemLink = first(item.link);
-    if (letterboxdFilmUrl(itemLink) !== filmUrl || entries.has(itemLink)) continue;
+    if (!letterboxdFilmUrl(itemLink) || entries.has(itemLink)) continue;
     const date = first(item["letterboxd:watchedDate"]);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))
         || new Date(date).toISOString().slice(0, 10) !== date) continue;
     entries.set(itemLink, {
       link: itemLink, date, firstWatch: first(item["letterboxd:rewatch"]) === "No",
-      rating: Number(first(item["letterboxd:memberRating"])),
+      rating: Number(first(item["letterboxd:memberRating"])) || 0,
     });
   }
+  for (const entry of saved) if (!entries.has(entry.link)) entries.set(entry.link, entry);
   // Stable sort retains feed order for two viewings logged on the same day.
-  const history = [...entries.values()].sort((a, b) => b.date.localeCompare(a.date));
+  return [...entries.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function rewatchStats(link, diary) {
+  const filmUrl = letterboxdFilmUrl(link);
+  const history = diary.filter(entry => letterboxdFilmUrl(entry.link) === filmUrl);
   const index = history.findIndex(entry => entry.link === link);
   if (index < 0 || !history[index + 1]) return;
   const previous = history[index + 1];
@@ -346,15 +352,21 @@ export async function readLetterboxd(previous, checks = {}, fetcher = fetchText,
   const feed = await parseStringPromise(await fetcher(SOURCES.letterboxd));
   requireRssChannel(feed);
   const items = feed?.rss?.channel?.[0]?.item ?? [];
+  const history = diaryHistory(items, previous?.history);
+  const dates = new Map(history.map(e => [e.link, e.date]));
   const seen = new Set();
   const entries = [];
   for (const item of items) {
     const film = normaliseFilm(item);
-    const key = `${film.title}:${film.year}`;
+    const key = letterboxdFilmUrl(film.link);
+    if (!key) continue;
+    if (dates.has(film.link)) film.watchedDate = dates.get(film.link);
+    if (first(item["tmdb:tvId"])) film.series = true;
     if (!film.title || seen.has(key)) continue;
     seen.add(key);
     if (film.rewatched) {
-      const stats = rewatchStats(item, items);
+      const stats = rewatchStats(film.link, history)
+        ?? previous?.recent?.find(entry => entry.link === film.link)?.rewatchStats;
       if (stats) film.rewatchStats = stats;
     }
     entries.push({ film, seriesId: decode(first(item["tmdb:tvId"])) });
@@ -392,7 +404,7 @@ export async function readLetterboxd(previous, checks = {}, fetcher = fetchText,
     }
     return film;
   }));
-  return { data: { recent }, metadataChecks };
+  return { data: { recent, history }, metadataChecks };
 }
 
 export function requireRssChannel(feed) {
@@ -783,29 +795,10 @@ export function renderBookTile(book, artwork, index) {
     ? ratingIcons(rating, mood.color) + (ratingNumber ? `<text x="286" y="205" fill="${mood.color}" font-size="14" font-weight="800" text-anchor="start">${ratingNumber}</text>` : "")
     : `<text x="${164 + ratingWidth / 2}" y="205" fill="${mood.color}" font-size="16" font-weight="800" text-anchor="middle">${ratingText}</text>`;
   const { labels, signoff } = reviewChips(book);
-  const moods = signoff ? [...labels, "rtc"] : labels;
-  let chipX = 164 + ratingWidth + 29;
-  const chipColors = [
-    { fill: "#332b4a", text: "#dccdff" },
-    { fill: "#36302d", text: "#f3d4aa" },
-    { fill: "#243a3a", text: "#b1e9e1" },
-  ];
-  // Use a little of the side padding for the last four characters of a full row.
-  // This keeps the same type size as a 60-character row, even with a wide rating.
-  const extra = labels.length === 3 ? Math.max(0, labels.join("").length - 60) : 0;
-  const padding = 27 - Math.min(4, extra) * 7.1 / 3;
-  const desiredWidths = moods.map((label) => padding + label.length * 7.1);
-  const availableWidth = 836 - chipX - Math.max(0, moods.length - 1) * 10;
-  const chipScale = Math.min(1, availableWidth / (desiredWidths.reduce((sum, width) => sum + width, 0) || 1));
-  const chips = moods.map((label, chipIndex) => {
-    const width = desiredWidths[chipIndex] * chipScale;
-    const x = chipX;
-    chipX += width + 10;
-    const palette = chipColors[chipIndex];
-    return `<rect x="${x}" y="183" width="${width}" height="34" rx="17" fill="${palette.fill}"/><text x="${x + width / 2}" y="205" fill="${palette.text}" font-size="${12 * chipScale}" font-weight="750" text-anchor="middle">${escapeDisplay(label)}</text>`;
-  }).join("");
+  const chipX = 164 + ratingWidth + 29;
+  const {svg:chips} = tagLayout(labels, signoff, chipX);
   const reviewStatus = review ? "read the full review ↗" : reviewPlaceholder || "no written review";
-  const emptyReview = moods.length ? "" : `<rect x="${chipX}" y="183" width="178" height="34" rx="17" fill="#302a3d"/><text x="${chipX + 89}" y="205" fill="#bdb1ca" font-size="12" font-weight="700" text-anchor="middle">${escapeDisplay(reviewStatus)}</text>`;
+  const emptyReview = chips ? "" : `<rect x="${chipX}" y="183" width="178" height="34" rx="17" fill="#302a3d"/><text x="${chipX + 89}" y="205" fill="#bdb1ca" font-size="12" font-weight="700" text-anchor="middle">${escapeDisplay(reviewStatus)}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="242" viewBox="0 0 860 242" role="img" aria-label="${escapeDisplay(book.title)} by ${escapeDisplay(book.author)}" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19222d"/><stop offset="1" stop-color="#252532"/></linearGradient><style>.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}</style></defs>
   <rect x="1" y="1" width="858" height="240" rx="25" fill="url(#bg)" stroke="#526378" stroke-width="2"/>
@@ -819,7 +812,7 @@ export function renderBookTile(book, artwork, index) {
   <text x="164" y="160" fill="#978a9f" font-size="12.5" font-weight="600">${escapeDisplay(facts)}</text>
   <g role="img" aria-label="${ratingLabel}"><title>${ratingLabel}</title>${ratingPillBackground(ratingWidth, mood.background, exactRating && rating === 5)}${ratingMarkup}</g>
   <path d="M${174 + ratingWidth} 187v26" stroke="#776a88" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  ${chips}${emptyReview}</g>
+  <g id="review-tags" data-start="${chipX}">${chips}${emptyReview}</g></g>
   </svg>`;
 }
 
@@ -836,7 +829,7 @@ function rewatchHeader(film) {
 }
 
 export function renderFilmTile(film, artwork, index) {
-  const note = film.review || (film.liked ? "liked. evidence duly noted." : "logged without further comment.");
+  const note = film.review ? `“${film.review}”` : "no written review";
   const releaseMonth = monthYear(film.releaseDate);
   const releaseLabel = releaseMonth ? `${film.releaseUpcoming ? "releases" : "released"} ${releaseMonth}` : film.year;
   const rating = normaliseRating(film.rating);
@@ -855,8 +848,8 @@ export function renderFilmTile(film, artwork, index) {
   ${cover({ dataUri: artwork, x: 24, y: 20, width: 118, height: 180, radius: 10 })}
   <g class="sans"><g transform="translate(168 25)"><circle cx="8" cy="8" r="8" fill="#ff8000"/><circle cx="22" cy="8" r="8" fill="#00e054"/><circle cx="36" cy="8" r="8" fill="#40bcf4"/></g>${rewatchHeader(film)}<text x="808" y="38" fill="#8298a8" font-size="12" font-weight="800" text-anchor="end" letter-spacing="1.1">WATCH 0${index + 1}</text>
   ${wrappedText({ x: 168, y: 55, width: 630, height: 63, value: film.title, size: 28, weight: 800, lineHeight: 1.04 })}
-  <text x="168" y="139" fill="${theme.muted}" font-size="14" font-weight="700">${escapeDisplay(releaseLabel)}${film.liked ? "  ·  ♥ liked" : ""}</text><g transform="translate(${808 - ratingWidth - 164} -78)" role="img" aria-label="${ratingLabel}"><title>${ratingLabel}</title>${ratingPillBackground(ratingWidth, mood.background, rating === 5)}${rating ? ratingIcons(rating, mood.color) + `<text x="286" y="205" fill="${mood.color}" font-size="14" font-weight="800">${rating}</text>` : `<text x="208" y="205" fill="${mood.color}" font-size="14" text-anchor="middle">unrated</text>`}</g>
-  ${wrappedText({ x: 168, y: 154, width: 420, height: 44, value: `“${note}”`, size: 13, weight: 600, color: "#a7b7c2", lineHeight: 1.18, italic: true })}${ratingHistory}</g>
+  <text x="168" y="139" fill="${theme.muted}" font-size="14" font-weight="700">${escapeDisplay([film.series && "series",releaseLabel,film.watchedDate && "watched "+monthYear(film.watchedDate)].filter(Boolean).join(" · "))}${film.liked ? "  ·  ♥ liked" : ""}</text><g transform="translate(${808 - ratingWidth - 164} -78)" role="img" aria-label="${ratingLabel}"><title>${ratingLabel}</title>${ratingPillBackground(ratingWidth, mood.background, rating === 5)}${rating ? ratingIcons(rating, mood.color) + `<text x="286" y="205" fill="${mood.color}" font-size="14" font-weight="800">${rating}</text>` : `<text x="208" y="205" fill="${mood.color}" font-size="14" text-anchor="middle">unrated</text>`}</g>
+  ${wrappedText({ x: 168, y: 154, width: 420, height: 44, value: note, size: 13, weight: film.review ? 600 : 500, color: film.review ? "#a7b7c2" : "#92a6b6", lineHeight: 1.18, italic: Boolean(film.review) })}${ratingHistory}</g>
   </svg>`;
 }
 
@@ -883,6 +876,7 @@ export function renderAppleMusic(data, artwork) {
   const spinClass = data.isNowPlaying ? "spin" : "";
   const playbackNote = data.source === "unavailable"
     ? "history paused · reconnect to resume. no track is guessed."
+    : data.stale ? "same track for over a day · listening history may be delayed."
     : "a little behind the beat · updates may be delayed , not live.";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="270" viewBox="0 0 860 270" role="img" aria-label="${escapeDisplay(data.title)} by ${escapeDisplay(data.artist)} on Apple Music" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2530"/><stop offset=".55" stop-color="#272334"/><stop offset="1" stop-color="#2d1d2a"/></linearGradient><radialGradient id="disc"><stop stop-color="#342a38"/><stop offset=".28" stop-color="#0a080c"/><stop offset=".32" stop-color="#fa243c"/><stop offset=".38" stop-color="#0a080c"/><stop offset="1" stop-color="#17131a"/></radialGradient><style>.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.spin{animation:spin 12s linear infinite;transform-origin:243px 135px}@keyframes spin{to{transform:rotate(360deg)}}</style></defs>
@@ -1056,6 +1050,9 @@ export function staleInstagramData(previous, cachedAvatar, attemptedAt) {
 }
 
 async function readInstagramSource(previous, cachedAvatar) {
+  if (previous?.manual && cachedAvatar && process.env.FORCE_INSTAGRAM_REFRESH !== "1") {
+    return {fresh:false, checkStatus:"manual", data:previous, avatarData:cachedAvatar};
+  }
   if (process.env.FORCE_INSTAGRAM_REFRESH !== "1" && !shouldRefreshInstagram(previous, cachedAvatar)) {
     const delayed = Number.isFinite(Date.parse(previous.lastAttemptAt))
       && (!Number.isFinite(Date.parse(previous.lastSuccessAt)) || Date.parse(previous.lastAttemptAt) > Date.parse(previous.lastSuccessAt));
@@ -1227,48 +1224,145 @@ export function musicSection(readme, music, visibility) {
   return replaceSection(readme, "APPLE-MUSIC-FEED", hidden ? hiddenMarker : `<br/>\n\n${appleMusicMarkup(music)}`);
 }
 
-async function setMusicVisibility(visibility) {
-  if (!["show", "hide"].includes(visibility)) throw Error("Choose show or hide");
+async function initialMusicStatus(snapshot) {
+  if (snapshot.musicStatus) return snapshot.musicStatus;
   const readme = await fs.readFile(README_FILE, "utf8");
-  const { appleMusic } = JSON.parse(await fs.readFile(DATA_FILE, "utf8"));
-  await fs.writeFile(README_FILE, musicSection(readme, appleMusic, visibility));
+  return {enabled:!readme.includes("<!-- music widget hidden -->"), autoHide:false, autoHidden:false};
+}
+
+async function publishChange(snapshot, previous, now) {
+  if (dataChanged(previous, snapshot)) snapshot.updatedAt = now.toISOString();
+  await fs.writeFile(DATA_FILE, JSON.stringify(snapshot,null,2)+"\n");
+  await updateReadme(snapshot, snapshot.updatedAt, now);
+}
+
+async function setMusicVisibility(choice) {
+  const snapshot = await readPrevious();
+  snapshot.musicStatus = await initialMusicStatus(snapshot);
+  const previous = structuredClone(snapshot);
+  const now = new Date();
+  snapshot.musicStatus = musicChoice(previous.musicStatus, choice, now);
+  await publishChange(snapshot, previous, now);
+}
+
+export function manualAvatar(input) {
+  if (typeof input !== "string" || input.length > 48000 || !/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/.test(input)) throw Error("Invalid avatar.");
+  const bytes = Buffer.from(input.split(",")[1], "base64");
+  if (bytes.length < 200 || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) throw Error("Incomplete avatar.");
+  return createHash("sha256").update(bytes).digest("hex").slice(0,12);
+}
+
+async function changeAvatar(input) {
+  const snapshot = await readPrevious();
+  const previous = structuredClone(snapshot);
+  const now = new Date();
+  let avatar = input;
+  if (input === "retry") {
+    process.env.FORCE_INSTAGRAM_REFRESH = "1";
+    const result = await readInstagramSource(snapshot.instagram, await readEmbeddedImage("instagram.svg"));
+    snapshot.instagram = result.data;
+    avatar = result.avatarData;
+    snapshot.feedChecks.sources.instagram = recordFeedChecks(snapshot.feedChecks, {instagram:result}, now).sources.instagram;
+  } else {
+    snapshot.instagram = {...snapshot.instagram, manual:true, avatarHash:manualAvatar(input)};
+    snapshot.feedChecks.sources.instagram = {...snapshot.feedChecks.sources.instagram, status:"manual"};
+  }
+  snapshot.feedChecks.avatarRequest = {id:process.env.GITHUB_RUN_ID, at:now.toISOString(), status:snapshot.feedChecks.sources.instagram.status};
+  await fs.writeFile(path.join(OUTPUT_DIR,"instagram.svg"),renderInstagram(snapshot.instagram,avatar));
+  await publishChange(snapshot, previous, now);
+}
+
+function compactRating(item) {
+  const book = {...item};
+  restoreReviewRating(book);
+  const exact = book.ratingSource !== "unavailable";
+  const value = normaliseRating(exact ? book.rating : book.displayRating);
+  const mood = ratingMood(value);
+  if (!value) return `<text x="121" y="141" font-size="14" fill="${mood.color}">${exact ? "unrated" : "rated on Goodreads"}</text>`;
+  const number = exact ? `<text x="286" y="205" fill="${mood.color}" font-size="16" font-weight="800">${value}</text>` : "";
+  return `<g transform="translate(121 120) scale(.88) translate(-164 -183)">${ratingPillBackground(exact ? 168 : 126,mood.background,exact && value === 5)}${ratingIcons(value,mood.color)}${number}</g>`;
+}
+
+async function mobileMarkup(readme,data) {
+  const readArt = file => fs.readFile(new URL("../assets/"+file+".svg",import.meta.url),"utf8");
+  const cards = introductions(readme.includes("<!-- music widget hidden -->"),await readArt("hero"),await readArt("project"));
+  const items = [
+    ["goodreads-current",data.goodreads.current],
+    ...data.goodreads.recent.map((book,i)=>[`goodreads-${i+1}`,book,i]),
+    ...data.letterboxd.recent.map((film,i)=>[`letterboxd-${i+1}`,film,i]),
+    ["apple-music",data.appleMusic],["instagram",data.instagram],
+  ];
+  const helpers={cover,wrappedText,monthYear,reviewChips,rating:compactRating,appleMusicPath};
+  await Promise.all(items.map(async ([name,item,index])=>{
+    cards[name]=compactCard(name,item,await readEmbeddedImage(name+".svg"),index,helpers);
+  }));
+  await Promise.all(Object.entries(cards).map(([name,svg])=>fs.writeFile(path.join(OUTPUT_DIR,name+"-mobile.svg"),svg)));
+  // Strip only this generator's previous picture wrapper around static assets.
+  return readme.replace(/<picture><source media="\(max-width: 767px\)" [^>]+>(<img [^>]+>)<\/picture>/g,"$1")
+    .replace(/<img src="[^"]*\/([\w-]+)\.svg(?:\?[^"]*)?" width="100%" [^>]+>/g,(img,name)=>{
+      if (name==="discord") return `<picture><source media="(max-width: 767px)" srcset="${LIVE_DISCORD_CARD_URL.split("?")[0]}?compact=1" />${img}</picture>`;
+      if (!Object.hasOwn(cards,name)) return img;
+      const source=`https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/${name}-mobile.svg?v=${assetVersion(cards[name])}`;
+      return `<picture><source media="(max-width: 767px)" srcset="${source}" />${img}</picture>`;
+    });
 }
 
 async function updateReadme(data, updatedAt, now) {
   let readme = await fs.readFile(README_FILE, "utf8");
   readme = replaceSection(readme, "GOODREADS-FEED", goodreadsMarkup(data.goodreads));
   readme = replaceSection(readme, "LETTERBOXD-FEED", letterboxdMarkup(data.letterboxd));
-  readme = musicSection(readme, data.appleMusic);
+  readme = musicSection(readme, data.appleMusic, data.musicStatus ? (visible(data.musicStatus) ? "show" : "hide") : undefined);
   readme = replaceSection(readme, "DISCORD-FEED", discordMarkup());
   readme = replaceSection(readme, "INSTAGRAM-FEED", instagramMarkup(data.instagram));
   readme = replaceSection(readme, "PROFILE-FRESHNESS", freshnessMarkup(updatedAt, data.feedChecks, now));
   readme = replaceSection(readme, "READING-BADGE", `<img src="./assets/activity/reading-status.svg?v=${assetVersion(readingBadgeLabel(data.goodreads.current))}" height="28" alt="${readingBadgeLabel(data.goodreads.current)}" />`);
   await fs.writeFile(path.join(OUTPUT_DIR, "reading-status.svg"), renderReadingBadge(data.goodreads.current));
+  const tagsFile = path.join(OUTPUT_DIR,"review-tags.json");
+  const prior = JSON.parse(await fs.readFile(tagsFile,"utf8").catch(err => {
+    if (err.code === "ENOENT") return "[]";
+    throw err;
+  }));
   const editor = data.goodreads.recent.map((book,index) => ({
     title:book.title, index, key:bookNoteKey(book), editable:Boolean(goodreadsReview(book.review).review),
     ...reviewChips(book),
   }));
+  for (const book of editor) {
+    const old = prior.find(item => item.key === book.key && !item.offProfile);
+    if (!old) continue;
+    // Only previously published sets for this exact review can be restored.
+    const seen = new Set([JSON.stringify(book.labels)]);
+    book.history = [old.labels, ...(old.history || [])].filter(labels => {
+      const key = JSON.stringify(labels);
+      if (!labels?.length || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0,5);
+  }
   for (const book of data.goodreads.earlier || []) {
     editor.push({title:book.title,key:book.key,offProfile:true,editable:false,labels:[]});
   }
-  await fs.writeFile(path.join(OUTPUT_DIR,"review-tags.json"),JSON.stringify(editor,null,2)+"\n");
-  await fs.writeFile(README_FILE, readme);
+  await fs.writeFile(tagsFile,JSON.stringify(editor,null,2)+"\n");
+  await fs.writeFile(README_FILE, await mobileMarkup(readme,data));
+}
+
+// Compare the actual text, destinations and artwork identities. Poll times,
+// reading session IDs, older diary logs and unpublished notes are bookkeeping.
+function visibleContent(snapshot) {
+  const current = snapshot.goodreads?.current;
+  const music = snapshot.appleMusic;
+  return {
+    goodreads: [
+      [current?.link, current?.cover, renderBookCurrent(current, null)],
+      ...(snapshot.goodreads?.recent || []).map((book,i) => [book.link, book.cover, renderBookTile(book,null,i)]),
+    ],
+    letterboxd:(snapshot.letterboxd?.recent || []).map((film,i) => [film.link, film.poster, renderFilmTile(film,null,i)]),
+    appleMusic:visible(snapshot.musicStatus) && music ? [music.link,renderAppleMusic(music,null)] : null,
+    instagram:[snapshot.instagram?.username,snapshot.instagram?.avatarHash],
+  };
 }
 
 export function dataChanged(previous, current) {
-  const old = {
-    goodreads: previous.goodreads,
-    letterboxd: previous.letterboxd,
-    appleMusic: previous.appleMusic,
-    instagram: { username: previous.instagram?.username, avatarHash: previous.instagram?.avatarHash },
-  };
-  const latest = {
-    goodreads: current.goodreads,
-    letterboxd: current.letterboxd,
-    appleMusic: current.appleMusic,
-    instagram: { username: current.instagram?.username, avatarHash: current.instagram?.avatarHash },
-  };
-  return JSON.stringify(old) !== JSON.stringify(latest);
+  return !isDeepStrictEqual(visibleContent(previous), visibleContent(current));
 }
 
 async function readBookEditions() {
@@ -1312,9 +1406,12 @@ async function applyOverrides(books) {
 
 async function checkMusicOnly() {
   const snapshot = await readPrevious();
+  snapshot.musicStatus = await initialMusicStatus(snapshot);
+  const before = structuredClone(snapshot);
   const previous = snapshot.appleMusic;
   const result = await readSource("appleMusic", () => readAppleMusic(previous), snapshot);
   const now = new Date();
+  snapshot.musicStatus = observeMusic(before, result, now);
   const checks = recordFeedChecks(snapshot.feedChecks, {appleMusic:result}, now);
   const check = checks.sources.appleMusic;
   snapshot.feedChecks ??= {sources:{}};
@@ -1322,7 +1419,7 @@ async function checkMusicOnly() {
   if (result.fresh) {
     snapshot.appleMusic = result.data;
     if (check.status === "ok") check.changed = !isDeepStrictEqual(previous,result.data);
-    if (!isDeepStrictEqual(previous,result.data)) snapshot.updatedAt = now.toISOString();
+
     const same = previous.title === result.data.title && previous.artist === result.data.artist;
     const art = result.artworkData || (same && await readEmbeddedImage("apple-music.svg"));
     await fs.writeFile(path.join(OUTPUT_DIR,"apple-music.svg"),renderAppleMusic(result.data,art));
@@ -1330,8 +1427,7 @@ async function checkMusicOnly() {
   const track = music => music?.source === "unavailable" ? "" : [music?.title,music?.artist].filter(Boolean).join(" by ");
   snapshot.feedChecks.musicRequest = {id:process.env.GITHUB_RUN_ID,status:check.status,at:now.toISOString(),
     before:track(previous),after:track(snapshot.appleMusic)};
-  await fs.writeFile(DATA_FILE,JSON.stringify(snapshot,null,2)+"\n");
-  await updateReadme(snapshot,snapshot.updatedAt,now);
+  await publishChange(snapshot,before,now);
 }
 
 async function editTags(edit) {
@@ -1382,7 +1478,7 @@ async function main() {
   const generatedInstagramBytes = generatedInstagramAvatar
     ? Buffer.from(generatedInstagramAvatar.split(",", 2)[1] || "", "base64").length
     : 0;
-  const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 ? generatedInstagramAvatar : null;
+  const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 || previous.instagram?.manual ? generatedInstagramAvatar : null;
   const reviewRun = process.env.MANUAL_REVIEW_RUN_ID;
   let readShelfFetched = false;
   const observedReviews = new Set();
@@ -1439,6 +1535,8 @@ async function main() {
     recent: current.goodreads.recent.map(book => cachedGoodreadsRecentArtwork[previous.goodreads?.recent?.findIndex(old => old.bookId === book.bookId)] || null),
   };
   const now = new Date();
+  previous.musicStatus = await initialMusicStatus(previous);
+  current.musicStatus = observeMusic(previous, appleMusicResult, now);
   const changed = dataChanged(previous, current);
   const updatedAt = changed || !previous.updatedAt ? now.toISOString() : previous.updatedAt;
   const previousSignalRenderAt = Date.parse(previous.lastSignalRenderAt || previous.lastCheckedAt);
@@ -1481,6 +1579,7 @@ async function main() {
       textChanged: reviewTextChanged(previous.goodreads,current.goodreads),
     };
   }
+  if (previous.feedChecks?.avatarRequest) feedChecks.avatarRequest = previous.feedChecks.avatarRequest;
   if (previous.feedChecks?.musicRequest) feedChecks.musicRequest = previous.feedChecks.musicRequest;
   for (const [source,check] of Object.entries(feedChecks.sources)) {
     if (check.status === "ok") check.changed = source === "instagram"
@@ -1498,7 +1597,7 @@ async function main() {
   console.log("profile activity refreshed ✨");
 }
 
-// Restyle the last-known feed without fetching or changing its signal timestamp.
+// A cached restyle advances the signal only when visible content changes.
 async function renderCached() {
   const snapshot = await readPrevious();
   const beforeEditions = JSON.stringify(snapshot);
@@ -1528,6 +1627,7 @@ async function renderCached() {
   }
   await Promise.all(cards.map(([filename, svg]) => fs.writeFile(path.join(OUTPUT_DIR, filename), svg)));
   if (JSON.stringify(snapshot) !== beforeEditions) {
+    if (dataChanged(JSON.parse(beforeEditions), snapshot)) snapshot.updatedAt = new Date().toISOString();
     await fs.writeFile(DATA_FILE, `${JSON.stringify(snapshot, null, 2)}\n`);
   }
   await updateReadme(snapshot, snapshot.updatedAt, new Date());
@@ -1535,7 +1635,7 @@ async function renderCached() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  (process.argv[2] === "--check-music" ? checkMusicOnly() : process.argv[2] === "--edit-tags" ? editTags(JSON.parse(process.env.REVIEW_TAG_EDIT)) : process.argv[2] === "--music-visibility" ? setMusicVisibility(process.argv[3]) : process.argv.includes("--render-cached") ? renderCached() : main()).catch((error) => {
+  (process.argv[2] === "--instagram" ? changeAvatar(process.env.INSTAGRAM_ACTION) : process.argv[2] === "--check-music" ? checkMusicOnly() : process.argv[2] === "--edit-tags" ? editTags(JSON.parse(process.env.REVIEW_TAG_EDIT)) : process.argv[2] === "--music-visibility" ? setMusicVisibility(process.argv[3]) : process.argv.includes("--render-cached") ? renderCached() : main()).catch((error) => {
     console.error(error);
     process.exitCode = 1;
   });
