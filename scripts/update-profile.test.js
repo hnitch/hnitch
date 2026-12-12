@@ -442,6 +442,21 @@ test("Goodreads preserves an RTC placeholder with emoji and accepts a later writ
  assert.doesNotMatch(written, />rtc 🤭<\/text>/);
 });
 
+test('explicit conversational scores match the displayed star range and reject conflicts', async () => {
+ const {statedFractionalRating: score}=await import('./goodreads-fallback.js');
+ assert.equal(score('which is why i’m keeping this at a 4.5 for now.',4),4.5);
+ const cached = {title:'Book',ratingSource:'unavailable',displayRating:4.6,review:'i’m keeping this at a 4.5 for now.'};
+ assert.match(renderBookTile(cached,null,0),/>4\.5<\/text>/);
+ assert.equal(cached.ratingSource,'unavailable');
+ assert.equal(score('i give this book a 3.75!',3),3.75);
+ assert.equal(score('my overall rating is 4.25/5',4),4.25);
+ assert.equal(score('i am giving this a 4.5 out of 10',4),null);
+ assert.equal(score('i give this 4.5/50',4),null);
+ assert.equal(score('i rate this 4.5. my final rating is 4.75 stars.',4),null);
+ assert.equal(score('the sequel deserves a 4.5 for now',4),null);
+ assert.equal(score('i’m keeping this at a 4.5 for now',3),null);
+});
+
 test('public Goodreads fallback moves a finished book and preserves full review without guessing ambiguous fractions', async () => {
  const {parsePublicGoodreads}=await import('./goodreads-fallback.js');
  const previous={current:{bookId:'1',title:'Book',pages:266,review:'',rating:0,progress:{page:134}},recent:[]};

@@ -1,7 +1,7 @@
 import {finishedShelf} from './finished-books.js';
 import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
-import { goodreadsReview, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
+import { goodreadsReview, statedFractionalRating, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -763,6 +763,8 @@ function reviewChips(book) {
 }
 
 export function renderBookTile(book, artwork, index) {
+  book = {...book};
+  restoreReviewRating(book);
   const facts = [book.pages && `${book.pages}p`, book.readAt && `read ${monthYear(book.readAt)}`].filter(Boolean).join(" · ");
   const publication = publicationLabel(book.published);
   const communityRating = book.averageRating && `GR avg ${Number(book.averageRating).toFixed(2)}`;
@@ -1289,6 +1291,16 @@ async function readOverrides() {
   catch (error) { if (error.code !== "ENOENT") throw error; return {}; }
 }
 
+// Previously cached reviews may have only the approximate star graphic.
+function restoreReviewRating(book) {
+  if (book.ratingSource !== "unavailable" || !Number.isFinite(book.displayRating) || !book.review) return;
+  const rating = statedFractionalRating(book.review, Math.floor(book.displayRating));
+  if (rating === null) return;
+  book.rating = rating;
+  book.ratingSource = "review-text";
+  delete book.displayRating;
+}
+
 async function applyOverrides(books) {
   const overrides = await readOverrides();
   for (const book of books.recent) {
@@ -1418,6 +1430,7 @@ async function main() {
   applySavedProgress(current.goodreads, savedReadingProgress);
   applyBookEditions(current.goodreads, editions);
   applyBookNotes(current.goodreads, await readBookNotes());
+  current.goodreads.recent.forEach(restoreReviewRating);
   await applyOverrides(current.goodreads);
   const cachedGoodreadsArtwork = {
     current: previous.goodreads?.current?.bookId === current.goodreads?.current?.bookId
