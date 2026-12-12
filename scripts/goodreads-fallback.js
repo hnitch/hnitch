@@ -16,7 +16,10 @@ export function goodreadsReview(text) {
 // review can describe earlier books, an imagined score, or the community rating.
 export function statedFractionalRating(review, fullStars) {
  const statements = /\b(?:i(?:'m| am) (?:keeping this(?: book)? at|giving this(?: book)?)|i (?:give|rate) this(?: book)?|my (?:final|overall) rating(?: for this book)? is) (?:a )?(\d\.(?:25|50?|75))(?=\s*(?:stars?\b|\/\s*5\b|rather than giving it the full five stars\b|for now\b|[!?,…]|\.(?!\d)|$))/gi;
- const scores = new Set([...review.replace(/’/g, "'").matchAll(statements)].map(match => Number(match[1])));
+ const personalStars = /\bi(?:'m| am) (?:very |really |quite )?(?:happy|satisfied|content) with my (\d\.(?:25|50?|75)) stars?\b(?!\s+(?:for|on|from|out of)\b)/gi;
+ const text = review.replace(/’/g, "'");
+ const scores = new Set([statements,personalStars].flatMap(pattern =>
+   [...text.matchAll(pattern)].map(match => Number(match[1]))));
  if(scores.size!==1)return null;
  const [rating]=scores;
  return rating>fullStars&&rating<fullStars+1?rating:null;

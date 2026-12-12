@@ -448,6 +448,9 @@ test('explicit conversational scores match the displayed star range and reject c
  const cached = {title:'Book',ratingSource:'unavailable',displayRating:4.6,review:'i’m keeping this at a 4.5 for now.'};
  assert.match(renderBookTile(cached,null,0),/>4\.5<\/text>/);
  assert.equal(cached.ratingSource,'unavailable');
+ assert.equal(score("i'm very happy with my 4.25 stars and will absolutely be picking up the sequel",4),4.25);
+ assert.equal(score("i'm happy with my 4.25 stars for the last book",4),null);
+ assert.equal(score("i'm happy with my 4.25 stars. i give this 4.5 stars.",4),null);
  assert.equal(score('i give this book a 3.75!',3),3.75);
  assert.equal(score('my overall rating is 4.25/5',4),4.25);
  assert.equal(score('i am giving this a 4.5 out of 10',4),null);
