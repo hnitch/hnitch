@@ -153,6 +153,7 @@
         "link": "https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/",
         "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
         "review": "this again in imax , my eyes are blessed 🥹",
+        "watchedDate": "2026-11-21",
         "rewatchStats": {
           "logged": 2,
           "partial": false,
@@ -169,6 +170,7 @@
         "link": "https://letterboxd.com/hnitch/film/street-fighter-2026/",
         "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/4/0/2/9/0/1040290-street-fighter-2026-0-600-0-900-crop.jpg?v=5cc9002644",
         "review": "",
+        "watchedDate": "2026-10-25",
         "releaseDate": "2026-10-14"
       },
       {
@@ -179,6 +181,7 @@
         "link": "https://letterboxd.com/hnitch/film/clayface/",
         "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-600-0-900-crop.jpg?v=eb305849d5",
         "review": "trust dc to make a good villain origin story ( ALSO BODY HORROR IS SO BACK !! )",
+        "watchedDate": "2026-10-24",
         "releaseDate": "2026-10-21"
       },
       {
@@ -189,7 +192,311 @@
         "link": "https://letterboxd.com/hnitch/film/carrie-2026/",
         "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/1/8/1/6/8/1618168-carrie-2026-0-600-0-900-crop.jpg?v=bef2e5cffd",
         "review": "HORROR TV IS SAVED AGAIN , mike flanagan i never doubted you !!",
+        "watchedDate": "2026-10-11",
+        "series": true,
         "releaseDate": "2026-10-07"
+      }
+    ],
+    "history": [
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/",
+        "date": "2026-11-21",
+        "firstWatch": false,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/",
+        "date": "2026-11-14",
+        "firstWatch": true,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/street-fighter-2026/",
+        "date": "2026-10-25",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/clayface/",
+        "date": "2026-10-24",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/carrie-2026/",
+        "date": "2026-10-11",
+        "firstWatch": true,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/other-mommy/",
+        "date": "2026-10-10",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/verity-2026/",
+        "date": "2026-10-03",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/heart-of-the-beast-2026/",
+        "date": "2026-09-26",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/resident-evil-2026/",
+        "date": "2026-09-19",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/insidious-out-of-the-further/",
+        "date": "2026-08-22",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/enola-holmes-3/",
+        "date": "2026-08-12",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/spider-man-brand-new-day/",
+        "date": "2026-08-08",
+        "firstWatch": true,
+        "rating": 4.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-odyssey-2026/1/",
+        "date": "2026-07-26",
+        "firstWatch": false,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-odyssey-2026/",
+        "date": "2026-07-21",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/evil-dead-burn/",
+        "date": "2026-07-11",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/supergirl-2026/1/",
+        "date": "2026-07-05",
+        "firstWatch": false,
+        "rating": 4.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/obsession-2025/",
+        "date": "2026-07-02",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/supergirl-2026/",
+        "date": "2026-06-28",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/toy-story-5/",
+        "date": "2026-06-20",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/disclosure-day/",
+        "date": "2026-06-13",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/masters-of-the-universe-2026/",
+        "date": "2026-06-06",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-mandalorian-and-grogu/",
+        "date": "2026-05-30",
+        "firstWatch": true,
+        "rating": 2.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/trap-2024/",
+        "date": "2026-05-26",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/colony-2026/",
+        "date": "2026-05-23",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/michael-2026/",
+        "date": "2026-05-09",
+        "firstWatch": true,
+        "rating": 3.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/project-hail-mary/",
+        "date": "2026-05-04",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-devil-wears-prada-2/",
+        "date": "2026-05-01",
+        "firstWatch": true,
+        "rating": 4.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/lee-cronins-the-mummy/1/",
+        "date": "2026-04-23",
+        "firstWatch": false,
+        "rating": 4.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/lee-cronins-the-mummy/",
+        "date": "2026-04-20",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/whistle-2025-1/",
+        "date": "2026-03-26",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/ready-or-not-2-here-i-come/",
+        "date": "2026-03-20",
+        "firstWatch": true,
+        "rating": 3.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/scream-7/",
+        "date": "2026-03-07",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-mortuary-assistant/",
+        "date": "2026-03-07",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/iron-lung/",
+        "date": "2026-02-28",
+        "firstWatch": true,
+        "rating": 1
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/incantation-2022/",
+        "date": "2026-02-20",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/karate-kid-legends/",
+        "date": "2026-02-18",
+        "firstWatch": true,
+        "rating": 3.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/wuthering-heights-2026/",
+        "date": "2026-02-14",
+        "firstWatch": true,
+        "rating": 1
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/28-years-later-the-bone-temple/",
+        "date": "2026-01-21",
+        "firstWatch": true,
+        "rating": 3.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/alien-romulus/",
+        "date": "2026-01-12",
+        "firstWatch": false,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-woman-in-cabin-10/",
+        "date": "2026-01-11",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/people-we-meet-on-vacation/",
+        "date": "2026-01-09",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/anaconda-2025/",
+        "date": "2026-01-03",
+        "firstWatch": true,
+        "rating": 1
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/stranger-things-5-the-finale/",
+        "date": "2026-01-01",
+        "firstWatch": true,
+        "rating": 4
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-housemaid-2025/",
+        "date": "2026-01-01",
+        "firstWatch": true,
+        "rating": 3.5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/the-end-of-an-era-2025/",
+        "date": "2025-12-29",
+        "firstWatch": true,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/avatar-fire-and-ash/",
+        "date": "2025-12-20",
+        "firstWatch": true,
+        "rating": 5
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/wake-up-dead-man/",
+        "date": "2025-12-19",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/heart-eyes/",
+        "date": "2025-12-15",
+        "firstWatch": true,
+        "rating": 2
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/five-nights-at-freddys-2/",
+        "date": "2025-12-13",
+        "firstWatch": true,
+        "rating": 3
+      },
+      {
+        "link": "https://letterboxd.com/hnitch/film/taylor-swift-the-eras-tour-the-final-show/",
+        "date": "2025-12-12",
+        "firstWatch": true,
+        "rating": 5
       }
     ]
   },
@@ -210,27 +517,33 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-12T09:10:34.849Z"
   },
-  "updatedAt": "2026-12-12T12:00:36.519Z",
-  "lastSignalRenderAt": "2026-12-12T12:20:35.307Z",
+  "musicStatus": {
+    "enabled": true,
+    "autoHide": false,
+    "trackSince": "2026-12-12T12:50:32.606Z",
+    "autoHidden": false
+  },
+  "updatedAt": "2026-12-12T12:50:32.606Z",
+  "lastSignalRenderAt": "2026-12-12T12:50:32.606Z",
   "feedChecks": {
-    "checkedAt": "2026-12-12T12:40:40.521Z",
+    "checkedAt": "2026-12-12T12:50:32.917Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-12T12:40:40.521Z",
-        "lastSuccessAt": "2026-12-12T12:40:40.521Z",
+        "checkedAt": "2026-12-12T12:50:32.917Z",
+        "lastSuccessAt": "2026-12-12T12:50:32.917Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-12T12:40:40.521Z",
-        "lastSuccessAt": "2026-12-12T12:40:40.521Z",
-        "changed": false
+        "checkedAt": "2026-12-12T12:50:32.917Z",
+        "lastSuccessAt": "2026-12-12T12:50:32.917Z",
+        "changed": true
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-12T12:40:40.521Z",
-        "lastSuccessAt": "2026-12-12T12:40:40.521Z",
+        "checkedAt": "2026-12-12T12:50:32.917Z",
+        "lastSuccessAt": "2026-12-12T12:50:32.917Z",
         "changed": false
       },
       "instagram": {

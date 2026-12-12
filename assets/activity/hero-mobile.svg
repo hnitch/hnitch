@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="150" viewBox="0 0 344 150" role="img" aria-label="hii , i'm hn">
+  <defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#192430"/><stop offset="1" stop-color="#294254"/></linearGradient></defs>
+  <rect id="frame" x="1" y="1" width="342" height="148" rx="19" fill="url(#base)" stroke="#6788a6" stroke-width="1.5"/>
+  <circle cx="304" cy="10" r="76" fill="#a7d1f0" opacity=".045"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><g transform="translate(44 -4) scale(.34)"><g>
+    <g transform="translate(637 54) rotate(-5)"><g>
+      <rect x="4" y="7" width="112" height="156" rx="15" fill="#05030a" opacity=".2"/>
+      <rect width="112" height="156" rx="15" fill="#30445d" stroke="#acd5f0" stroke-opacity=".72"/>
+      <rect x="17" y="18" width="78" height="96" rx="8" fill="#bad3e8" opacity=".15"/>
+      <path d="M36 44h42M36 57h31M36 70h37" stroke="#d0e5f4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <text x="18" y="137" fill="#f7f9fc" class="sans" font-size="12.5" font-weight="700">one more?</text>
+    </g></g>
+    <g transform="translate(746 100) rotate(7)"><g>
+      <rect x="4" y="7" width="92" height="126" rx="15" fill="#05030a" opacity=".2"/>
+      <rect width="92" height="126" rx="15" fill="#214352" stroke="#8bd4e7" stroke-opacity=".72"/>
+      <circle cx="46" cy="48" r="25" fill="#9ce3ed" opacity=".19"/>
+      <path d="M39 35l23 13-23 13z" fill="#a4e5ee"/>
+      <path d="M19 91h54M26 103h40" stroke="#cbeaf3" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    </g></g>
+    <g transform="translate(540 188) rotate(5)">
+      <rect x="4" y="7" width="204" height="62" rx="16" fill="#05030a" opacity=".2"/>
+      <rect width="204" height="62" rx="16" fill="#324252" stroke="#9bcbe8" stroke-opacity=".72"/>
+      <g fill="#aedcf4" transform="translate(20 17)"><rect width="6" height="27" rx="3"/><rect x="12" y="7" width="6" height="20" rx="3"/><rect x="24" y="2" width="6" height="25" rx="3"/><rect x="36" y="10" width="6" height="17" rx="3"/></g>
+      <text x="83" y="29" fill="#f7f9fc" class="sans" font-size="12.5" font-weight="700">on repeat</text>
+      <text x="83" y="46" fill="#c9d6e2" class="sans" font-size="11" font-weight="500">probably too loud</text>
+    </g>
+  </g></g><text x="18" y="30" font-size="12" fill="#8edfd4" font-weight="800">HN / ONLINE-ISH</text><text x="18" y="72" font-size="34" fill="#fffaf5" font-weight="850">hii , i'm hn</text><text x="18" y="105" font-size="17" fill="#dce7f0" font-weight="600">i build things for screens.</text><text x="18" y="128" font-size="17" fill="#dce7f0" font-weight="600">off-screen , books and music.</text></g></svg>
