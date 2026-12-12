@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-11T14:35:36.127Z" format="relative" format-style="long" title="2026-12-11T14:35:36.127Z">10 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T00:50:35.365Z" format="relative" format-style="long" title="2026-12-12T00:50:35.365Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T01:00:43.161Z" format="relative" format-style="long" title="2026-12-12T01:00:43.161Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T01:00:43.271Z" format="relative" format-style="long" title="2026-12-12T01:00:43.271Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -38,7 +38,7 @@
 
 <a href="https://www.goodreads.com/review/show/9166473256"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=baa24b9750" width="100%" alt="Read: Immortal Consequences" /></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=295e9c7b3c" width="100%" alt="Read: Scorpion Deep" /></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=cb4cfc5a8a" width="100%" alt="Read: Scorpion Deep" /></a>
 
 <a href="https://www.goodreads.com/review/show/8679130453"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=2d5fd82b00" width="100%" alt="Read: Steelborn" /></a>
 
