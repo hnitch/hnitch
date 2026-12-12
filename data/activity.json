@@ -209,8 +209,8 @@
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-12T02:00:35.859Z",
-        "lastSuccessAt": "2026-12-12T02:00:35.859Z",
+        "checkedAt": "2026-12-12T02:04:41.869Z",
+        "lastSuccessAt": "2026-12-12T02:04:41.869Z",
         "changed": false
       },
       "instagram": {
@@ -220,11 +220,11 @@
       }
     },
     "musicRequest": {
-      "id": "46443757528",
+      "id": "48916880761",
       "status": "ok",
-      "at": "2026-11-30T14:52:36.881Z",
-      "before": "exile (feat. Bon Iver) [the long pond studio sessions] by Taylor Swift",
-      "after": "exile (feat. Bon Iver) [the long pond studio sessions] by Taylor Swift"
+      "at": "2026-12-12T02:04:41.869Z",
+      "before": "hate that i made you love me by Ariana Grande",
+      "after": "hate that i made you love me by Ariana Grande"
     }
   },
   "metadataChecks": {
