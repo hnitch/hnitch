@@ -1,6 +1,20 @@
 {
   "goodreads": {
-    "current": null,
+    "current": {
+      "bookId": "249246551",
+      "title": "Dangerous Impulses",
+      "author": "Jennifer Lynn Barnes",
+      "link": "https://www.goodreads.com/book/show/249246551-dangerous-impulses",
+      "rating": 0,
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1773394734i/249246551.jpg",
+      "pages": 341,
+      "averageRating": 4.23,
+      "published": "2026-11-03",
+      "dateAdded": "",
+      "readAt": "",
+      "review": "",
+      "readingSessionId": "2284ecdc-0e1d-445a-92fd-73c70afd0e97"
+    },
     "recent": [
       {
         "bookId": "240370688",
@@ -197,27 +211,27 @@
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
     "lastAttemptAt": "2026-12-12T09:10:34.849Z"
   },
-  "updatedAt": "2026-12-12T02:20:34.392Z",
-  "lastSignalRenderAt": "2026-12-12T02:40:48.519Z",
+  "updatedAt": "2026-12-12T10:10:34.662Z",
+  "lastSignalRenderAt": "2026-12-12T10:10:34.662Z",
   "feedChecks": {
-    "checkedAt": "2026-12-12T10:00:35.596Z",
+    "checkedAt": "2026-12-12T10:10:34.921Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-12T10:00:35.596Z",
-        "lastSuccessAt": "2026-12-12T10:00:35.596Z",
-        "changed": false
+        "checkedAt": "2026-12-12T10:10:34.921Z",
+        "lastSuccessAt": "2026-12-12T10:10:34.921Z",
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-12T10:00:35.596Z",
-        "lastSuccessAt": "2026-12-12T10:00:35.596Z",
+        "checkedAt": "2026-12-12T10:10:34.921Z",
+        "lastSuccessAt": "2026-12-12T10:10:34.921Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-12T10:00:35.596Z",
-        "lastSuccessAt": "2026-12-12T10:00:35.596Z",
+        "checkedAt": "2026-12-12T10:10:34.921Z",
+        "lastSuccessAt": "2026-12-12T10:10:34.921Z",
         "changed": false
       },
       "instagram": {
@@ -238,6 +252,7 @@
     "goodreads": {
       "240370688": "2026-12-11T14:25:34.803Z",
       "243250179": "2026-12-11T14:25:34.803Z",
+      "249246551": "2026-12-12T10:10:32.603Z",
       "257119361": "2026-12-12T02:10:32.986Z",
       "263425266": "2026-12-11T16:35:34.512Z"
     },
