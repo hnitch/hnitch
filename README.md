@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T10:10:34.662Z" format="relative" format-style="long" title="2026-12-12T10:10:34.662Z">20 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T10:30:35.038Z" format="relative" format-style="long" title="2026-12-12T10:30:35.038Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T10:40:38.782Z" format="relative" format-style="long" title="2026-12-12T10:40:38.782Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T10:40:39.242Z" format="relative" format-style="long" title="2026-12-12T10:40:39.242Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/hate-that-i-made-you-love-me/1895420874?i=6763656725&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=87b35fdc2d" width="100%" alt="last played hate that i made you love me by Ariana Grande" /></a>
+<a href="https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&amp;uo=4"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=b93cb462ee" width="100%" alt="last played Fatal Trouble by ENHYPEN" /></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
