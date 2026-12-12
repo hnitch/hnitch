@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T01:40:35.013Z" format="relative" format-style="long" title="2026-12-12T01:40:35.013Z">29 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T02:10:34.071Z" format="relative" format-style="long" title="2026-12-12T02:10:34.071Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T01:40:35.013Z" format="relative" format-style="long" title="2026-12-12T01:40:35.013Z">33 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-12T02:10:34.071Z" format="relative" format-style="long" title="2026-12-12T02:10:34.071Z">3 minutes ago</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -36,7 +36,7 @@
 
 <a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/activity/goodreads-current.svg?v=728df2620d" width="100%" alt="not reading anything , rn" /></a>
 
-<a href="https://www.goodreads.com/review/show/9166473256"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=3ff72e970f" width="100%" alt="Read: Immortal Consequences" /></a>
+<a href="https://www.goodreads.com/review/show/9166473256"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=eebd40a757" width="100%" alt="Read: Immortal Consequences" /></a>
 
 <a href="https://www.goodreads.com/review/show/8092370794"><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=ceb87ce1c3" width="100%" alt="Read: Scorpion Deep" /></a>
 
