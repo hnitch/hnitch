@@ -515,7 +515,7 @@
     "username": "hnitch",
     "avatarHash": "bc623f7b849a",
     "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-12-12T21:15:32.051Z"
+    "lastAttemptAt": "2026-12-13T00:02:42.793Z"
   },
   "musicStatus": {
     "enabled": true,
@@ -548,7 +548,7 @@
       },
       "instagram": {
         "status": "delayed",
-        "checkedAt": "2026-12-12T21:16:03.275Z",
+        "checkedAt": "2026-12-13T00:02:42.791Z",
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     },
@@ -558,6 +558,11 @@
       "at": "2026-12-12T02:04:41.869Z",
       "before": "hate that i made you love me by Ariana Grande",
       "after": "hate that i made you love me by Ariana Grande"
+    },
+    "avatarRequest": {
+      "id": "49043439521",
+      "at": "2026-12-13T00:02:42.791Z",
+      "status": "delayed"
     }
   },
   "metadataChecks": {
