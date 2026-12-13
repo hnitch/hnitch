@@ -1,3 +1,5 @@
+import {readInstagramAvatarFromPage,verifiedAvatar} from './instagram-source.mjs';
+export {instagramOgAvatarUrl,readInstagramAvatarFromPage} from './instagram-source.mjs';
 import {compactCard, introductions} from './mobile-cards.js';
 import {tagLayout} from './tag-layout.mjs';
 import {visible, observeMusic, musicChoice} from './music-status.js';
@@ -90,10 +92,6 @@ function escapeDisplay(value = "") {
 
 function cleanText(value = "") {
   return decode(value).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function delay(milliseconds) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
 function cacheBusted(url) {
@@ -924,112 +922,6 @@ async function readEmbeddedImage(filename, index = 0) {
   }
 }
 
-async function chromeExecutable() {
-  const candidates = [
-    process.env.PUPPETEER_EXECUTABLE_PATH,
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/google-chrome-stable",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ].filter(Boolean);
-  for (const candidate of candidates) {
-    try {
-      await fs.access(candidate);
-      return candidate;
-    } catch {
-      // Keep looking for a browser already available on the runner.
-    }
-  }
-  throw new Error("no Chrome executable is available for the Instagram refresh");
-}
-
-export function instagramOgAvatarUrl(html) {
-  const title = decode(html.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']+)["']/i)?.[1] || "");
-  if (!title.toLowerCase().includes("@hnitch")) return null;
-  const rawUrl = decode(html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1] || "");
-  try {
-    const url = new URL(rawUrl);
-    if (url.protocol !== "https:" || !url.hostname.endsWith(".cdninstagram.com")) return null;
-    return url.toString();
-  } catch {
-    return null;
-  }
-}
-
-export async function readInstagramAvatarFromPage() {
-  const html = await fetchText("https://www.instagram.com/hnitch/");
-  const avatarUrl = instagramOgAvatarUrl(html);
-  if (!avatarUrl) throw new Error("Instagram did not publish this profile's image metadata");
-  const response = await fetchResponse(avatarUrl, "image/jpeg,image/*");
-  const type = response.headers.get("content-type")?.split(";")[0] || "";
-  const bytes = Buffer.from(await response.arrayBuffer());
-  if (!type.startsWith("image/") || bytes.length < 1_500) throw new Error("Instagram published an unusable profile image");
-  const avatarData = `data:${type};base64,${bytes.toString("base64")}`;
-  return {
-    data: { username: "hnitch", avatarHash: createHash("sha256").update(bytes).digest("hex").slice(0, 12) },
-    avatarData,
-  };
-}
-
-async function readInstagramAvatarWithBrowser() {
-  const { default: puppeteer } = await import("puppeteer-core");
-  const browser = await puppeteer.launch({
-    executablePath: await chromeExecutable(),
-    headless: true,
-    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
-  });
-  try {
-    const page = await browser.newPage();
-    await page.setViewport({ width: 900, height: 900, deviceScaleFactor: 1 });
-    await page.setUserAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36");
-    await page.goto("https://www.instagram.com/hnitch/", { waitUntil: "domcontentloaded", timeout: 30_000 });
-    await page.waitForSelector('img[alt*="profile picture"]', { visible: true, timeout: 20_000 });
-    await delay(1_500);
-    const candidates = await page.$$('img[alt*="profile picture"]');
-    let avatarUrl = "";
-    for (const candidate of candidates) {
-      const details = await candidate.evaluate((element) => {
-        const box = element.getBoundingClientRect();
-        return {
-          width: box.width,
-          height: box.height,
-          naturalWidth: element.naturalWidth,
-          source: element.currentSrc || element.src,
-        };
-      });
-      if (details.width >= 80 && details.height >= 80 && details.naturalWidth >= 80 && /cdninstagram\.com/.test(details.source)) {
-        avatarUrl = details.source;
-        break;
-      }
-    }
-    if (!avatarUrl) throw new Error("Instagram did not expose a usable profile image");
-    const imageResponse = await page.goto(avatarUrl, { waitUntil: "networkidle0", timeout: 20_000 });
-    const bytes = imageResponse ? await imageResponse.buffer() : null;
-    if (!imageResponse?.ok() || !bytes || bytes.length < 1_500) throw new Error("Instagram returned an empty profile-image placeholder");
-    const type = imageResponse.headers()["content-type"]?.split(";")[0] || "image/jpeg";
-    const avatarData = `data:${type};base64,${bytes.toString("base64")}`;
-    return {
-      data: {
-        username: "hnitch",
-        avatarHash: createHash("sha256").update(avatarData).digest("hex").slice(0, 12),
-      },
-      avatarData,
-    };
-  } finally {
-    await browser.close();
-  }
-}
-
-async function readInstagramAvatar() {
-  try {
-    return await readInstagramAvatarFromPage();
-  } catch (error) {
-    console.warn(`warning: Instagram image metadata unavailable; trying browser (${error.message})`);
-    return readInstagramAvatarWithBrowser();
-  }
-}
-
 export function shouldRefreshInstagram(previous, cachedAvatar, now = Date.now()) {
   if (!previous || !cachedAvatar) return true;
   const lastSuccess = Date.parse(previous.lastSuccessAt);
@@ -1060,7 +952,7 @@ async function readInstagramSource(previous, cachedAvatar) {
   }
   const attemptedAt = new Date().toISOString();
   try {
-    const result = await readInstagramAvatar();
+    const result = await readInstagramAvatarFromPage();
     return {
       fresh: true,
       checkStatus: "ok",
@@ -1252,12 +1144,35 @@ export function manualAvatar(input) {
   return createHash("sha256").update(bytes).digest("hex").slice(0,12);
 }
 
+// The settings service can verify a public Instagram photo independently
+// when a hosted runner sees a login wall or a rate limit.
+export function acceptInstagramCheck(previous, payload, now) {
+  const {before, manual, checkedAt, avatar} = payload;
+  const at = Date.parse(checkedAt);
+  if (before !== previous.avatarHash || manual !== Boolean(previous.manual) ||
+      !Number.isFinite(at) || at < Date.parse(previous.lastAttemptAt) ||
+      now - at > 30*60_000 || at - now > 60_000) {
+    throw Error("The saved avatar changed or this check expired. Retry Instagram.");
+  }
+  manualAvatar(avatar);
+  const image = verifiedAvatar(Buffer.from(avatar.split(",")[1], "base64"));
+  const time = new Date(at).toISOString();
+  return {...image, data:{...image.data, lastAttemptAt:time, lastSuccessAt:time}};
+}
+
 async function changeAvatar(input) {
   const snapshot = await readPrevious();
   const previous = structuredClone(snapshot);
   const now = new Date();
   let avatar = input;
-  if (input === "retry") {
+  if (input?.startsWith("sync:")) {
+    const result = acceptInstagramCheck(previous.instagram,JSON.parse(input.slice(5)),now);
+    snapshot.instagram = result.data;
+    avatar = result.avatarData;
+    const at = result.data.lastSuccessAt;
+    snapshot.feedChecks.sources.instagram = {status:"ok", checkedAt:at, lastSuccessAt:at,
+      changed:result.data.avatarHash !== previous.instagram.avatarHash};
+  } else if (input === "retry") {
     process.env.FORCE_INSTAGRAM_REFRESH = "1";
     const result = await readInstagramSource(snapshot.instagram, await readEmbeddedImage("instagram.svg"));
     snapshot.instagram = result.data;

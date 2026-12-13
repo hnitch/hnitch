@@ -697,3 +697,37 @@ test("a diary log leaving RSS keeps its rating and count, edits replace the same
   assert.match(svg,/>no written review</);
   assert.doesNotMatch(svg,/“/);
 });
+
+test("Instagram accepts only the exact account and a square profile JPEG", async () => {
+  const {verifiedAvatar,readInstagramAvatarFromPage}=await import("./instagram-source.mjs");
+  const html=name=>'<meta content="hn (&#064;'+name+')" property="og:title"><meta content="https://scontent.cdninstagram.com/p.jpg" property="og:image">';
+  assert.equal(instagramOgAvatarUrl(html("hnitch_2")),null);
+  assert.equal(instagramOgAvatarUrl(html("hnitch.other")),null);
+  assert.ok(instagramOgAvatarUrl(html("hnitch")));
+  assert.equal(instagramOgAvatarUrl(html("hnitch").replace(".com/",".com.example.org/")),null);
+  await assert.rejects(readInstagramAvatarFromPage(async()=>new Response('',{status:429})),/429/);
+  const bytes=Buffer.alloc(2000);
+  bytes.write('ffd8ffc000110800960096','hex');
+  bytes.writeUInt16BE(0xffd9,1998);
+  const result=await readInstagramAvatarFromPage(async url=>url.includes("cdninstagram")?
+    new Response(bytes,{headers:{"content-type":"image/jpeg"}}):new Response(html("hnitch")));
+  assert.equal(result.data.username,"hnitch");
+  bytes.writeUInt16BE(48,9);
+  assert.throws(()=>verifiedAvatar(bytes),/square/);
+});
+
+test("a delayed Instagram sync cannot replace a newer photo or an uploaded override", async()=>{
+  const {acceptInstagramCheck}=await import("./update-profile.js");
+  const bytes=Buffer.alloc(2000);
+  bytes.write('ffd8ffc000110800960096','hex');
+  bytes.writeUInt16BE(0xffd9,1998);
+  const now=new Date("2026-12-12T22:00:00Z");
+  const saved={avatarHash:"old",lastAttemptAt:"2026-12-11T22:00:00Z"};
+  const sync={before:"old",manual:false,avatar:"data:image/jpeg;base64,"+bytes.toString("base64"),checkedAt:now.toISOString()};
+  const result=acceptInstagramCheck(saved,sync,now);
+  assert.equal(result.data.lastSuccessAt,sync.checkedAt);
+  assert.ok(!result.data.manual);
+  assert.throws(()=>acceptInstagramCheck({...saved,manual:true},sync,now));
+  assert.throws(()=>acceptInstagramCheck(result.data,sync,now));
+  assert.throws(()=>acceptInstagramCheck(saved,sync,new Date(+now+3600000)));
+});
