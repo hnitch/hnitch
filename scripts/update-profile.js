@@ -29,7 +29,6 @@ const MUSIC_PROFILE_URL = "https://music.apple.com/profile/hnitch";
 const LIVE_DISCORD_CARD_URL = "https://hnitch-discord-card.haarshaan.workers.dev/discord.svg?v=3.11.0";
 const RENDER_VERSION = "3.12.0";
 const INSTAGRAM_REFRESH_MS = 24 * 60 * 60_000;
-const INSTAGRAM_RETRY_MS = 6 * 60 * 60_000;
 const SIGNAL_FRESH_MS = 15 * 60_000;
 const FILM_METADATA_RETRY_MS = 60 * 60_000;
 const FILM_RELEASE_REFRESH_MS = 24 * 60 * 60_000;
@@ -927,7 +926,7 @@ export function shouldRefreshInstagram(previous, cachedAvatar, now = Date.now())
   const lastSuccess = Date.parse(previous.lastSuccessAt);
   const lastAttempt = Date.parse(previous.lastAttemptAt);
   if (Number.isFinite(lastSuccess) && now - lastSuccess < INSTAGRAM_REFRESH_MS) return false;
-  if (Number.isFinite(lastAttempt) && now - lastAttempt < INSTAGRAM_RETRY_MS) return false;
+  if (Number.isFinite(lastAttempt) && now - lastAttempt < INSTAGRAM_REFRESH_MS) return false;
   return true;
 }
 
