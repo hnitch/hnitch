@@ -501,10 +501,10 @@
     ]
   },
   "appleMusic": {
-    "title": "My Moon My Man",
-    "artist": "FINNEAS",
-    "album": "My Moon My Man - Single",
-    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
+    "title": "Fatal Trouble",
+    "artist": "ENHYPEN",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -520,31 +520,31 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-13T06:10:38.493Z",
+    "trackSince": "2026-12-13T17:30:35.374Z",
     "autoHidden": false
   },
-  "updatedAt": "2026-12-13T06:10:38.493Z",
-  "lastSignalRenderAt": "2026-12-13T06:30:36.049Z",
+  "updatedAt": "2026-12-13T17:30:35.374Z",
+  "lastSignalRenderAt": "2026-12-13T17:30:35.374Z",
   "feedChecks": {
-    "checkedAt": "2026-12-13T17:20:34.515Z",
+    "checkedAt": "2026-12-13T17:30:35.666Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-13T17:20:34.515Z",
-        "lastSuccessAt": "2026-12-13T17:20:34.515Z",
+        "checkedAt": "2026-12-13T17:30:35.666Z",
+        "lastSuccessAt": "2026-12-13T17:30:35.666Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-13T17:20:34.515Z",
-        "lastSuccessAt": "2026-12-13T17:20:34.515Z",
+        "checkedAt": "2026-12-13T17:30:35.666Z",
+        "lastSuccessAt": "2026-12-13T17:30:35.666Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-13T17:20:34.515Z",
-        "lastSuccessAt": "2026-12-13T17:20:34.515Z",
-        "changed": false
+        "checkedAt": "2026-12-13T17:30:35.666Z",
+        "lastSuccessAt": "2026-12-13T17:30:35.666Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",

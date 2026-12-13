@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-13T06:10:38.493Z" format="relative" format-style="long" title="2026-12-13T06:10:38.493Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-13T17:20:34.515Z" format="relative" format-style="long" title="2026-12-13T17:20:34.515Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-13T17:30:35.374Z" format="relative" format-style="long" title="2026-12-13T17:30:35.374Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-13T17:30:35.666Z" format="relative" format-style="long" title="2026-12-13T17:30:35.666Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=168dd49e09" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=d07f2f0e85" width="100%" alt="last played My Moon My Man by FINNEAS" /></picture></a>
+<a href="https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=af967e24c1" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=6359cb59c4" width="100%" alt="last played Fatal Trouble by ENHYPEN" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
