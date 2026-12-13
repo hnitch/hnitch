@@ -526,24 +526,24 @@
   "updatedAt": "2026-12-12T12:50:32.606Z",
   "lastSignalRenderAt": "2026-12-12T13:10:36.284Z",
   "feedChecks": {
-    "checkedAt": "2026-12-12T23:55:42.059Z",
+    "checkedAt": "2026-12-13T00:10:35.765Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-12T23:55:42.059Z",
-        "lastSuccessAt": "2026-12-12T23:55:42.059Z",
+        "checkedAt": "2026-12-13T00:10:35.765Z",
+        "lastSuccessAt": "2026-12-13T00:10:35.765Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-12T23:55:42.059Z",
-        "lastSuccessAt": "2026-12-12T23:55:42.059Z",
+        "checkedAt": "2026-12-13T00:10:35.765Z",
+        "lastSuccessAt": "2026-12-13T00:10:35.765Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-12T23:55:42.059Z",
-        "lastSuccessAt": "2026-12-12T23:55:42.059Z",
+        "checkedAt": "2026-12-13T00:10:35.765Z",
+        "lastSuccessAt": "2026-12-13T00:10:35.765Z",
         "changed": false
       },
       "instagram": {
@@ -552,17 +552,17 @@
         "lastSuccessAt": "2026-11-02T15:25:36.261Z"
       }
     },
+    "avatarRequest": {
+      "id": "49043439521",
+      "at": "2026-12-13T00:02:42.791Z",
+      "status": "delayed"
+    },
     "musicRequest": {
       "id": "48916880761",
       "status": "ok",
       "at": "2026-12-12T02:04:41.869Z",
       "before": "hate that i made you love me by Ariana Grande",
       "after": "hate that i made you love me by Ariana Grande"
-    },
-    "avatarRequest": {
-      "id": "49043439521",
-      "at": "2026-12-13T00:02:42.791Z",
-      "status": "delayed"
     }
   },
   "metadataChecks": {
