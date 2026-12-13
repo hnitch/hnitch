@@ -513,9 +513,9 @@
   },
   "instagram": {
     "username": "hnitch",
-    "avatarHash": "bc623f7b849a",
-    "lastSuccessAt": "2026-11-02T15:25:34.085Z",
-    "lastAttemptAt": "2026-12-13T00:02:42.793Z"
+    "avatarHash": "1e93177416ec",
+    "lastAttemptAt": "2026-12-13T00:20:35.713Z",
+    "lastSuccessAt": "2026-12-13T00:20:35.713Z"
   },
   "musicStatus": {
     "enabled": true,
@@ -523,7 +523,7 @@
     "trackSince": "2026-12-12T12:50:32.606Z",
     "autoHidden": false
   },
-  "updatedAt": "2026-12-12T12:50:32.606Z",
+  "updatedAt": "2026-12-13T00:21:00.884Z",
   "lastSignalRenderAt": "2026-12-12T13:10:36.284Z",
   "feedChecks": {
     "checkedAt": "2026-12-13T00:20:38.113Z",
@@ -547,15 +547,16 @@
         "changed": false
       },
       "instagram": {
-        "status": "delayed",
-        "checkedAt": "2026-12-13T00:02:42.791Z",
-        "lastSuccessAt": "2026-11-02T15:25:36.261Z"
+        "status": "ok",
+        "checkedAt": "2026-12-13T00:20:35.713Z",
+        "lastSuccessAt": "2026-12-13T00:20:35.713Z",
+        "changed": true
       }
     },
     "avatarRequest": {
-      "id": "49043439521",
-      "at": "2026-12-13T00:02:42.791Z",
-      "status": "delayed"
+      "id": "49045111663",
+      "at": "2026-12-13T00:21:00.884Z",
+      "status": "ok"
     },
     "musicRequest": {
       "id": "48916880761",

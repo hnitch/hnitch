@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-12T12:50:32.606Z" format="relative" format-style="long" title="2026-12-12T12:50:32.606Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Instagram delayed">feeds checked</span> · <relative-time datetime="2026-12-13T00:20:38.113Z" format="relative" format-style="long" title="2026-12-13T00:20:38.113Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-13T00:21:00.884Z" format="relative" format-style="long" title="2026-12-13T00:21:00.884Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-13T00:20:38.113Z" format="relative" format-style="long" title="2026-12-13T00:20:38.113Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -76,5 +76,5 @@
 <br/>
 
 <!-- INSTAGRAM-FEED:START -->
-<a href="https://www.instagram.com/hnitch/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/instagram-mobile.svg?v=52711080ea" /><img src="./assets/activity/instagram.svg?v=25f3e2b02b" width="100%" alt="Instagram profile @hnitch" /></picture></a>
+<a href="https://www.instagram.com/hnitch/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/instagram-mobile.svg?v=803a0e0a35" /><img src="./assets/activity/instagram.svg?v=f2375e579b" width="100%" alt="Instagram profile @hnitch" /></picture></a>
 <!-- INSTAGRAM-FEED:END -->
