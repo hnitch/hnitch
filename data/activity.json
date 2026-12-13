@@ -501,10 +501,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Fatal Trouble",
-    "artist": "ENHYPEN",
-    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
-    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
+    "title": "hate that i made you love me",
+    "artist": "Ariana Grande",
+    "album": "petal",
+    "link": "https://music.apple.com/us/album/hate-that-i-made-you-love-me/1895420874?i=6763656725&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -520,31 +520,31 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-12T12:50:32.606Z",
+    "trackSince": "2026-12-13T01:40:47.985Z",
     "autoHidden": false
   },
-  "updatedAt": "2026-12-13T00:21:00.884Z",
-  "lastSignalRenderAt": "2026-12-13T00:40:35.165Z",
+  "updatedAt": "2026-12-13T01:40:47.985Z",
+  "lastSignalRenderAt": "2026-12-13T01:40:47.985Z",
   "feedChecks": {
-    "checkedAt": "2026-12-13T01:30:32.822Z",
+    "checkedAt": "2026-12-13T01:40:48.920Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-13T01:30:32.822Z",
-        "lastSuccessAt": "2026-12-13T01:30:32.822Z",
+        "checkedAt": "2026-12-13T01:40:48.920Z",
+        "lastSuccessAt": "2026-12-13T01:40:48.920Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-13T01:30:32.822Z",
-        "lastSuccessAt": "2026-12-13T01:30:32.822Z",
+        "checkedAt": "2026-12-13T01:40:48.920Z",
+        "lastSuccessAt": "2026-12-13T01:40:48.920Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-13T01:30:32.822Z",
-        "lastSuccessAt": "2026-12-13T01:30:32.822Z",
-        "changed": false
+        "checkedAt": "2026-12-13T01:40:48.920Z",
+        "lastSuccessAt": "2026-12-13T01:40:48.920Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
