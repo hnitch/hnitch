@@ -499,13 +499,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Fatal Trouble",
+    "artist": "ENHYPEN",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -518,7 +518,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "outageSince": "2026-12-14T19:00:29.902Z",
+    "trackSince": "2026-12-14T19:05:35.730Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -526,26 +526,27 @@
       "fine": 0
     }
   },
-  "updatedAt": "2026-12-14T19:00:29.902Z",
-  "lastSignalRenderAt": "2026-12-14T19:00:29.902Z",
+  "updatedAt": "2026-12-14T19:05:35.730Z",
+  "lastSignalRenderAt": "2026-12-14T19:05:35.730Z",
   "feedChecks": {
-    "checkedAt": "2026-12-14T19:00:30.244Z",
+    "checkedAt": "2026-12-14T19:05:36.096Z",
     "sources": {
       "goodreads": {
         "status": "delayed",
-        "checkedAt": "2026-12-14T19:00:30.244Z",
+        "checkedAt": "2026-12-14T19:05:36.096Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z"
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-14T19:00:30.244Z",
-        "lastSuccessAt": "2026-12-14T19:00:30.244Z",
+        "checkedAt": "2026-12-14T19:05:36.096Z",
+        "lastSuccessAt": "2026-12-14T19:05:36.096Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2026-12-14T19:00:30.244Z",
-        "lastSuccessAt": "2026-12-14T18:55:37.413Z"
+        "status": "ok",
+        "checkedAt": "2026-12-14T19:05:36.096Z",
+        "lastSuccessAt": "2026-12-14T19:05:36.096Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
