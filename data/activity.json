@@ -507,7 +507,8 @@
     "source": "apple-history",
     "playbackState": "recent",
     "isNowPlaying": false,
-    "observedAt": null
+    "observedAt": null,
+    "stale": true
   },
   "instagram": {
     "username": "hnitch",
@@ -526,27 +527,27 @@
       "fine": 0
     }
   },
-  "updatedAt": "2026-12-14T16:40:34.659Z",
-  "lastSignalRenderAt": "2026-12-14T17:00:40.129Z",
+  "updatedAt": "2026-12-14T17:30:46.135Z",
+  "lastSignalRenderAt": "2026-12-14T17:30:46.135Z",
   "feedChecks": {
-    "checkedAt": "2026-12-14T17:20:37.278Z",
+    "checkedAt": "2026-12-14T17:30:46.304Z",
     "sources": {
       "goodreads": {
         "status": "delayed",
-        "checkedAt": "2026-12-14T17:20:37.278Z",
+        "checkedAt": "2026-12-14T17:30:46.304Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z"
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-14T17:20:37.278Z",
-        "lastSuccessAt": "2026-12-14T17:20:37.278Z",
+        "checkedAt": "2026-12-14T17:30:46.304Z",
+        "lastSuccessAt": "2026-12-14T17:30:46.304Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-14T17:20:37.278Z",
-        "lastSuccessAt": "2026-12-14T17:20:37.278Z",
-        "changed": false
+        "checkedAt": "2026-12-14T17:30:46.304Z",
+        "lastSuccessAt": "2026-12-14T17:30:46.304Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
