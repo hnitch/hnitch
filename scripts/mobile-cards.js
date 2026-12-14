@@ -38,7 +38,7 @@ export function compactCard(name, item, art, index, helpers) {
       ${album?fit(album,119,12,26,"#ceb6cb",550,130,198):""}
       ${line(16,164,facts([label,note]),13,"#d2bff2",650)}`,"#65516c","#302031");
   }
-  if (!item) return renderBetweenBooks(true);
+  if (!item) return renderBetweenBooks(true, helpers.copy);
   const film=name.startsWith("letterboxd");
   const current=name==="goodreads-current";
   const badge=current?"CURRENTLY READING":film?`${item.series?"SERIES":"WATCH"} 0${index+1}${item.rewatched?"   ↻ rewatched":""}`:`READ RECEIPT / 0${index+1}`;

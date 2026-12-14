@@ -1,4 +1,4 @@
-import {emptyShelfAlt, renderBetweenBooks} from "./between-books.js";
+import {shelfCopy, renderBetweenBooks} from "./between-books.js";
 import {readInstagramAvatarFromPage,verifiedAvatar} from './instagram-source.mjs';
 export {instagramOgAvatarUrl,readInstagramAvatarFromPage} from './instagram-source.mjs';
 import {compactCard, introductions} from './mobile-cards.js';
@@ -973,7 +973,8 @@ async function writeGoodreadsAssets(data, cachedArtwork = {}) {
   const currentArt = (await fetchDataUri(data.current?.cover)) || cachedArtwork.current || null;
   const downloadedRecentArt = await Promise.all(data.recent.map((book) => fetchDataUri(book.cover)));
   const recentArt = downloadedRecentArt.map((artwork, index) => artwork || cachedArtwork.recent?.[index] || null);
-  const writes = [fs.writeFile(path.join(OUTPUT_DIR, "goodreads-current.svg"), renderBookCurrent(data.current, currentArt))];
+  const writes = [];
+  if (data.current) writes.push(fs.writeFile(path.join(OUTPUT_DIR, "goodreads-current.svg"), renderBookCurrent(data.current, currentArt)));
   data.recent.forEach((book, index) => writes.push(fs.writeFile(path.join(OUTPUT_DIR, `goodreads-${index + 1}.svg`), renderBookTile(book, recentArt[index], index))));
   await Promise.all(writes);
 }
@@ -993,10 +994,10 @@ function cardStack(items, prefix, alt, versionData = (item) => item) {
   }).join("\n\n");
 }
 
-function goodreadsMarkup(data) {
+function goodreadsMarkup(data, emptyCard, copy) {
   const currentLink = data.current?.link || "https://www.goodreads.com/user/show/178629903";
-  const currentVersion = data.current || renderBetweenBooks();
-  return `<div align="center"><a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/brands/goodreads.svg" height="42" alt="Goodreads" /></a><br/><sub>the shelf is public. the opinions are unfortunately also public.</sub></div>\n\n<br/>\n\n<a href="${escapeXml(currentLink)}"><img src="./assets/activity/goodreads-current.svg?v=${assetVersion(currentVersion)}" width="100%" alt="${data.current ? `currently reading ${escapeDisplay(data.current.title)}` : emptyShelfAlt}" /></a>\n\n${cardStack(data.recent, "goodreads", "Read", (book) => [book, bookNotes(book), "Compact Goodreads reader reactions and RTC"])}`;
+  const currentVersion = data.current || emptyCard;
+  return `<div align="center"><a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/brands/goodreads.svg" height="42" alt="Goodreads" /></a><br/><sub>the shelf is public. the opinions are unfortunately also public.</sub></div>\n\n<br/>\n\n<a href="${escapeXml(currentLink)}"><img src="./assets/activity/goodreads-current.svg?v=${assetVersion(currentVersion)}" width="100%" alt="${data.current ? `currently reading ${escapeDisplay(data.current.title)}` : escapeXml(copy.alt)}" /></a>\n\n${cardStack(data.recent, "goodreads", "Read", (book) => [book, bookNotes(book), "Compact Goodreads reader reactions and RTC"])}`;
 }
 
 function letterboxdMarkup(data) {
@@ -1179,7 +1180,7 @@ function compactRating(item) {
   return `<g transform="translate(121 120) scale(.88) translate(-164 -183)">${ratingPillBackground(exact ? 168 : 126,mood.background,exact && value === 5)}${ratingIcons(value,mood.color)}${number}</g>`;
 }
 
-async function mobileMarkup(readme,data) {
+async function mobileMarkup(readme,data,copy) {
   const readArt = file => fs.readFile(new URL("../assets/"+file+".svg",import.meta.url),"utf8");
   const cards = introductions(readme.includes("<!-- music widget hidden -->"),await readArt("hero"),await readArt("project"));
   const items = [
@@ -1188,7 +1189,7 @@ async function mobileMarkup(readme,data) {
     ...data.letterboxd.recent.map((film,i)=>[`letterboxd-${i+1}`,film,i]),
     ["apple-music",data.appleMusic],["instagram",data.instagram],
   ];
-  const helpers={cover,wrappedText,monthYear,reviewChips,rating:compactRating,appleMusicPath};
+  const helpers={cover,wrappedText,monthYear,reviewChips,rating:compactRating,appleMusicPath,copy};
   await Promise.all(items.map(async ([name,item,index])=>{
     cards[name]=compactCard(name,item,await readEmbeddedImage(name+".svg"),index,helpers);
   }));
@@ -1205,7 +1206,12 @@ async function mobileMarkup(readme,data) {
 
 async function updateReadme(data, updatedAt, now) {
   let readme = await fs.readFile(README_FILE, "utf8");
-  readme = replaceSection(readme, "GOODREADS-FEED", goodreadsMarkup(data.goodreads));
+  // Every publishing path runs here, including music-only and cached refreshes.
+  // Pick once so both images, their URLs and the alt text agree across midnight.
+  const copy = data.goodreads.current ? null : shelfCopy(now);
+  const emptyCard = copy && renderBetweenBooks(false, copy);
+  if (emptyCard) await fs.writeFile(path.join(OUTPUT_DIR, "goodreads-current.svg"), emptyCard);
+  readme = replaceSection(readme, "GOODREADS-FEED", goodreadsMarkup(data.goodreads, emptyCard, copy));
   readme = replaceSection(readme, "LETTERBOXD-FEED", letterboxdMarkup(data.letterboxd));
   readme = musicSection(readme, data.appleMusic, data.musicStatus ? (visible(data.musicStatus) ? "show" : "hide") : undefined);
   readme = replaceSection(readme, "DISCORD-FEED", discordMarkup());
@@ -1238,7 +1244,7 @@ async function updateReadme(data, updatedAt, now) {
     editor.push({title:book.title,key:book.key,offProfile:true,editable:false,labels:[]});
   }
   await fs.writeFile(tagsFile,JSON.stringify(editor,null,2)+"\n");
-  await fs.writeFile(README_FILE, await mobileMarkup(readme,data));
+  await fs.writeFile(README_FILE, await mobileMarkup(readme,data,copy));
 }
 
 // Compare the actual text, destinations and artwork identities. Poll times,
@@ -1248,7 +1254,8 @@ function visibleContent(snapshot) {
   const music = snapshot.appleMusic;
   return {
     goodreads: [
-      [current?.link, current?.cover, renderBookCurrent(current, null)],
+      // The daily caption is decoration, not new feed activity.
+      current ? [current.link, current.cover, renderBookCurrent(current, null)] : null,
       ...(snapshot.goodreads?.recent || []).map((book,i) => [book.link, book.cover, renderBookTile(book,null,i)]),
     ],
     letterboxd:(snapshot.letterboxd?.recent || []).map((film,i) => [film.link, film.poster, renderFilmTile(film,null,i)]),
@@ -1509,10 +1516,12 @@ async function renderCached() {
   }
   const imageFrom = (svg) => readEmbeddedImage(svg);
   const cards = [
-    ["goodreads-current.svg", renderBookCurrent(snapshot.goodreads.current, await imageFrom("goodreads-current.svg"))],
     ["apple-music.svg", renderAppleMusic(snapshot.appleMusic, await imageFrom("apple-music.svg"))],
     ["instagram.svg", renderInstagram(snapshot.instagram, await imageFrom("instagram.svg"))],
   ];
+  if (snapshot.goodreads.current) {
+    cards.push(["goodreads-current.svg", renderBookCurrent(snapshot.goodreads.current, await imageFrom("goodreads-current.svg"))]);
+  }
   for (const [index, book] of snapshot.goodreads.recent.entries()) {
     const filename = `goodreads-${index + 1}.svg`;
     cards.push([filename, renderBookTile(book, await imageFrom(`goodreads-${oldSlots.get(book.bookId)+1}.svg`), index)]);

@@ -740,8 +740,8 @@ test("an empty shelf has its own illustration and never retains a previous cover
   const mobile = compactCard("goodreads-current", null, previousArt, 0, {});
   for (const svg of [desktop, mobile]) {
     const {svg:root} = await parseStringPromise(svg);
-    assert.equal(root.$["aria-label"], "between books... currently accepting recommendations.");
-    assert.match(svg, /between books<tspan[^>]*>\.\.\.<\/tspan>/);
+    assert.ok(root.$["aria-label"].startsWith("between books... "));
+    assert.match(svg, /fill="#fffaf5">between books\.\.\.<\/text>/);
     assert.doesNotMatch(svg, /<image|SHELF STATUS|empty-shelf-icon/);
   }
   assert.match(desktop, /viewBox="0 0 860 166"/);
@@ -749,4 +749,27 @@ test("an empty shelf has its own illustration and never retains a previous cover
   const current = renderBookCurrent({title:"Next book",author:"Example"}, previousArt);
   assert.match(current, /Currently reading Next book/);
   assert.doesNotMatch(current, /between books/);
+});
+
+test("empty shelf rotates approved captions once per Malaysian day in both layouts", async () => {
+  const {renderBetweenBooks,shelfCopy} = await import("./between-books.js");
+  const {compactCard} = await import("./mobile-cards.js");
+  const start = Date.parse("2026-12-14T00:00:00+08:00");
+  const captions = ["probably staring at my bookshelf.", "next obsession pending.",
+    "currently accepting recommendations.", "still deciding what to read next."];
+  for (let day=0; day<=captions.length; day++) {
+    const midnight = start + day * 86400000;
+    const copy = shelfCopy(new Date(midnight));
+    assert.deepEqual(shelfCopy(new Date(midnight + 86399999)),copy);
+    assert.equal(copy.alt, "between books... " + captions[day % captions.length]);
+    const desktop = renderBetweenBooks(false,copy);
+    const mobile = compactCard("goodreads-current",null,null,0,{copy});
+    for (const svg of [desktop,mobile]) {
+      const {svg:root}=await parseStringPromise(svg);
+      assert.equal(root.$["aria-label"],copy.alt);
+      assert.match(svg,/fill="#fffaf5">between books\.\.\.<\/text>/);
+    }
+    assert.ok(desktop.includes(">"+copy.aside+"</text>"));
+    for (const line of copy.lines) assert.ok(mobile.includes(">"+line+"</tspan>"));
+  }
 });

@@ -1,8 +1,22 @@
-const headline = "between books";
-const punctuation = "...";
-const lines = ["currently accepting", "recommendations."];
-const aside = lines.join(" ");
-export const emptyShelfAlt = `${headline}${punctuation} ${aside}`;
+const headline = "between books...";
+// Approved captions, with an intentional line break for the phone layout.
+const captions = [
+  ["probably staring", "at my bookshelf."],
+  ["next obsession", "pending."],
+  ["currently accepting", "recommendations."],
+  ["still deciding what", "to read next."],
+];
+
+const localDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kuala_Lumpur"});
+const firstDay = Date.parse("2026-12-14");
+
+export function shelfCopy(now = new Date()) {
+  // Count calendar days, independent of the runner's time zone or refresh frequency.
+  const day = (Date.parse(localDate.format(now)) - firstDay) / 86_400_000;
+  const lines = captions.at(day % captions.length);
+  const aside = lines.join(" ");
+  return {lines, aside, alt:`${headline} ${aside}`};
+}
 
 // A single illustration, positioned independently of the type at each width.
 const illustration = `
@@ -63,13 +77,13 @@ const illustration = `
     <path d="M30 15H50M96 15H116" stroke="#fff1bd" stroke-width="1.3"/>
   </g>`;
 
-export function renderBetweenBooks(mobile = false) {
+export function renderBetweenBooks(mobile = false, {lines,aside,alt} = shelfCopy()) {
   const [width,height,radius] = mobile ? [344,124,19] : [860,166,23];
   const x = mobile ? 19 : 42;
   const subtitle = mobile
     ? `<tspan x="${x}" y="77">${lines[0]}</tspan><tspan x="${x}" y="95">${lines[1]}</tspan>`
     : aside;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${emptyShelfAlt}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}">
   <defs>
     <radialGradient id="night" cx="77%" cy="42%" r="77%">
       <stop stop-color="#353653"/><stop offset=".54" stop-color="#212839"/><stop offset="1" stop-color="#19232f"/>
@@ -77,7 +91,7 @@ export function renderBetweenBooks(mobile = false) {
   </defs>
   <rect x=".75" y=".75" width="${width-1.5}" height="${height-1.5}" rx="${radius}" fill="url(#night)" stroke="#435168" stroke-width="1.5"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-    <text x="${x}" y="${mobile?52:82}" font-size="${mobile?21:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}<tspan fill="#8edfd4">${punctuation}</tspan></text>
+    <text x="${x}" y="${mobile?52:82}" font-size="${mobile?21:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}</text>
     <text x="${x}" y="115" fill="#c4c6da" font-size="${mobile?14:18}" font-weight="500">${subtitle}</text>
   </g>
   <g aria-hidden="true" transform="${mobile?"translate(182 20) scale(.52)":"translate(522 1) scale(.96)"}">${illustration}</g>
