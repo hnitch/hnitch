@@ -1,4 +1,4 @@
-import {GOOD_RATING} from "./rating-colors.js";
+import {FINE_RATING, GOOD_RATING} from "./rating-colors.js";
 
 const headline = "between books...";
 // Approved captions, with an intentional line break for the phone layout.
@@ -19,22 +19,84 @@ const captions = [
   ["perhaps buying", "another one will help."],
   ["the reading slump", "allegations are false."],
 ];
-const afterGoodRead = ["still mentally in", "the last one."];
+
+const reactions = {
+  good: [
+    ["still mentally in", "the last one."],
+    ["i miss them already."],
+    ["considering making", "this my entire", "personality."],
+    ["the book hangover", "is very real."],
+  ],
+  fine: [
+    ["liked it enough.", "moving on."],
+    ["i have some thoughts.", "none particularly strong."],
+    ["well that happened."],
+    ["did i like it ?", "depends when you ask."],
+    ["respectfully", "underwhelmed."],
+  ],
+  bad: [
+    ["i would like those", "hours back."],
+    ["the bar is on the floor."],
+    ["i owe my other unread", "books an apology."],
+    ["whoever recommended", "that owes me", "an explanation."],
+    ["desperately seeking", "a redemption read."],
+    ["well at least it’s over."],
+    ["suddenly very", "selective about", "my next read."],
+  ],
+};
+
+// Only the newest finish can supply a reaction. A missing rating should
+// never borrow the community average, an estimated score or an older rating.
+function moodFor(latest) {
+  const score = latest?.rating;
+  if (latest?.ratingSource === "unavailable" || !Number.isFinite(score) || score <= 0 || score > 5) return null;
+  if (score >= GOOD_RATING) return "good";
+  return score >= FINE_RATING ? "fine" : "bad";
+}
 
 const localDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kuala_Lumpur"});
 const firstDay = Date.parse("2026-12-14");
 
-export function shelfCopy(now = new Date(), recent = []) {
-  // The shelf is already in finish order. Never substitute an older book,
-  // an approximate star graphic, or the community average for the latest score.
-  const latest = recent[0];
-  const score = latest?.rating;
-  const good = latest?.ratingSource !== "unavailable" && Number.isFinite(score)
-    && score >= GOOD_RATING && score <= 5;
-  const eligible = good ? [...captions, afterGoodRead] : captions;
-  // Count calendar days, independent of the runner's time zone or refresh frequency.
-  const day = (Date.parse(localDate.format(now)) - firstDay) / 86_400_000;
-  const lines = eligible.at(day % eligible.length);
+const DAY = 86_400_000;
+const REACTION_WINDOW = 6 * 60 * 60_000;
+
+function reactionMood(latest, gap, now) {
+  const elapsed = now - Date.parse(gap?.startedAt);
+  if (!latest?.bookId || latest.bookId !== gap?.bookId || !(elapsed >= 0 && elapsed < REACTION_WINDOW)) return null;
+  return moodFor(latest);
+}
+
+// Goodreads finish dates may be date-only, delayed, or lack a time zone.
+// Anchor the window to the first sync that actually sees a new finish.
+export function nextShelfState(previous, shelf, now) {
+  const prior = previous.betweenBooks || {};
+  const picks = {...prior.picks};
+  if (shelf.current) return {picks};
+
+  const before = previous.goodreads;
+  const latest = shelf.recent[0];
+  const wasReading = latest?.bookId && before?.current?.bookId === latest.bookId;
+  const newFinish = latest?.bookId && before && (wasReading ||
+    (latest.readAt && ![...(before.recent || []), ...(before.earlier || [])].some(b => b.bookId === latest.bookId)));
+  const gap = newFinish || before?.current || !prior.startedAt
+    ? {startedAt:now.toISOString(), bookId:newFinish ? latest.bookId : null}
+    : {startedAt:prior.startedAt, bookId:prior.bookId};
+  const mood = reactionMood(latest, gap, now);
+  // Advance once per finish, even when several consecutive books share a rating.
+  if (mood && (newFinish || mood !== prior.mood)) {
+    picks[mood] = ((picks[mood] ?? -1) + 1) % reactions[mood].length;
+  }
+  return {...gap, mood, picks};
+}
+
+export function shelfCopy(now = new Date(), recent = [], gap) {
+  const mood = reactionMood(recent[0], gap, now);
+  const started = Date.parse(gap?.startedAt);
+  const anchor = Number.isFinite(started) && started <= now ? started : now;
+  // Hour 6 starts the first general caption. Subsequent changes happen at
+  // 24h, 48h, etc. from the original observation, even across local midnight.
+  const day = (Date.parse(localDate.format(anchor)) - firstDay) / DAY + Math.floor((now-anchor) / DAY);
+  const lines = mood ? reactions[mood][gap.picks?.[mood] ?? 0] : captions.at(day % captions.length);
   const aside = lines.join(" ");
   return {lines, aside, alt:`${headline} ${aside}`};
 }
@@ -101,8 +163,9 @@ const illustration = `
 export function renderBetweenBooks(mobile = false, {lines,aside,alt} = shelfCopy()) {
   const [width,height,radius] = mobile ? [344,124,19] : [860,166,23];
   const x = mobile ? 19 : 42;
+  const titleY = mobile ? 52 - (lines.length - 2) * 9 : 82;
   const subtitle = mobile
-    ? `<tspan x="${x}" y="77">${lines[0]}</tspan><tspan x="${x}" y="95">${lines[1]}</tspan>`
+    ? lines.map((line,i) => `<tspan x="${x}" y="${titleY+25+i*18}">${line}</tspan>`).join("")
     : aside;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}">
   <defs>
@@ -112,7 +175,7 @@ export function renderBetweenBooks(mobile = false, {lines,aside,alt} = shelfCopy
   </defs>
   <rect x=".75" y=".75" width="${width-1.5}" height="${height-1.5}" rx="${radius}" fill="url(#night)" stroke="#435168" stroke-width="1.5"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-    <text x="${x}" y="${mobile?52:82}" font-size="${mobile?21:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}</text>
+    <text x="${x}" y="${titleY}" font-size="${mobile?21:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}</text>
     <text x="${x}" y="115" fill="#c4c6da" font-size="${mobile?14:18}" font-weight="500">${subtitle}</text>
   </g>
   <g aria-hidden="true" transform="${mobile?"translate(182 20) scale(.52)":"translate(522 1) scale(.96)"}">${illustration}</g>

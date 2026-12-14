@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="344" height="124" viewBox="0 0 344 124" role="img" aria-label="between books... probably staring at my bookshelf.">
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="124" viewBox="0 0 344 124" role="img" aria-label="between books... liked it enough. moving on.">
   <defs>
     <radialGradient id="night" cx="77%" cy="42%" r="77%">
       <stop stop-color="#353653"/><stop offset=".54" stop-color="#212839"/><stop offset="1" stop-color="#19232f"/>
@@ -7,7 +7,7 @@
   <rect x=".75" y=".75" width="342.5" height="122.5" rx="19" fill="url(#night)" stroke="#435168" stroke-width="1.5"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
     <text x="19" y="52" font-size="21" font-weight="800" letter-spacing="-0.55" fill="#fffaf5">between books...</text>
-    <text x="19" y="115" fill="#c4c6da" font-size="14" font-weight="500"><tspan x="19" y="77">probably staring</tspan><tspan x="19" y="95">at my bookshelf.</tspan></text>
+    <text x="19" y="115" fill="#c4c6da" font-size="14" font-weight="500"><tspan x="19" y="77">liked it enough.</tspan><tspan x="19" y="95">moving on.</tspan></text>
   </g>
   <g aria-hidden="true" transform="translate(182 20) scale(.52)">
   <defs>

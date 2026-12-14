@@ -780,29 +780,82 @@ test("empty shelf rotates approved captions once per Malaysian day in both layou
   }
 });
 
-test("only a good personal rating for the latest finish unlocks the last-book caption", async () => {
-  const {shelfCopy,renderBetweenBooks} = await import("./between-books.js");
-  const {finishedShelf} = await import("./finished-books.js");
-  const line = "still mentally in the last one.";
-  const older = {bookId:"1",readAt:"2026-12-10",rating:5,review:"edited just now"};
-  const cycle = (book) => {
-    const {recent} = finishedShelf([older,{bookId:"2",readAt:"2026-12-13",...book}]);
-    return Array.from({length:16},(_,i)=>shelfCopy(new Date(Date.UTC(2026,11,14+i)),recent));
-  };
-  for (const latest of [{rating:1},{rating:3,averageRating:4.23},{rating:3.5},{rating:null},
-    {displayRating:4.5},{rating:5,ratingSource:"unavailable"},{rating:6}]) {
-    const copies = cycle(latest);
-    assert.equal(copies.some(copy=>copy.aside===line), false);
-    assert.equal(new Set(copies.map(copy=>copy.aside)).size,15);
-  }
-  for (const rating of [3.75,4,4.5,5]) {
-    const copies = cycle({rating,averageRating:2});
-    assert.equal(new Set(copies.map(copy=>copy.aside)).size,16);
-    const selected = copies.find(copy=>copy.aside===line);
-    assert.ok(selected);
-    for(const mobile of [true,false]) {
-      const {svg} = await parseStringPromise(renderBetweenBooks(mobile,selected));
-      assert.equal(svg.$["aria-label"],"between books... "+line);
+import {nextShelfState, shelfCopy as gapCaption, renderBetweenBooks as gapCard} from "./between-books.js";
+import {finishedShelf as orderFinishes} from "./finished-books.js";
+const gapStart = Date.parse("2026-12-14T22:00:00+08:00");
+const gapTime = hours => new Date(gapStart + hours*3600000);
+const older = {bookId:"old", readAt:"2026-12-10", rating:5};
+const latest = {bookId:"last", readAt:"2026-12-14", rating:3,averageRating:4.23};
+function finish(book, lastState, time=gapTime(0)) {
+  const before={current:book, recent:[older]};
+  const shelf=orderFinishes([{...older, review:"edited today"},book],before);
+  const gap=nextShelfState({goodreads:before,betweenBooks:lastState},shelf,time);
+  return {goodreads:shelf,betweenBooks:gap};
+}
+
+test("all approved reactions rotate by the newest finish's personal rating in both layouts",async()=>{
+  const expected=[
+    [[3.75,4,4.5,5],["still mentally in the last one.", "i miss them already.",
+      "considering making this my entire personality.", "the book hangover is very real."]],
+    [[3,3.25,3.5],["liked it enough. moving on.", "i have some thoughts. none particularly strong.",
+      "well that happened.", "did i like it ? depends when you ask.", "respectfully underwhelmed."]],
+    [[0.5,1,2,2.75],["i would like those hours back.", "the bar is on the floor.",
+      "i owe my other unread books an apology.", "whoever recommended that owes me an explanation.",
+      "desperately seeking a redemption read.", "well at least it’s over.",
+      "suddenly very selective about my next read."]],
+  ];
+  for(const [ratings,lines] of expected) {
+    let state;
+    for(let i=0; i<=lines.length; i++) {
+      const {goodreads,betweenBooks}=finish({...latest,bookId:String(i),rating:ratings[i%ratings.length]},state);
+      const copy=gapCaption(gapTime(0),goodreads.recent,betweenBooks);
+      assert.equal(copy.aside,lines[i%lines.length]);
+      assert.deepEqual(nextShelfState({goodreads,betweenBooks},goodreads,gapTime(1)),betweenBooks);
+      for(const mobile of [true,false]){
+        const svg=gapCard(mobile,copy);
+        const {svg:root}=await parseStringPromise(svg);
+        assert.equal(root.$["aria-label"],"between books... "+copy.aside);
+        for(const line of copy.lines)assert.ok(svg.includes(line));
+      }
+      state=nextShelfState({goodreads,betweenBooks},{current:{bookId:"next"},recent:goodreads.recent},gapTime(2));
+      assert.ok(!state.startedAt);
     }
   }
+});
+
+test("a six-hour reaction survives midnight and edits, followed by general captions at hours 6, 24 and 48",()=>{
+  const snapshot=finish(latest);
+  const {goodreads,betweenBooks}=snapshot;
+  const at=h=>gapCaption(gapTime(h),goodreads.recent,betweenBooks).aside;
+  assert.equal(at(0),"liked it enough. moving on.");
+  assert.equal(at(5.999),at(0));
+  assert.equal(at(6),"probably staring at my bookshelf.");
+  assert.equal(at(23.999),at(6));
+  assert.equal(at(24),"next obsession pending.");
+  assert.equal(at(48),"currently accepting recommendations.");
+  const edited={recent:[{...latest,review:"new review",rating:2},older]};
+  const corrected=nextShelfState(snapshot,edited,gapTime(2));
+  assert.equal(corrected.startedAt,betweenBooks.startedAt);
+  assert.equal(gapCaption(gapTime(2),edited.recent,corrected).aside,"i would like those hours back.");
+  assert.equal(gapCaption(gapTime(6),edited.recent,corrected).aside,at(6));
+  const expired=nextShelfState(snapshot,edited,gapTime(9));
+  assert.equal(expired.mood,null);
+  assert.equal(expired.startedAt,betweenBooks.startedAt);
+  assert.equal(dataChanged(snapshot,{...snapshot,betweenBooks:expired}),false);
+});
+
+test("unrated books and removals cannot borrow an old reaction or start a fresh rating window",()=>{
+  for (const rating of [{rating:null,displayRating:4.5},{rating:0},{rating:5,ratingSource:"unavailable"},{rating:6}]){
+    const snapshot=finish({...latest,...rating});
+    const {goodreads,betweenBooks}=snapshot;
+    assert.equal(gapCaption(gapTime(1),goodreads.recent,betweenBooks).aside,"probably staring at my bookshelf.");
+    const rated=nextShelfState(snapshot,{recent:[latest,older]},gapTime(4));
+    assert.equal(rated.mood,"fine");
+    assert.equal(rated.startedAt,betweenBooks.startedAt);
+    assert.equal(nextShelfState(snapshot,{recent:[latest,older]},gapTime(7)).mood,null);
+  }
+  const removed=nextShelfState({goodreads:{current:latest,recent:[older]}},{recent:[older]},gapTime(0));
+  assert.equal(removed.mood,null);
+  const direct=nextShelfState({goodreads:{recent:[older]}},{recent:[latest,older]},gapTime(1));
+  assert.equal(direct.mood,"fine");
 });
