@@ -510,7 +510,7 @@
   "betweenBooks": {
     "startedAt": "2026-12-14T06:10:34.714Z",
     "bookId": "249246551",
-    "mood": "fine",
+    "mood": null,
     "picks": {
       "fine": 0
     }
@@ -518,24 +518,24 @@
   "updatedAt": "2026-12-14T06:20:43.965Z",
   "lastSignalRenderAt": "2026-12-14T06:40:38.114Z",
   "feedChecks": {
-    "checkedAt": "2026-12-14T12:00:41.895Z",
+    "checkedAt": "2026-12-14T12:10:35.188Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-14T12:00:41.895Z",
-        "lastSuccessAt": "2026-12-14T12:00:41.895Z",
+        "checkedAt": "2026-12-14T12:10:35.188Z",
+        "lastSuccessAt": "2026-12-14T12:10:35.188Z",
         "changed": false
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-14T12:00:41.895Z",
-        "lastSuccessAt": "2026-12-14T12:00:41.895Z",
+        "checkedAt": "2026-12-14T12:10:35.188Z",
+        "lastSuccessAt": "2026-12-14T12:10:35.188Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-14T12:00:41.895Z",
-        "lastSuccessAt": "2026-12-14T12:00:41.895Z",
+        "checkedAt": "2026-12-14T12:10:35.188Z",
+        "lastSuccessAt": "2026-12-14T12:10:35.188Z",
         "changed": false
       },
       "instagram": {
