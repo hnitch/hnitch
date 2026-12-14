@@ -1,3 +1,4 @@
+import {emptyShelfAlt, renderBetweenBooks} from "./between-books.js";
 import {readInstagramAvatarFromPage,verifiedAvatar} from './instagram-source.mjs';
 export {instagramOgAvatarUrl,readInstagramAvatarFromPage} from './instagram-source.mjs';
 import {compactCard, introductions} from './mobile-cards.js';
@@ -650,26 +651,7 @@ function cover({ dataUri, x, y, width, height, radius = 12, id = "cover" }) {
 }
 
 export function renderBookCurrent(book, artwork) {
-  if (!book) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="860" height="252" viewBox="0 0 860 252" role="img" aria-label="Not reading anything , rn" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19232e"/><stop offset="1" stop-color="#263244"/></linearGradient><linearGradient id="book" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7d1f0"/><stop offset="1" stop-color="#8edfd4"/></linearGradient><style>.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}</style></defs>
-  <rect x="1" y="1" width="858" height="250" rx="24" fill="url(#bg)" stroke="#53738b" stroke-width="2"/>
-  <circle cx="820" cy="7" r="150" fill="#89c9f8" opacity=".055"/>
-  <g id="empty-shelf-icon" transform="translate(94 126)" aria-hidden="true">
-    <rect x="-56" y="-56" width="112" height="112" rx="28" fill="#9dcde7" fill-opacity=".07" stroke="#9dcde7" stroke-opacity=".2"/>
-    <circle r="42" fill="#8edfd4" opacity=".035"/>
-    <g fill="#293e50" stroke="url(#book)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M0-23C-10-29-23-30-36-27V25C-22 22-10 23 0 29Z"/>
-      <path d="M0-23C10-29 23-30 36-27V25C22 22 10 23 0 29Z"/>
-      <path d="M0-23V29" fill="none"/>
-    </g>
-    <path d="M-26-13q9-1 16 2M-26-3q9-1 16 2M10 8q9-3 16-2" fill="none" stroke="#9dcde7" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-    <path d="M15-29v25l6-5 6 5v-26" fill="#8edfd4"/>
-  </g>
-  <g class="sans"><rect x="188" y="24" width="168" height="30" rx="15" fill="#8edfd4" opacity=".12"/><circle cx="207" cy="39" r="4" fill="#8edfd4"/><text x="220" y="44" fill="#a9e7de" font-size="12" font-weight="800" letter-spacing="1.05">SHELF STATUS</text>
-  <text x="188" y="130" fill="#fffaf5" font-size="22" font-style="italic" font-weight="650">not reading anything , rn</text>
-  <rect x="188" y="164" width="96" height="30" rx="15" fill="#b9a4ff" opacity=".12"/><text x="236" y="184" fill="#d4c1ff" font-size="14" font-weight="800" letter-spacing="2" text-anchor="middle">...</text></g></svg>`;
-  }
+  if (!book) return renderBetweenBooks();
   const item = book;
   const progress = item.progress;
   const facts = [
@@ -1013,8 +995,8 @@ function cardStack(items, prefix, alt, versionData = (item) => item) {
 
 function goodreadsMarkup(data) {
   const currentLink = data.current?.link || "https://www.goodreads.com/user/show/178629903";
-  const currentVersion = data.current ? data.current : ["empty shelf", "...", "smaller italic status", "lowercase rn"];
-  return `<div align="center"><a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/brands/goodreads.svg" height="42" alt="Goodreads" /></a><br/><sub>the shelf is public. the opinions are unfortunately also public.</sub></div>\n\n<br/>\n\n<a href="${escapeXml(currentLink)}"><img src="./assets/activity/goodreads-current.svg?v=${assetVersion(currentVersion)}" width="100%" alt="${data.current ? `currently reading ${escapeDisplay(data.current.title)}` : "not reading anything , rn"}" /></a>\n\n${cardStack(data.recent, "goodreads", "Read", (book) => [book, bookNotes(book), "Compact Goodreads reader reactions and RTC"])}`;
+  const currentVersion = data.current || renderBetweenBooks();
+  return `<div align="center"><a href="https://www.goodreads.com/user/show/178629903"><img src="./assets/brands/goodreads.svg" height="42" alt="Goodreads" /></a><br/><sub>the shelf is public. the opinions are unfortunately also public.</sub></div>\n\n<br/>\n\n<a href="${escapeXml(currentLink)}"><img src="./assets/activity/goodreads-current.svg?v=${assetVersion(currentVersion)}" width="100%" alt="${data.current ? `currently reading ${escapeDisplay(data.current.title)}` : emptyShelfAlt}" /></a>\n\n${cardStack(data.recent, "goodreads", "Read", (book) => [book, bookNotes(book), "Compact Goodreads reader reactions and RTC"])}`;
 }
 
 function letterboxdMarkup(data) {

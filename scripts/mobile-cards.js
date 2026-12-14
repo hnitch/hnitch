@@ -1,3 +1,4 @@
+import {renderBetweenBooks} from "./between-books.js";
 import {tagLayout} from "./tag-layout.mjs";
 
 const xml = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"','&quot;');
@@ -37,7 +38,7 @@ export function compactCard(name, item, art, index, helpers) {
       ${album?fit(album,119,12,26,"#ceb6cb",550,130,198):""}
       ${line(16,164,facts([label,note]),13,"#d2bff2",650)}`,"#65516c","#302031");
   }
-  if (!item) return frame(90,"Shelf status",line(16,29,"SHELF STATUS",12,mint,800)+line(16,63,"not reading anything , rn",20,white,750));
+  if (!item) return renderBetweenBooks(true);
   const film=name.startsWith("letterboxd");
   const current=name==="goodreads-current";
   const badge=current?"CURRENTLY READING":film?`${item.series?"SERIES":"WATCH"} 0${index+1}${item.rewatched?"   ↻ rewatched":""}`:`READ RECEIPT / 0${index+1}`;

@@ -732,3 +732,20 @@ test("a delayed Instagram sync cannot replace a newer photo or an uploaded overr
   assert.throws(()=>acceptInstagramCheck(result.data,sync,now));
   assert.throws(()=>acceptInstagramCheck(saved,sync,new Date(+now+3600000)));
 });
+
+test("an empty shelf has its own illustration and never retains a previous cover", async () => {
+  const {compactCard} = await import("./mobile-cards.js");
+  const previousArt = "data:image/jpeg;base64,OLD";
+  const desktop = renderBookCurrent(null, previousArt);
+  const mobile = compactCard("goodreads-current", null, previousArt, 0, {});
+  for (const svg of [desktop, mobile]) {
+    const {svg:root} = await parseStringPromise(svg);
+    assert.equal(root.$["aria-label"], "between books. my tbr is taking this personally.");
+    assert.doesNotMatch(svg, /<image|SHELF STATUS|empty-shelf-icon|\.\.\./);
+  }
+  assert.match(desktop, /viewBox="0 0 860 166"/);
+  assert.match(mobile, /viewBox="0 0 344 124"/);
+  const current = renderBookCurrent({title:"Next book",author:"Example"}, previousArt);
+  assert.match(current, /Currently reading Next book/);
+  assert.doesNotMatch(current, /between books/);
+});
