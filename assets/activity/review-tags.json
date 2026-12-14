@@ -1,7 +1,15 @@
 [
   {
-    "title": "Immortal Consequences",
+    "title": "Dangerous Impulses",
     "index": 0,
+    "key": "573bdf4ae00415f2b3c2208cf46622f86d3b1d376de8629d205c12a3b484e779",
+    "editable": false,
+    "labels": [],
+    "signoff": false
+  },
+  {
+    "title": "Immortal Consequences",
+    "index": 1,
     "key": "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
     "editable": true,
     "labels": [
@@ -14,7 +22,7 @@
   },
   {
     "title": "Scorpion Deep",
-    "index": 1,
+    "index": 2,
     "key": "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729",
     "editable": true,
     "labels": [
@@ -27,7 +35,7 @@
   },
   {
     "title": "Steelborn",
-    "index": 2,
+    "index": 3,
     "key": "490dade39a21508e5efccafb3fd9465809265cb6b2a84e82ca79de1ba9bf8d8a",
     "editable": true,
     "labels": [
@@ -40,16 +48,10 @@
   },
   {
     "title": "Reap & Sow",
-    "index": 3,
     "key": "2b1793d114dda122df70c9b32f2b3fe1195bbc0dd3b8a466b550175c51881cea",
-    "editable": true,
-    "labels": [
-      "kit is a diva",
-      "seated for the sequel",
-      "wanted it a little darker"
-    ],
-    "signoff": false,
-    "history": []
+    "offProfile": true,
+    "editable": false,
+    "labels": []
   },
   {
     "title": "Under the Iron Sky",

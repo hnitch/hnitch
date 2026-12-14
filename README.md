@@ -3,7 +3,7 @@
   <br/><br/>
   <img src="https://hnitch-discord-card.haarshaan.workers.dev/visitors.svg?v=2" height="28" alt="visitors" />
   <!-- READING-BADGE:START -->
-  <img src="./assets/activity/reading-status.svg?v=7858267644" height="28" alt="currently reading , probably" />
+  <img src="./assets/activity/reading-status.svg?v=c30144c28b" height="28" alt="between books , allegedly" />
   <!-- READING-BADGE:END -->
 </div>
 
@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-13T17:30:35.374Z" format="relative" format-style="long" title="2026-12-13T17:30:35.374Z">12 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T06:00:38.909Z" format="relative" format-style="long" title="2026-12-14T06:00:38.909Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-14T06:10:34.395Z" format="relative" format-style="long" title="2026-12-14T06:10:34.395Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T06:10:34.714Z" format="relative" format-style="long" title="2026-12-14T06:10:34.714Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,15 +34,15 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/book/show/249246551-dangerous-impulses"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=e05394cdc5" /><img src="./assets/activity/goodreads-current.svg?v=80f596e086" width="100%" alt="currently reading Dangerous Impulses" /></picture></a>
+<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=67642ce99f" /><img src="./assets/activity/goodreads-current.svg?v=ec4bf7e9ee" width="100%" alt="not reading anything , rn" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/9166473256"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=2e1a4bc625" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=c26aec8c50" width="100%" alt="Read: Immortal Consequences" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8424765158"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=c1288a2bb9" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=19a87680a5" width="100%" alt="Read: Dangerous Impulses" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=a23787af03" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=c7525f5ee8" width="100%" alt="Read: Scorpion Deep" /></picture></a>
+<a href="https://www.goodreads.com/review/show/9166473256"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=fc66df4572" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=c26aec8c50" width="100%" alt="Read: Immortal Consequences" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8679130453"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=868824a993" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=31fd1fd729" width="100%" alt="Read: Steelborn" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=93ea88becb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=c7525f5ee8" width="100%" alt="Read: Scorpion Deep" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/9018606082"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4-mobile.svg?v=0d69a392cb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=a85659ae53" width="100%" alt="Read: Reap &amp; Sow" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8679130453"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4-mobile.svg?v=bad930ce3e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=31fd1fd729" width="100%" alt="Read: Steelborn" /></picture></a>
 <!-- GOODREADS-FEED:END -->
 
 <br/>
