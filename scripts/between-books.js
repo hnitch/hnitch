@@ -1,7 +1,8 @@
 const headline = "between books";
-const lines = ["my tbr is taking", "this personally."];
+const punctuation = "...";
+const lines = ["currently accepting", "recommendations."];
 const aside = lines.join(" ");
-export const emptyShelfAlt = `${headline}. ${aside}`;
+export const emptyShelfAlt = `${headline}${punctuation} ${aside}`;
 
 // A single illustration, positioned independently of the type at each width.
 const illustration = `
@@ -76,7 +77,7 @@ export function renderBetweenBooks(mobile = false) {
   </defs>
   <rect x=".75" y=".75" width="${width-1.5}" height="${height-1.5}" rx="${radius}" fill="url(#night)" stroke="#435168" stroke-width="1.5"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-    <text x="${x}" y="${mobile?52:82}" font-size="${mobile?22:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}<tspan fill="#8edfd4">.</tspan></text>
+    <text x="${x}" y="${mobile?52:82}" font-size="${mobile?21:40}" font-weight="800" letter-spacing="${mobile?-.55:-1.1}" fill="#fffaf5">${headline}<tspan fill="#8edfd4">${punctuation}</tspan></text>
     <text x="${x}" y="115" fill="#c4c6da" font-size="${mobile?14:18}" font-weight="500">${subtitle}</text>
   </g>
   <g aria-hidden="true" transform="${mobile?"translate(182 20) scale(.52)":"translate(522 1) scale(.96)"}">${illustration}</g>

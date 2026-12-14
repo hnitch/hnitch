@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=e38bd7219d" /><img src="./assets/activity/goodreads-current.svg?v=34bd66a2f2" width="100%" alt="between books. my tbr is taking this personally." /></picture></a>
+<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=5c48b14d17" /><img src="./assets/activity/goodreads-current.svg?v=8a6c5d2e61" width="100%" alt="between books... currently accepting recommendations." /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8424765158"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=0e59d029b3" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=7c1c3b647c" width="100%" alt="Read: Dangerous Impulses" /></picture></a>
 

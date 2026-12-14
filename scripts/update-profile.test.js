@@ -740,8 +740,9 @@ test("an empty shelf has its own illustration and never retains a previous cover
   const mobile = compactCard("goodreads-current", null, previousArt, 0, {});
   for (const svg of [desktop, mobile]) {
     const {svg:root} = await parseStringPromise(svg);
-    assert.equal(root.$["aria-label"], "between books. my tbr is taking this personally.");
-    assert.doesNotMatch(svg, /<image|SHELF STATUS|empty-shelf-icon|\.\.\./);
+    assert.equal(root.$["aria-label"], "between books... currently accepting recommendations.");
+    assert.match(svg, /between books<tspan[^>]*>\.\.\.<\/tspan>/);
+    assert.doesNotMatch(svg, /<image|SHELF STATUS|empty-shelf-icon/);
   }
   assert.match(desktop, /viewBox="0 0 860 166"/);
   assert.match(mobile, /viewBox="0 0 344 124"/);
