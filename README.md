@@ -3,7 +3,7 @@
   <br/><br/>
   <img src="https://hnitch-discord-card.haarshaan.workers.dev/visitors.svg?v=2" height="28" alt="visitors" />
   <!-- READING-BADGE:START -->
-  <img src="./assets/activity/reading-status.svg?v=c30144c28b" height="28" alt="between books , allegedly" />
+  <img src="./assets/activity/reading-status.svg?v=7858267644" height="28" alt="currently reading , probably" />
   <!-- READING-BADGE:END -->
 </div>
 
@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-14T14:40:38.335Z" format="relative" format-style="long" title="2026-12-14T14:40:38.335Z">1 hour ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T16:30:36.405Z" format="relative" format-style="long" title="2026-12-14T16:30:36.405Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-14T16:40:34.659Z" format="relative" format-style="long" title="2026-12-14T16:40:34.659Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T16:40:35.208Z" format="relative" format-style="long" title="2026-12-14T16:40:35.208Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=105fe009e3" /><img src="./assets/activity/goodreads-current.svg?v=8c840ea531" width="100%" alt="between books... probably staring at my bookshelf." /></picture></a>
+<a href="https://www.goodreads.com/book/show/222369481-blood-over-bright-haven"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=3ea0f7b4d0" /><img src="./assets/activity/goodreads-current.svg?v=26cbb9d7d9" width="100%" alt="currently reading Blood Over Bright Haven" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8424765158"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=0e59d029b3" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=7c1c3b647c" width="100%" alt="Read: Dangerous Impulses" /></picture></a>
 

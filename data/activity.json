@@ -1,6 +1,20 @@
 {
   "goodreads": {
-    "current": null,
+    "current": {
+      "bookId": "222369481",
+      "title": "Blood Over Bright Haven",
+      "author": "M.L. Wang",
+      "link": "https://www.goodreads.com/book/show/222369481-blood-over-bright-haven",
+      "rating": 0,
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1733659906i/222369481.jpg",
+      "pages": 429,
+      "averageRating": 4.3,
+      "published": "2024-01-01",
+      "dateAdded": "",
+      "readAt": "",
+      "review": "",
+      "readingSessionId": "c3132588-2f60-4e6a-9a55-9171833bda04"
+    },
     "recent": [
       {
         "bookId": "249246551",
@@ -508,34 +522,31 @@
     "autoHidden": false
   },
   "betweenBooks": {
-    "startedAt": "2026-12-14T06:10:34.714Z",
-    "bookId": "249246551",
-    "mood": null,
     "picks": {
       "fine": 0
     }
   },
-  "updatedAt": "2026-12-14T14:40:38.335Z",
-  "lastSignalRenderAt": "2026-12-14T15:00:36.604Z",
+  "updatedAt": "2026-12-14T16:40:34.659Z",
+  "lastSignalRenderAt": "2026-12-14T16:40:34.659Z",
   "feedChecks": {
-    "checkedAt": "2026-12-14T16:30:36.405Z",
+    "checkedAt": "2026-12-14T16:40:35.208Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-14T16:30:36.405Z",
-        "lastSuccessAt": "2026-12-14T16:30:36.405Z",
-        "changed": false
+        "checkedAt": "2026-12-14T16:40:35.208Z",
+        "lastSuccessAt": "2026-12-14T16:40:35.208Z",
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-14T16:30:36.405Z",
-        "lastSuccessAt": "2026-12-14T16:30:36.405Z",
+        "checkedAt": "2026-12-14T16:40:35.208Z",
+        "lastSuccessAt": "2026-12-14T16:40:35.208Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-14T16:30:36.405Z",
-        "lastSuccessAt": "2026-12-14T16:30:36.405Z",
+        "checkedAt": "2026-12-14T16:40:35.208Z",
+        "lastSuccessAt": "2026-12-14T16:40:35.208Z",
         "changed": false
       },
       "instagram": {
@@ -559,6 +570,7 @@
   },
   "metadataChecks": {
     "goodreads": {
+      "222369481": "2026-12-14T16:40:31.906Z",
       "240370688": "2026-12-14T14:40:35.032Z",
       "243250179": "2026-12-14T14:40:35.032Z",
       "249246551": "2026-12-14T10:20:32.207Z",
