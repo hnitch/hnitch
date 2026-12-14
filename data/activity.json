@@ -57,7 +57,7 @@
         "rating": 5,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762011897i/243250179.jpg",
         "pages": 352,
-        "averageRating": 4.33,
+        "averageRating": 4.32,
         "published": "2026-10-27",
         "dateAdded": "",
         "readAt": "November 29, 2026 03:00",
@@ -515,27 +515,27 @@
       "fine": 0
     }
   },
-  "updatedAt": "2026-12-14T06:20:43.965Z",
-  "lastSignalRenderAt": "2026-12-14T06:40:38.114Z",
+  "updatedAt": "2026-12-14T14:40:38.335Z",
+  "lastSignalRenderAt": "2026-12-14T14:40:38.335Z",
   "feedChecks": {
-    "checkedAt": "2026-12-14T14:30:39.072Z",
+    "checkedAt": "2026-12-14T14:40:38.753Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-14T14:30:39.072Z",
-        "lastSuccessAt": "2026-12-14T14:30:39.072Z",
-        "changed": false
+        "checkedAt": "2026-12-14T14:40:38.753Z",
+        "lastSuccessAt": "2026-12-14T14:40:38.753Z",
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-14T14:30:39.072Z",
-        "lastSuccessAt": "2026-12-14T14:30:39.072Z",
+        "checkedAt": "2026-12-14T14:40:38.753Z",
+        "lastSuccessAt": "2026-12-14T14:40:38.753Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-14T14:30:39.072Z",
-        "lastSuccessAt": "2026-12-14T14:30:39.072Z",
+        "checkedAt": "2026-12-14T14:40:38.753Z",
+        "lastSuccessAt": "2026-12-14T14:40:38.753Z",
         "changed": false
       },
       "instagram": {
@@ -559,8 +559,8 @@
   },
   "metadataChecks": {
     "goodreads": {
-      "240370688": "2026-12-13T14:30:37.161Z",
-      "243250179": "2026-12-13T14:30:37.161Z",
+      "240370688": "2026-12-14T14:40:35.032Z",
+      "243250179": "2026-12-14T14:40:35.032Z",
       "249246551": "2026-12-14T10:20:32.207Z",
       "257119361": "2026-12-14T02:10:36.013Z"
     },

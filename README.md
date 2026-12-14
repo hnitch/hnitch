@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-14T06:20:43.965Z" format="relative" format-style="long" title="2026-12-14T06:20:43.965Z">8 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T14:30:39.072Z" format="relative" format-style="long" title="2026-12-14T14:30:39.072Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-14T14:40:38.335Z" format="relative" format-style="long" title="2026-12-14T14:40:38.335Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-14T14:40:38.753Z" format="relative" format-style="long" title="2026-12-14T14:40:38.753Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -40,7 +40,7 @@
 
 <a href="https://www.goodreads.com/review/show/9166473256"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=fc66df4572" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=c26aec8c50" width="100%" alt="Read: Immortal Consequences" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=93ea88becb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=c7525f5ee8" width="100%" alt="Read: Scorpion Deep" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=70f809fa46" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=32e49cfa07" width="100%" alt="Read: Scorpion Deep" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8679130453"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4-mobile.svg?v=bad930ce3e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=31fd1fd729" width="100%" alt="Read: Steelborn" /></picture></a>
 <!-- GOODREADS-FEED:END -->
