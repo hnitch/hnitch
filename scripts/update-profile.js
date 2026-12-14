@@ -1208,7 +1208,7 @@ async function updateReadme(data, updatedAt, now) {
   let readme = await fs.readFile(README_FILE, "utf8");
   // Every publishing path runs here, including music-only and cached refreshes.
   // Pick once so both images, their URLs and the alt text agree across midnight.
-  const copy = data.goodreads.current ? null : shelfCopy(now);
+  const copy = data.goodreads.current ? null : shelfCopy(now, data.goodreads.recent);
   const emptyCard = copy && renderBetweenBooks(false, copy);
   if (emptyCard) await fs.writeFile(path.join(OUTPUT_DIR, "goodreads-current.svg"), emptyCard);
   readme = replaceSection(readme, "GOODREADS-FEED", goodreadsMarkup(data.goodreads, emptyCard, copy));

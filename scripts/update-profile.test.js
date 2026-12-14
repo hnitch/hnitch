@@ -757,7 +757,12 @@ test("empty shelf rotates approved captions once per Malaysian day in both layou
   const start = Date.parse("2026-12-14T00:00:00+08:00");
   const captions = ["probably staring at my bookshelf.", "next obsession pending.",
     "currently accepting recommendations.", "still deciding what to read next.",
-    "do i start another series or behave?"];
+    "do i start another series or behave?", "another fantasy trilogy? surely not.",
+    "tempted to make this a bookstore problem.", "looking for something to lose sleep over.",
+    "the next five-star read is in here somewhere.", "accepting applications for my next obsession.",
+    "one standalone wouldn’t hurt.", "choosing a book is a whole separate hobby.",
+    "nothing to read. apparently.", "perhaps buying another one will help.",
+    "the reading slump allegations are false."];
   for (let day=0; day<=captions.length; day++) {
     const midnight = start + day * 86400000;
     const copy = shelfCopy(new Date(midnight));
@@ -772,5 +777,32 @@ test("empty shelf rotates approved captions once per Malaysian day in both layou
     }
     assert.ok(desktop.includes(">"+copy.aside+"</text>"));
     for (const line of copy.lines) assert.ok(mobile.includes(">"+line+"</tspan>"));
+  }
+});
+
+test("only a good personal rating for the latest finish unlocks the last-book caption", async () => {
+  const {shelfCopy,renderBetweenBooks} = await import("./between-books.js");
+  const {finishedShelf} = await import("./finished-books.js");
+  const line = "still mentally in the last one.";
+  const older = {bookId:"1",readAt:"2026-12-10",rating:5,review:"edited just now"};
+  const cycle = (book) => {
+    const {recent} = finishedShelf([older,{bookId:"2",readAt:"2026-12-13",...book}]);
+    return Array.from({length:16},(_,i)=>shelfCopy(new Date(Date.UTC(2026,11,14+i)),recent));
+  };
+  for (const latest of [{rating:1},{rating:3,averageRating:4.23},{rating:3.5},{rating:null},
+    {displayRating:4.5},{rating:5,ratingSource:"unavailable"},{rating:6}]) {
+    const copies = cycle(latest);
+    assert.equal(copies.some(copy=>copy.aside===line), false);
+    assert.equal(new Set(copies.map(copy=>copy.aside)).size,15);
+  }
+  for (const rating of [3.75,4,4.5,5]) {
+    const copies = cycle({rating,averageRating:2});
+    assert.equal(new Set(copies.map(copy=>copy.aside)).size,16);
+    const selected = copies.find(copy=>copy.aside===line);
+    assert.ok(selected);
+    for(const mobile of [true,false]) {
+      const {svg} = await parseStringPromise(renderBetweenBooks(mobile,selected));
+      assert.equal(svg.$["aria-label"],"between books... "+line);
+    }
   }
 });

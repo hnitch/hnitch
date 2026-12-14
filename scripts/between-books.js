@@ -1,3 +1,5 @@
+import {GOOD_RATING} from "./rating-colors.js";
+
 const headline = "between books...";
 // Approved captions, with an intentional line break for the phone layout.
 const captions = [
@@ -6,15 +8,33 @@ const captions = [
   ["currently accepting", "recommendations."],
   ["still deciding what", "to read next."],
   ["do i start another", "series or behave?"],
+  ["another fantasy", "trilogy? surely not."],
+  ["tempted to make this", "a bookstore problem."],
+  ["looking for something", "to lose sleep over."],
+  ["the next five-star read", "is in here somewhere."],
+  ["accepting applications", "for my next obsession."],
+  ["one standalone", "wouldn’t hurt."],
+  ["choosing a book is a", "whole separate hobby."],
+  ["nothing to read.", "apparently."],
+  ["perhaps buying", "another one will help."],
+  ["the reading slump", "allegations are false."],
 ];
+const afterGoodRead = ["still mentally in", "the last one."];
 
 const localDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kuala_Lumpur"});
 const firstDay = Date.parse("2026-12-14");
 
-export function shelfCopy(now = new Date()) {
+export function shelfCopy(now = new Date(), recent = []) {
+  // The shelf is already in finish order. Never substitute an older book,
+  // an approximate star graphic, or the community average for the latest score.
+  const latest = recent[0];
+  const score = latest?.rating;
+  const good = latest?.ratingSource !== "unavailable" && Number.isFinite(score)
+    && score >= GOOD_RATING && score <= 5;
+  const eligible = good ? [...captions, afterGoodRead] : captions;
   // Count calendar days, independent of the runner's time zone or refresh frequency.
   const day = (Date.parse(localDate.format(now)) - firstDay) / 86_400_000;
-  const lines = captions.at(day % captions.length);
+  const lines = eligible.at(day % eligible.length);
   const aside = lines.join(" ");
   return {lines, aside, alt:`${headline} ${aside}`};
 }
