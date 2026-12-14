@@ -5,6 +5,7 @@ const captions = [
   ["next obsession", "pending."],
   ["currently accepting", "recommendations."],
   ["still deciding what", "to read next."],
+  ["do i start another", "series or behave?"],
 ];
 
 const localDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kuala_Lumpur"});

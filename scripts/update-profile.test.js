@@ -756,7 +756,8 @@ test("empty shelf rotates approved captions once per Malaysian day in both layou
   const {compactCard} = await import("./mobile-cards.js");
   const start = Date.parse("2026-12-14T00:00:00+08:00");
   const captions = ["probably staring at my bookshelf.", "next obsession pending.",
-    "currently accepting recommendations.", "still deciding what to read next."];
+    "currently accepting recommendations.", "still deciding what to read next.",
+    "do i start another series or behave?"];
   for (let day=0; day<=captions.length; day++) {
     const midnight = start + day * 86400000;
     const copy = shelfCopy(new Date(midnight));
