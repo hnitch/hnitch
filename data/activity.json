@@ -501,8 +501,8 @@
   "appleMusic": {
     "title": "Fatal Trouble",
     "artist": "ENHYPEN",
-    "album": "DARK MOON: THE BLOOD ALTAR (Soundtrack Compilation) - Single",
-    "link": "https://music.apple.com/us/album/fatal-trouble/1867431838?i=1867431841&uo=4",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -526,26 +526,26 @@
       "fine": 0
     }
   },
-  "updatedAt": "2026-12-15T00:40:37.859Z",
-  "lastSignalRenderAt": "2026-12-15T00:40:37.859Z",
+  "updatedAt": "2026-12-15T00:50:35.898Z",
+  "lastSignalRenderAt": "2026-12-15T00:50:35.898Z",
   "feedChecks": {
-    "checkedAt": "2026-12-15T00:40:38.019Z",
+    "checkedAt": "2026-12-15T00:50:36.283Z",
     "sources": {
       "goodreads": {
         "status": "delayed",
-        "checkedAt": "2026-12-15T00:40:38.019Z",
+        "checkedAt": "2026-12-15T00:50:36.283Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z"
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-15T00:40:38.019Z",
-        "lastSuccessAt": "2026-12-15T00:40:38.019Z",
+        "checkedAt": "2026-12-15T00:50:36.283Z",
+        "lastSuccessAt": "2026-12-15T00:50:36.283Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-15T00:40:38.019Z",
-        "lastSuccessAt": "2026-12-15T00:40:38.019Z",
+        "checkedAt": "2026-12-15T00:50:36.283Z",
+        "lastSuccessAt": "2026-12-15T00:50:36.283Z",
         "changed": true
       },
       "instagram": {
