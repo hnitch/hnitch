@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-15T02:55:40.624Z" format="relative" format-style="long" title="2026-12-15T02:55:40.624Z">4 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads delayed">feeds checked</span> · <relative-time datetime="2026-12-15T03:00:37.914Z" format="relative" format-style="long" title="2026-12-15T03:00:37.914Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-15T02:55:40.624Z" format="relative" format-style="long" title="2026-12-15T02:55:40.624Z">9 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads delayed">feeds checked</span> · <relative-time datetime="2026-12-15T03:05:36.648Z" format="relative" format-style="long" title="2026-12-15T03:05:36.648Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
