@@ -476,10 +476,10 @@
     ]
   },
   "appleMusic": {
-    "title": "cigarette smoke (live from The Unraveled Tour)",
-    "artist": "Olivia Rodrigo",
-    "album": "album metadata not listed",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Fatal Trouble",
+    "artist": "ENHYPEN",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -495,7 +495,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-16T05:35:39.612Z",
+    "trackSince": "2026-12-16T18:15:38.088Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -507,16 +507,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-16T15:55:39.577Z",
-  "lastSignalRenderAt": "2026-12-16T16:15:38.637Z",
+  "updatedAt": "2026-12-16T18:15:38.088Z",
+  "lastSignalRenderAt": "2026-12-16T18:15:38.088Z",
   "feedChecks": {
-    "checkedAt": "2026-12-16T18:05:40.089Z",
+    "checkedAt": "2026-12-16T18:15:38.277Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-16T18:05:40.089Z",
+        "checkedAt": "2026-12-16T18:15:38.277Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "49867265136",
+        "runId": "49869418908",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -531,15 +531,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-16T18:05:40.089Z",
-        "lastSuccessAt": "2026-12-16T18:05:40.089Z",
+        "checkedAt": "2026-12-16T18:15:38.277Z",
+        "lastSuccessAt": "2026-12-16T18:15:38.277Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-16T18:05:40.089Z",
-        "lastSuccessAt": "2026-12-16T18:05:40.089Z",
-        "changed": false
+        "checkedAt": "2026-12-16T18:15:38.277Z",
+        "lastSuccessAt": "2026-12-16T18:15:38.277Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
