@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-16T18:15:38.088Z" format="relative" format-style="long" title="2026-12-16T18:15:38.088Z">3 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-16T21:55:36.745Z" format="relative" format-style="long" title="2026-12-16T21:55:36.745Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-16T18:15:38.088Z" format="relative" format-style="long" title="2026-12-16T18:15:38.088Z">3 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-16T22:05:38.048Z" format="relative" format-style="long" title="2026-12-16T22:05:38.048Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=ca6332c9cb" /><img src="./assets/activity/goodreads-current.svg?v=9473982f46" width="100%" alt="between books... still mentally in the last one." /></picture></a>
+<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=dc3cb03bd5" /><img src="./assets/activity/goodreads-current.svg?v=01e9ad0664" width="100%" alt="between books... currently accepting recommendations." /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8912507648"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=a55a2eb825" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=01f3d2a4ae" width="100%" alt="Read: Blood Over Bright Haven" /></picture></a>
 
