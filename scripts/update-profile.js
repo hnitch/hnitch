@@ -215,32 +215,57 @@ async function findCurrentProgress(statusFeed, current) {
   return null;
 }
 
-export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText, previous) {
+export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText, previous, coverage = {}) {
   const readFeedText = url => {
     if (!reviewRun) return fetchFeed(url);
     const freshUrl = new URL(url);
     freshUrl.searchParams.set("refresh", reviewRun);
     return fetchFeed(freshUrl.toString(), {bypassCache:true});
   };
-  const [currentXml, readXml, progressXml] = await Promise.all([
-    readFeedText(SOURCES.goodreads.current),
-    readFeedText(SOURCES.goodreads.read),
-    readFeedText(SOURCES.goodreads.progress),
-  ]);
+  const fetchChannel = async url => {
+    const feed = await parseStringPromise(await readFeedText(url));
+    requireRssChannel(feed);
+    return feed;
+  };
   const [currentFeed, readFeed, progressFeed] = await Promise.all([
-    parseStringPromise(currentXml),
-    parseStringPromise(readXml),
-    parseStringPromise(progressXml),
+    fetchChannel(SOURCES.goodreads.current),
+    fetchChannel(SOURCES.goodreads.read),
+    fetchChannel(SOURCES.goodreads.progress).catch(() => {
+      coverage.progressUnavailable = true;
+      return null;
+    }),
   ]);
-  for (const feed of [currentFeed, readFeed, progressFeed]) requireRssChannel(feed);
   const currentItems = currentFeed?.rss?.channel?.[0]?.item ?? [];
   const readItems = readFeed?.rss?.channel?.[0]?.item ?? [];
   const current = currentItems[0] ? normaliseBook(currentItems[0]) : null;
-  if (current) current.progress = await findCurrentProgress(progressFeed, current);
+  if (current) {
+    current.progress = progressFeed ? await findCurrentProgress(progressFeed, current)
+      : previous?.current?.bookId === current.bookId && current.dateAdded === previous.current.dateAdded
+        ? previous.current.progress : null;
+  }
   return {
     current,
     ...finishedShelf(readItems.map(normaliseBook),previous,current?.bookId),
   };
+}
+
+export async function readGoodreadsBooks(previous, readEdition, observedReviews, coverage, reviewRun, fetchFeed = fetchText) {
+  try {
+    const books = await readGoodreadsRss(reviewRun, fetchFeed, previous, coverage);
+    coverage.readShelfFetched = true;
+    coverage.partial = Boolean(coverage.progressUnavailable && books.current);
+    return books;
+  } catch {
+    console.warn("Goodreads RSS unavailable; checking public profile updates.");
+  }
+  // The profile shell can fail or return a blank HTTP 202 while the activity
+  // table still contains dated, account-specific reviews.
+  const options = {bypassCache:Boolean(reviewRun)};
+  const [profile, updates] = await Promise.all([
+    fetchFeed("https://www.goodreads.com/user/show/178629903-haarshaan",options).catch(() => ""),
+    fetchFeed("https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false",options),
+  ]);
+  return publicGoodreads(profile, updates, previous, readEdition, observedReviews, coverage);
 }
 
 async function readGoodreadsEdition(id) {
@@ -1063,7 +1088,7 @@ export function recordFeedChecks(previous = {}, results, now) {
   for (const [name, result] of Object.entries(results)) {
     const old = previous.sources?.[name] || {};
     const status = result.checkStatus || "ok";
-    const attempted = status === "ok" || status === "delayed";
+    const attempted = ["ok","partial","delayed"].includes(status);
     sources[name] = {
       status: status === "delayed-cached" ? "delayed" : status,
       checkedAt: attempted ? at : old.checkedAt || result.data?.lastAttemptAt || null,
@@ -1081,7 +1106,8 @@ export function freshnessMarkup(updatedAt, checks, now) {
   const names = { goodreads: "Goodreads", letterboxd: "Letterboxd", appleMusic: "Apple Music", instagram: "Instagram" };
   const delayed = Object.entries(checks?.sources || {}).filter(([, value]) => value.status === "delayed").map(([key]) => names[key] || key);
   const paused = Object.entries(checks?.sources || {}).filter(([, value]) => value.status === "paused").map(([key]) => names[key] || key);
-  const issues = [...delayed.map((name) => `${name} delayed`), ...paused.map((name) => `${name} paused`)];
+  const partial = Object.entries(checks?.sources || {}).filter(([, value]) => value.status === "partial").map(([key]) => names[key] || key);
+  const issues = [...partial.map(name => `${name} partially synced`), ...delayed.map((name) => `${name} delayed`), ...paused.map((name) => `${name} paused`)];
   const detail = issues.length ? issues.join("; ") : "Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.";
   const checkIcon = !checked.datetime ? "signal-idle" : issues.length ? "signal-delayed" : checked.fresh ? "signal-fresh" : "signal-idle";
   return `<kbd><img src="./assets/${signal.fresh ? "signal-fresh" : "signal-idle"}.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · ${relative(signal, "awaiting a signal")}<br/><br/><img src="./assets/${checkIcon}.svg?v=3.10.0" height="8" alt="" /> <span title="${escapeXml(detail)}">feeds checked</span> · ${relative(checked, "awaiting first check")}</kbd>`;
@@ -1383,7 +1409,8 @@ async function main() {
     : 0;
   const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 || previous.instagram?.manual ? generatedInstagramAvatar : null;
   const reviewRun = process.env.MANUAL_REVIEW_RUN_ID;
-  let readShelfFetched = false;
+  const priorCheck = previous.feedChecks?.sources?.goodreads;
+  const coverage = {lastSuccessAt:priorCheck?.shelfCheckedAt || priorCheck?.lastSuccessAt};
   const observedReviews = new Set();
   const [goodreadsResult, letterboxdResult, appleMusicResult, instagramResult] = await Promise.all([
     readSource("goodreads", async () => {
@@ -1394,22 +1421,11 @@ async function main() {
         }
         return editionRequests.get(id);
       };
-      let books;
-      try {
-        books = await readGoodreadsRss(reviewRun, fetchText, previous.goodreads);
-        readShelfFetched = true;
-      }
-      catch (error) {
-        console.warn('Goodreads RSS unavailable; checking public profile updates.');
-        const [profile, updates] = await Promise.all([
-          fetchText('https://www.goodreads.com/user/show/178629903-haarshaan', {bypassCache:Boolean(reviewRun)}),
-          fetchText('https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false', {bypassCache:Boolean(reviewRun)}),
-        ]);
-        books = await publicGoodreads(profile, updates, previous.goodreads, readEdition, observedReviews);
-      }
+      const books = await readGoodreadsBooks(previous.goodreads, readEdition, observedReviews, coverage, reviewRun);
       const manuallyLogged = progressForCurrentBook(savedReadingProgress, books.current);
       if (manuallyLogged) books.current.progress = manuallyLogged;
-      return refreshGoodreadsMetadata(books, previous.goodreads, readEdition, { checks: previous.metadataChecks?.goodreads });
+      const result = await refreshGoodreadsMetadata(books, previous.goodreads, readEdition, { checks: previous.metadataChecks?.goodreads });
+      return {...result,checkStatus:coverage.partial ? "partial" : "ok"};
     }, previous),
     readSource("letterboxd", () => readLetterboxd(previous.letterboxd, previous.metadataChecks?.letterboxd), previous),
     readSource("appleMusic", () => readAppleMusic(previous.appleMusic), previous),
@@ -1471,16 +1487,26 @@ async function main() {
     goodreads: goodreadsResult, letterboxd: letterboxdResult,
     appleMusic: appleMusicResult, instagram: instagramResult,
   }, new Date());
+  const gr = feedChecks.sources.goodreads;
+  gr.runId = process.env.GITHUB_RUN_ID;
+  gr.shelfCheckedAt = goodreadsResult.fresh && (coverage.shelfVerified || coverage.readShelfFetched)
+    ? gr.checkedAt : coverage.lastSuccessAt;
+  if (goodreadsResult.fresh) {
+    gr.confirmed = Boolean(coverage.readShelfFetched);
+    if (!gr.confirmed) gr.observedReviews = [...observedReviews];
+    if (coverage.partial) gr.missing = !coverage.readShelfFetched && !coverage.shelfVerified
+      ? "current shelf" : coverage.readShelfFetched ? "reading progress" : "some reviews";
+  }
   if (reviewRun) {
     // RSS confirms the shelf; partial public updates confirm individual review bodies.
     const knownEarlier = new Map((previous.goodreads?.earlier || []).map(b=>[b.bookId,b.key]));
     const offProfileEdits = (current.goodreads.earlier || []).filter(b=>
       (knownEarlier.has(b.bookId) && knownEarlier.get(b.bookId)!==b.key)
-      || (!readShelfFetched && observedReviews.has(b.key) && !knownEarlier.has(b.bookId)));
+      || (!coverage.readShelfFetched && observedReviews.has(b.key) && !knownEarlier.has(b.bookId)));
     feedChecks.reviewRequest = {
       offProfileEdits: offProfileEdits.map(b=>b.title),
       id: reviewRun,
-      confirmed: readShelfFetched && goodreadsResult.fresh,
+      confirmed: Boolean(gr.confirmed),
       observedReviews: goodreadsResult.fresh ? [...observedReviews] : [],
       textChanged: reviewTextChanged(previous.goodreads,current.goodreads),
     };
@@ -1488,7 +1514,7 @@ async function main() {
   if (previous.feedChecks?.avatarRequest) feedChecks.avatarRequest = previous.feedChecks.avatarRequest;
   if (previous.feedChecks?.musicRequest) feedChecks.musicRequest = previous.feedChecks.musicRequest;
   for (const [source,check] of Object.entries(feedChecks.sources)) {
-    if (check.status === "ok") check.changed = source === "instagram"
+    if (["ok","partial"].includes(check.status)) check.changed = source === "instagram"
       ? current.instagram?.avatarHash !== previous.instagram?.avatarHash || current.instagram?.username !== previous.instagram?.username
       : !isDeepStrictEqual(previous[source],current[source]);
   }

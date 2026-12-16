@@ -47,88 +47,123 @@ function publicRating(fills, review, book, confirmed) {
  return { rating: null, ratingSource: 'unavailable', displayRating: fullStars + partialStars[0] / 10 };
 }
 
-// The public profile still exposes complete reviews when its RSS routes are unavailable.
-// Only reuse metadata for known editions; missing evidence must never clear a shelf.
-export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews) {
- const profile=load(profileHtml), updates=load(updatesHtml);
- const shelf=profile('#shelves a[href*="shelf=currently-reading"]').text();
- const count=Number(shelf.match(/\((\d+)\)/)?.[1] ?? NaN);
- if(!Number.isFinite(count)||!updates('table.newsfeedUpdates').length)throw Error('Goodreads public fallback did not contain a valid shelf and updates');
+function ownedActivity(updates) {
+ const events=[];
+ updates('table.newsfeedUpdates tr.update').each((_,el)=>{
+  const row=updates(el),action=row.find('.updateAction').first();
+  const owner=action.find('a').first().attr('href') || '';
+  if(!/^(?:https:\/\/www\.goodreads\.com)?\/user\/show\/178629903(?:-|[/?#]|$)/.test(owner))return;
+  const verb=action.text().trim().match(/^haarshaan\s+(rated a book|started reading|did not finish)\b/i)?.[1];
+  const id=row.find('.bookTitle').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
+  const date=row.attr('data-timestamp');
+  if(verb && id && Number.isFinite(Date.parse(date)))events.push({row,action,id,date,verb:verb.toLowerCase()});
+ });
+ return events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+}
+
+function profileShelf(profile,updates) {
+ const label=profile('#shelves a[href*="shelf=currently-reading"]').first().text();
+ const count=Number(label.match(/\((\d+)\)/)?.[1] ?? NaN);
+ if(count===0)return null;
+ if(!(count>0))return undefined;
+ const heading=profile('#currentlyReadingReviews').length?profile('#currentlyReadingReviews'):updates('h2').filter((_,el)=>/currently reading/i.test(updates(el).text())).first().closest('.bigBox');
+ return heading.find('a[href*="/book/show/"]').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
+}
+
+// Activity timestamps are Goodreads wall times. Compare against starts from
+// the same stream first. The saved snapshot is a lower bound for old re-reads.
+function confirmedFinish(event,events,book,lastSuccessAt) {
+ const started=events.find(e=>e.id===event.id && e.verb==='started reading');
+ if(started && Date.parse(event.date)<Date.parse(started.date))return false;
+ const baseline=Math.max(...[book.dateAdded,lastSuccessAt].map(Date.parse).filter(Number.isFinite));
+ if(!Number.isFinite(baseline))return Boolean(started);
+ const stamp=Date.parse(event.date);
+ if(/(?:Z|[+-]\d\d:?\d\d)$/.test(event.date))return stamp>=baseline;
+ const local=new Date(baseline).toLocaleString('en-US',{timeZone:'America/Los_Angeles'});
+ return stamp>=Date.parse(local);
+}
+
+export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews = new Set(), coverage = {}) {
+ const profile=load(profileHtml || ''), updates=load(updatesHtml || '');
+ const events=ownedActivity(updates);
  const known=new Map([...metadata,previous?.current,...(previous?.recent||[])].filter(Boolean).map(b=>[b.bookId,b]));
- let current=null;
- if(count>0){
-  const heading=profile('#currentlyReadingReviews').length?profile('#currentlyReadingReviews'):updates('h2').filter((_,el)=>/currently reading/i.test(updates(el).text())).first().closest('.bigBox');
-  const id=heading.find('a[href*="/book/show/"]').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
-  if(!id||!known.has(id))throw Error('Goodreads current edition needs fresh metadata; retaining last good snapshot');
-  current={...known.get(id)};
-  if(previous?.current?.bookId!==id){
+ const shelfId=profileShelf(profile,updates);
+ coverage.shelfVerified=shelfId===null || known.has(shelfId);
+ let current=coverage.shelfVerified ? (shelfId ? {...known.get(shelfId)} : null) : previous?.current ?? null;
+ if(current && coverage.shelfVerified){
+  if(previous?.current?.bookId!==shelfId){
    delete current.progress;
    current.dateAdded='';
    current.readingSessionId=randomUUID();
-  } else if(!Number.isFinite(Date.parse(current.dateAdded))&&!current.readingSessionId){
+  }else if(!Number.isFinite(Date.parse(current.dateAdded))&&!current.readingSessionId){
    current.readingSessionId=randomUUID();
   }
  }
  const archived=new Map((previous?.earlier||[]).map(b=>[b.bookId,b]));
- const started=new Map();
- const firstRating=new Map();
- // Activity can contain several versions of the same review, newest first.
- updates('tr.update').each((_,el)=>{
-  const row=updates(el),action=row.find('.updateAction').first();
-  if(!action.find('a[href*="/user/show/178629903"]').length)return;
-  const id=row.find('.bookTitle').attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
-  const date=row.attr('data-timestamp');
-  if(!id||!Number.isFinite(Date.parse(date)))return;
-  if(/^haarshaan\s+started reading/.test(action.text().trim()))started.set(id,date);
-  if(/^haarshaan\s+rated a book/.test(action.text().trim()))firstRating.set(id,date);
- });
- const recent=[];
- updates('tr.update').each((_,el)=>{
-  const row=updates(el),action=row.find('.updateAction').first();
-  if(!/^haarshaan\s+rated a book/.test(action.text().trim()))return;
-  if(!action.find('a[href*="/user/show/178629903"]').length)return;
-  const id=row.find('.bookTitle').attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
-  if(!id||id===current?.bookId||recent.some(b=>b.bookId===id))return;
+ const recent=[], seen=new Set();
+ for(const event of events){
+  const {row,action,id,date,verb}=event;
+  if(seen.has(id))continue;
+  seen.add(id);
+  if(verb!=='rated a book' || (coverage.shelfVerified && id===shelfId))continue;
   const book=known.get(id);
-  if(!book)throw Error('Goodreads reviewed edition needs fresh metadata; retaining last good snapshot');
+  if(!book){coverage.incomplete=true;continue;}
   const reviewRow=row.next('tr.update.no_border');
   const full=reviewRow.find('[id^="freeTextreview"]').first();
   const short=reviewRow.find('[id^="freeTextContainerreview"]').first();
   const text=full.length?full:short;
-  if(!full.length&&reviewRow.find('[data-text-id]').length)throw Error('Goodreads review was truncated');
-  const copy=text.clone();copy.find('br').replaceWith('\n');
-  const review=copy.text().replace(/\s+/g,' ').trim();
-  const fills = action.find('.staticStar').toArray()
-   .map(element => Number(updates(element).attr('class')?.match(/\bp(10|[0-9])\b/)?.[1]));
+  const truncated=!full.length && reviewRow.find('[data-text-id]').length;
   const footer=(reviewRow.length?reviewRow:row).next('tr.feedFooterReview');
-  const reviewId=reviewRow.find('[id^="reviewTextContainer"]').attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1]
-   ?? footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
-  const { progress, reviewPlaceholder, displayRating, ...metadata } = book;
+  const reviewId=reviewRow.find('[id^="reviewTextContainer"]').first().attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1]
+    ?? footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
+  const textId=text.attr('id')?.match(/review(\d+)$/)?.[1];
+  if(textId && reviewId && textId!==reviewId){coverage.incomplete=true;continue;}
+  const copy=text.clone();copy.find('br').replaceWith('\n');
+  const review=truncated?'':copy.text().replace(/\s+/g,' ').trim();
+  const verifiedText=Boolean(reviewId && review && !truncated);
+  const fills=action.find('.staticStar').toArray()
+   .map(element=>Number(updates(element).attr('class')?.match(/\bp(10|[0-9])\b/)?.[1]));
+  const rating=publicRating(fills,review,book,confirmedRatings[reviewId]);
+  const rated=(rating.rating ?? rating.displayRating)>0;
   const transitioned=previous?.current?.bookId===id;
-  const ratingDate=firstRating.get(id);
-  const startedBeforeRating=Date.parse(started.get(id))<=Date.parse(ratingDate);
-  const readAt=transitioned ? row.attr('data-timestamp') : book.readAt || archived.get(id)?.readAt || (startedBeforeRating && ratingDate);
-  const entry={
-   ...metadata,
-   ...publicRating(fills, review, book, confirmedRatings[reviewId]),
-   ...goodreadsReview(review),
-   link: reviewId ? `https://www.goodreads.com/review/show/${reviewId}` : `https://www.goodreads.com/book/show/${id}`,
-   readAt: readAt || '',
-  };
+  if(!coverage.shelfVerified){
+   if(!reviewId || (!rated && !verifiedText))continue;
+   if(transitioned){
+    if(!rated || !confirmedFinish(event,events,book,coverage.lastSuccessAt))continue;
+    current=null;
+   }
+  }
+  const started=events.find(e=>e.id===id && e.verb==='started reading');
+  const firstRating=started && events.filter(e=>e.id===id && e.verb==='rated a book' && Date.parse(e.date)>=Date.parse(started.date)).at(-1);
+  const readAt=transitioned ? (firstRating?.date || date) : book.readAt || archived.get(id)?.readAt || firstRating?.date;
+  if(!coverage.shelfVerified && !readAt){coverage.incomplete=true;continue;}
+  const {progress,...entry}=book;
+  if(rated || (!book.rating && !book.displayRating)){
+   delete entry.displayRating;
+   Object.assign(entry,rating);
+  }
+  if(verifiedText){
+   delete entry.reviewPlaceholder;
+   Object.assign(entry,goodreadsReview(review));
+  }
+  entry.link=reviewId?`https://www.goodreads.com/review/show/${reviewId}`:book.link || `https://www.goodreads.com/book/show/${id}`;
+  entry.readAt=readAt || '';
   recent.push(entry);
-  // Only the parsed activity row has fresh review evidence. The shelf entries
-  // appended below and the current book can contain previously saved text.
-  if(text.length || (!reviewRow.length && reviewId))observedReviews?.add(bookNoteKey(entry));
- });
- if(!recent.length)throw Error('No own reviews found in Goodreads public fallback');
+  // A missing/truncated body can still confirm a rating. Never submit
+  // previously saved text to the verifier as if it came from this fetch.
+  if(verifiedText || (!reviewRow.length && reviewId && !entry.review && !entry.reviewPlaceholder))observedReviews.add(bookNoteKey(entry));
+  else coverage.incomplete=true;
+ }
+ if(!recent.length)throw Error('No verifiable Goodreads activity for this shelf');
  for(const book of previous?.recent||[])if(!recent.some(b=>b.bookId===book.bookId)&&book.bookId!==current?.bookId)recent.push(book);
- return {current,...finishedShelf(recent,previous,current?.bookId)};
+ const result={current,...finishedShelf(recent,previous,current?.bookId)};
+ coverage.partial=!coverage.shelfVerified || !!coverage.incomplete || result.recent.some(book=>!observedReviews.has(bookNoteKey(book)));
+ return result;
 }
 
 export function fallbackBookIds(profileHtml, updatesHtml) {
- const p=load(profileHtml), u=load(updatesHtml);
- const ids=p('#currentlyReadingReviews .bookTitle').toArray().map(e=>p(e).attr('href')?.match(/\/book\/show\/(\d+)/)?.[1]);
- u('tr.update').each((_,e)=>{const row=u(e),action=row.find('.updateAction').first();if(/^haarshaan\s+rated a book/.test(action.text().trim())&&action.find('a[href*="/user/show/178629903"]').length)ids.push(row.find('.bookTitle').attr('href')?.match(/\/book\/show\/(\d+)/)?.[1]);});
+ const p=load(profileHtml || ''), u=load(updatesHtml || '');
+ const ids=[profileShelf(p,u),...ownedActivity(u).filter(e=>e.verb==='rated a book').map(e=>e.id)];
  return [...new Set(ids.filter(Boolean))];
 }
 export function parseEdition(html, id) {
@@ -159,10 +194,13 @@ export function parseEdition(html, id) {
  };
 }
 
-export async function publicGoodreads(profile, updates, previous, readEdition, observedReviews) {
+export async function publicGoodreads(profile, updates, previous, readEdition, observedReviews, coverage = {}) {
  const known = new Set([previous?.current, ...(previous?.recent || [])].filter(Boolean).map(book => String(book.bookId)));
- const metadata = await Promise.all(fallbackBookIds(profile, updates).filter(id => !known.has(id)).map(readEdition));
- return parsePublicGoodreads(profile, updates, previous, metadata, observedReviews);
+ const metadata = await Promise.all(fallbackBookIds(profile, updates).filter(id => !known.has(id)).map(async id=>{
+  try {return await readEdition(id);}
+  catch {coverage.incomplete=true;return null;}
+ }));
+ return parsePublicGoodreads(profile, updates, previous, metadata, observedReviews, coverage);
 }
 
 function hasPublicationMonth(value) {

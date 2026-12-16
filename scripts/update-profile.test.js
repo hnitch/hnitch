@@ -859,3 +859,78 @@ test("unrated books and removals cannot borrow an old reaction or start a fresh 
   const direct=nextShelfState({goodreads:{recent:[older]}},{recent:[latest,older]},gapTime(1));
   assert.equal(direct.mood,"fine");
 });
+
+const fallbackPrevious = {
+  current:{bookId:"42",title:"Last finish",readingSessionId:"recent",progress:{page:9},review:"",rating:0},
+  recent:[
+    {bookId:"41",title:"Old finish",readAt:"2026-12-13",review:"rtc...",rating:3},
+    {bookId:"40",title:"Cached",readAt:"2026-12-12",review:"These tags stay.",rating:4},
+  ]
+};
+const activityRow=(id,date,body,rating=5)=>`<tr class="update" data-timestamp="${date}">
+  <td><div class="updateAction"><strong><a href="/user/show/178629903-haarshaan">haarshaan</a></strong>
+  rated a book ${[1,2,3,4,5].map(n=>`<span class="staticStar p${n<=rating?10:0}"></span>`).join("")}</div>
+  <a class="bookTitle" href="/book/show/${id}-title">Book</a></td></tr>
+  ${body?`<tr class="update no_border"><td id="reviewTextContainer9${id}">${body}</td></tr>`:""}
+  <tr class="feedFooterReview" id="update_comment_stuff_Review9${id}"><td></td></tr>`;
+const activityTable=rows=>`<table class="newsfeedUpdates">${rows}</table>`;
+const activityText=(id,review)=>`<span id="freeTextreview9${id}">${review}</span>`;
+const previousSuccess="2026-12-14T17:10:36.000Z";
+
+test("manual and automatic refresh recover confirmed finishes and edits independently of the profile", async()=>{
+  const {readGoodreadsBooks}=await import("./update-profile.js");
+  const {bookNoteKey}=await import("./book-notes.js");
+  for(const manual of [undefined,"123"]){
+    const coverage={lastSuccessAt:previousSuccess}, observed=new Set();
+    const feed=await readGoodreadsBooks(fallbackPrevious,async()=>{throw Error("edition down");},observed,coverage,manual,async(url,options)=>{
+      if(url.includes("delayable_user_show")){
+        assert.equal(options.bypassCache,!!manual);
+        return activityTable(activityRow("41","2026-12-16T15:14:00Z",activityText("41","edited review"),3)
+          +activityRow("42","2026-12-16T15:01:00Z",activityText("42","new<br>review"))
+          +activityRow("41","2026-12-13",activityText("41","rtc..."))
+          +activityRow("77","2026-11-07",activityText("77","unavailable book")));
+      }
+      if(url.includes("/user/show/") && !manual)return "";
+      throw Error("HTTP 404");
+    });
+    assert.equal(coverage.partial,true);
+    assert.equal(coverage.shelfVerified,false);
+    assert.equal(feed.current,null);
+    const [completed,edited,saved]=feed.recent;
+    assert.equal(completed.bookId,"42");
+    assert.equal(completed.readAt,"2026-12-16T15:01:00Z");
+    assert.equal(completed.rating,5);
+    assert.equal(completed.progress,undefined);
+    assert.equal(completed.review,"new review");
+    assert.equal(edited.readAt,"2026-12-13");
+    assert.equal(edited.review,"edited review");
+    assert.deepEqual(observed,new Set([bookNoteKey(edited),bookNoteKey(completed)]));
+    assert.deepEqual(saved,fallbackPrevious.recent[1]);
+    assert.equal(fallbackPrevious.current.progress.page,9);
+  }
+});
+
+test("foreign, unconfirmed and stale activity cannot finish a cached read or re-use stale text",async()=>{
+ const {parsePublicGoodreads}=await import("./goodreads-fallback.js");
+ const finished=activityRow("42","2026-12-16",activityText("42","review"));
+ for(const row of [finished.replace("178629903","1786299039"),finished.replace("2026-12-16","2026-12-10"),
+  finished.replace("2026-12-16","invalid"),finished.replace("rated a book","started reading"),
+  finished.replaceAll('p10','p0'),finished.replace('reviewTextContainer','unmatched').replace('update_comment_stuff_Review','unmatched')]){
+   const observed=new Set();
+   const shelf=parsePublicGoodreads("",activityTable(row+activityRow("40","2026-12-16",'<span data-text-id="1">truncated</span>',2)),
+     fallbackPrevious,[],observed,{lastSuccessAt:previousSuccess});
+   assert.equal(shelf.current.bookId,"42");
+   assert.equal(shelf.recent[1].rating,2);
+   assert.equal(shelf.recent[1].review,"These tags stay.");
+   assert.equal(observed.size,0);
+ }
+ assert.throws(()=>parsePublicGoodreads("","",fallbackPrevious));
+});
+
+test("partial checks advance the attempt clock and keep the full shelf success time",()=>{
+ const now=new Date("2026-12-16T15:38:48Z");
+ const checks=recordFeedChecks({sources:{goodreads:{lastSuccessAt:previousSuccess}}},{goodreads:{checkStatus:"partial"}},now);
+ assert.equal(checks.sources.goodreads.checkedAt,now.toISOString());
+ assert.equal(checks.sources.goodreads.lastSuccessAt,previousSuccess);
+ assert.match(freshnessMarkup(previousSuccess,checks,now),/Goodreads partially synced/);
+});
