@@ -47,8 +47,21 @@ function publicRating(fills, review, book, confirmed) {
  return { rating: null, ratingSource: 'unavailable', displayRating: fullStars + partialStars[0] / 10 };
 }
 
+// Goodreads activity rows have Pacific wall times without an offset. Compare
+// them with zoned shelf timestamps on the same clock, including on UTC runners.
+function shelfTime(value) {
+ if(typeof value!=='string' || !value.trim())return NaN;
+ if(/(?:Z|[+-]\d\d:?\d\d|[A-Z]{3})$/i.test(value)){
+  const stamp=Date.parse(value);
+  if(!Number.isFinite(stamp))return NaN;
+  value=new Date(stamp).toLocaleString('en-US',{timeZone:'America/Los_Angeles'});
+ }
+ return Date.parse(value.replace(/^(\d{4}-\d\d-\d\d)T/,'$1 ')+' UTC');
+}
+
 function ownedActivity(updates) {
  const events=[];
+ const now=shelfTime(new Date().toISOString());
  updates('table.newsfeedUpdates tr.update').each((_,el)=>{
   const row=updates(el),action=row.find('.updateAction').first();
   const owner=action.find('a').first().attr('href') || '';
@@ -56,9 +69,10 @@ function ownedActivity(updates) {
   const verb=action.text().trim().match(/^haarshaan\s+(rated a book|started reading|did not finish)\b/i)?.[1];
   const id=row.find('.bookTitle').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
   const date=row.attr('data-timestamp');
-  if(verb && id && Number.isFinite(Date.parse(date)))events.push({row,action,id,date,verb:verb.toLowerCase()});
+  const time=shelfTime(date);
+  if(verb && id && Number.isFinite(time) && time<=now)events.push({row,action,id,date,time,verb:verb.toLowerCase()});
  });
- return events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ return events.sort((a,b)=>b.time-a.time || Number(a.verb==='started reading')-Number(b.verb==='started reading'));
 }
 
 function profileShelf(profile,updates) {
@@ -70,17 +84,39 @@ function profileShelf(profile,updates) {
  return heading.find('a[href*="/book/show/"]').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
 }
 
-// Activity timestamps are Goodreads wall times. Compare against starts from
-// the same stream first. The saved snapshot is a lower bound for old re-reads.
+// Only the latest start can take the single current slot. An ended session
+// must not uncover an older abandoned start when the feed window changes.
+function openStart(events) {
+ const start=events.find(e=>e.verb==='started reading');
+ if(!start)return;
+ if(events.some(e=>e.id===start.id && e.time>=start.time && e.verb!=='started reading'))return;
+ if(events.some(e=>e.id!==start.id && e.time===start.time && e.verb==='started reading'))return;
+ return start;
+}
+
+function latestTime(...dates) {
+ return Math.max(...dates.map(shelfTime).filter(Number.isFinite));
+}
+
 function confirmedFinish(event,events,book,lastSuccessAt) {
  const started=events.find(e=>e.id===event.id && e.verb==='started reading');
- if(started && Date.parse(event.date)<Date.parse(started.date))return false;
- const baseline=Math.max(...[book.dateAdded,lastSuccessAt].map(Date.parse).filter(Number.isFinite));
+ if(started && event.time<started.time)return false;
+ const baseline=latestTime(book.dateAdded,book.activityStartedAt,lastSuccessAt);
  if(!Number.isFinite(baseline))return Boolean(started);
- const stamp=Date.parse(event.date);
- if(/(?:Z|[+-]\d\d:?\d\d)$/.test(event.date))return stamp>=baseline;
- const local=new Date(baseline).toLocaleString('en-US',{timeZone:'America/Los_Angeles'});
- return stamp>=Date.parse(local);
+ return event.time>=baseline;
+}
+
+function bookFromStart(start,edition) {
+ const {row,id,date}=start;
+ const title=edition?.title || row.find('.bookTitle').first().text().trim();
+ const author=edition?.author || row.find('.authorName').first().text().trim();
+ if(!title || !author)return;
+ const thumbnail=row.find('a[href*="/book/show/"] img').first().attr('src') || '';
+ const cover=edition?.cover || (/^https:\/\/i\.gr-assets\.com\/images\//.test(thumbnail)?thumbnail:'');
+ // Carry only edition metadata into a reread, never the prior review or progress.
+ return {bookId:id,title,author,cover,link:`https://www.goodreads.com/book/show/${id}`,
+  pages:edition?.pages || null,published:edition?.published || '',averageRating:edition?.averageRating || null,
+  rating:0,review:'',readAt:'',dateAdded:'',activityStartedAt:date,readingSessionId:randomUUID()};
 }
 
 export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews = new Set(), coverage = {}) {
@@ -101,10 +137,17 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
  }
  const archived=new Map((previous?.earlier||[]).map(b=>[b.bookId,b]));
  const recent=[], seen=new Set();
+ let ended=false;
  for(const event of events){
   const {row,action,id,date,verb}=event;
   if(seen.has(id))continue;
   seen.add(id);
+  if(verb==='did not finish' && !coverage.shelfVerified && current?.bookId===id &&
+     confirmedFinish(event,events,current,coverage.lastSuccessAt)){
+   current=null;
+   ended=true;
+   coverage.lastActivityAt=date;
+  }
   if(verb!=='rated a book' || (coverage.shelfVerified && id===shelfId))continue;
   const book=known.get(id);
   if(!book){coverage.incomplete=true;continue;}
@@ -131,13 +174,15 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
    if(transitioned){
     if(!rated || !confirmedFinish(event,events,book,coverage.lastSuccessAt))continue;
     current=null;
+    ended=true;
    }
   }
   const started=events.find(e=>e.id===id && e.verb==='started reading');
-  const firstRating=started && events.filter(e=>e.id===id && e.verb==='rated a book' && Date.parse(e.date)>=Date.parse(started.date)).at(-1);
+  const firstRating=started && events.filter(e=>e.id===id && e.verb==='rated a book' && e.time>=started.time).at(-1);
   const readAt=transitioned ? (firstRating?.date || date) : book.readAt || archived.get(id)?.readAt || firstRating?.date;
   if(!coverage.shelfVerified && !readAt){coverage.incomplete=true;continue;}
-  const {progress,...entry}=book;
+  if(transitioned && !coverage.shelfVerified)coverage.lastActivityAt=readAt;
+  const {progress,activityStartedAt,...entry}=book;
   if(rated || (!book.rating && !book.displayRating)){
    delete entry.displayRating;
    Object.assign(entry,rating);
@@ -154,7 +199,22 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   if(verifiedText || (!reviewRow.length && reviewId && !entry.review && !entry.reviewPlaceholder))observedReviews.add(bookNoteKey(entry));
   else coverage.incomplete=true;
  }
- if(!recent.length)throw Error('No verifiable Goodreads activity for this shelf');
+ const start=shelfId===undefined && openStart(events);
+ if(start){
+  const baseline=latestTime(coverage.lastSuccessAt,coverage.lastActivityAt,current?.dateAdded,
+   current?.activityStartedAt,...[...recent,...(previous?.recent||[]),...archived.values()].map(b=>b.readAt));
+  if(start.time>baseline){
+   const same=current?.bookId===start.id && !current.activityStartedAt;
+   const next=same ? {...current,activityStartedAt:start.date} : bookFromStart(start,known.get(start.id));
+   if(next){
+    current=next;
+    coverage.lastActivityAt=start.date;
+   }
+  }
+  coverage.currentFromActivity=current?.bookId===start.id && current.activityStartedAt===start.date;
+ }
+ if(!recent.length && !coverage.currentFromActivity && !ended && !(coverage.shelfVerified && events.length))
+  throw Error('No verifiable Goodreads activity for this shelf');
  for(const book of previous?.recent||[])if(!recent.some(b=>b.bookId===book.bookId)&&book.bookId!==current?.bookId)recent.push(book);
  const result={current,...finishedShelf(recent,previous,current?.bookId)};
  coverage.partial=!coverage.shelfVerified || !!coverage.incomplete || result.recent.some(book=>!observedReviews.has(bookNoteKey(book)));
@@ -163,7 +223,8 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
 
 export function fallbackBookIds(profileHtml, updatesHtml) {
  const p=load(profileHtml || ''), u=load(updatesHtml || '');
- const ids=[profileShelf(p,u),...ownedActivity(u).filter(e=>e.verb==='rated a book').map(e=>e.id)];
+ const shelf=profileShelf(p,u), events=ownedActivity(u);
+ const ids=[shelf===undefined?openStart(events)?.id:shelf,...events.filter(e=>e.verb==='rated a book').map(e=>e.id)];
  return [...new Set(ids.filter(Boolean))];
 }
 export function parseEdition(html, id) {
@@ -227,6 +288,10 @@ export async function refreshGoodreadsMetadata(books, previous, readEdition, { c
    metadataChecks[bookId] = now.toISOString();
    try {
     const edition = await readEdition(bookId);
+    if(book.activityStartedAt){
+     details.pages=edition.pages || book.pages;
+     details.cover=edition.cover || book.cover;
+    }
     details.averageRating = edition.averageRating || details.averageRating;
     details.published = edition.published || details.published;
    } catch (error) {

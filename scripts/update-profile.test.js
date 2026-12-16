@@ -934,3 +934,92 @@ test("partial checks advance the attempt clock and keep the full shelf success t
  assert.equal(checks.sources.goodreads.lastSuccessAt,previousSuccess);
  assert.match(freshnessMarkup(previousSuccess,checks,now),/Goodreads partially synced/);
 });
+
+const readingEvent=(id,date,verb='started reading')=>`<tr class="update" data-timestamp="${date}"><td>
+ <div class="updateAction"><a href="/user/show/178629903-haarshaan">haarshaan</a> ${verb}</div>
+ <a href="/book/show/${id}-new"><img src="https://i.gr-assets.com/images/S/book.jpg"></a>
+ <a class="bookTitle" href="/book/show/${id}-new">New book</a>
+ <a class="authorName">Some Author</a></td></tr>`;
+
+test('manual and scheduled checks recover a dated start without a shelf or new review',async()=>{
+ const {readGoodreadsBooks}=await import('./update-profile.js');
+ const {progressForCurrentBook}=await import('./reading-progress.js');
+ for(const manual of [undefined,'501']){
+  const observed=new Set(), coverage={lastSuccessAt:previousSuccess};
+  const loadActivity=async(url,options)=>{
+   if(!url.includes('delayable_user_show'))throw Error('shelf offline');
+   assert.equal(options.bypassCache,Boolean(manual));
+   return activityTable(readingEvent('43','December 16, 2026 08:45'));
+  };
+  const previous={...fallbackPrevious,current:null};
+  const shelf=await readGoodreadsBooks(previous,async id=>({bookId:id,title:'Edition',author:'Some Author',pages:410}),
+    observed,coverage,manual,loadActivity);
+  assert.equal(shelf.current.bookId,'43');
+  assert.equal(shelf.current.title,'Edition');
+  assert.equal(shelf.current.pages,410);
+  assert.ok(shelf.current.readingSessionId);
+  assert.deepEqual(shelf.recent,previous.recent);
+  assert.equal(observed.size,0);
+  assert.equal(coverage.shelfVerified,false);
+  assert.equal(coverage.currentFromActivity,true);
+  assert.equal(coverage.partial,true);
+  const saved={bookId:'43',readingSessionId:shelf.current.readingSessionId,updatedAt:'2026-12-16T18:00:00Z',
+    progress:{page:40,total:410,percent:10,source:'shortcut'}};
+  const replay=await readGoodreadsBooks(shelf,()=>assert.fail('cached edition'),observed,
+    {lastActivityAt:coverage.lastActivityAt,lastSuccessAt:previousSuccess},manual,loadActivity);
+  assert.deepEqual(replay,shelf);
+  assert.deepEqual(progressForCurrentBook(saved,replay.current),saved.progress);
+ }
+});
+
+test('activity respects newer finishes, DNF, shelf snapshots, ownership and ambiguous starts',async()=>{
+ const {parsePublicGoodreads}=await import('./goodreads-fallback.js');
+ const start=readingEvent('43','December 16, 2026 08:45');
+ const prior={current:null,recent:fallbackPrevious.recent};
+ const old=activityRow('41','2026-12-16T18:00:00Z',activityText('41','an edited review'));
+ const read=(rows,profile='')=>parsePublicGoodreads(profile,activityTable(old+rows),prior,[],new Set(),{lastSuccessAt:previousSuccess});
+ for(const rows of [
+  start.replace('178629903','1786299039'),start.replace('December 16, 2026 08:45','invalid'),
+  readingEvent('43','December 14, 2026 09:10'),readingEvent('43','2099-01-01'),
+  start+readingEvent('44','December 16, 2026 08:45'),
+  start+activityRow('43','December 16, 2026 09:00',''),
+  start+readingEvent('43','December 16, 2026 08:45','did not finish'),
+  readingEvent('43','November 29, 2026 18:48')+readingEvent('43','December 07, 2026 20:39','did not finish'),
+  readingEvent('44','December 16, 2026 08:40')+start+readingEvent('43','December 16, 2026 09:03','did not finish')
+ ])assert.equal(read(rows).current,null);
+ assert.equal(read(readingEvent('43','December 14, 2026 09:11')).current.bookId,'43');
+ assert.equal(read(start).current.bookId,'43'); // A later edit to an older review does not end this session.
+ assert.equal(read(start,'<div id="shelves"><a href="?shelf=currently-reading">currently-reading (0)</a></div>').current,null);
+ assert.equal(read(start,'<div id="shelves"><a href="?shelf=currently-reading">currently-reading (1)</a></div><div id="currentlyReadingReviews"><a href="/book/show/40-book">Cached</a></div>').current.bookId,'40');
+});
+
+test('an inferred current book can finish, stop, or restart without reusing old progress or tags',async()=>{
+ const {publicGoodreads,parsePublicGoodreads}=await import('./goodreads-fallback.js');
+ const start=readingEvent('43','2026-12-15T20:00:00Z');
+ const first=await publicGoodreads('',activityTable(start),{current:null,recent:fallbackPrevious.recent},
+   async()=>{throw Error('edition unavailable')},new Set(),{lastSuccessAt:previousSuccess});
+ assert.equal(first.current.author,'Some Author');
+ assert.equal(first.current.cover,'https://i.gr-assets.com/images/S/book.jpg');
+ first.current.progress={page:30};
+ const parse=(previous,rows,coverage={})=>parsePublicGoodreads('',activityTable(rows),previous,[],new Set(),coverage);
+ const stop={};
+ const stopped=parse(first,readingEvent('43','2026-12-15T21:00:00Z','did not finish'),stop);
+ assert.equal(stopped.current,null);
+ assert.deepEqual(stopped.recent,first.recent);
+ const edit=activityRow('41','2026-12-16',activityText('41','edited'));
+ assert.equal(parse(stopped,start+edit,{lastActivityAt:stop.lastActivityAt}).current,null);
+ const rating=activityRow('43','2026-12-15T21:30:00Z',activityText('43','really enjoyed it'));
+ const finished=parse(first,start+rating);
+ assert.equal(finished.current,null);
+ assert.equal(finished.recent[0].bookId,'43');
+ assert.equal(finished.recent[0].progress,undefined);
+ assert.equal(parse(finished,start+edit).current,null);
+ const reread=parse(finished,rating+readingEvent('43','2026-12-16T09:00:00Z'));
+ assert.notEqual(reread.current.readingSessionId,first.current.readingSessionId);
+ assert.equal(reread.current.review,'');
+ assert.equal(reread.current.rating,0);
+ assert.equal(reread.recent.some(b=>b.bookId==='43'),false);
+ const switched=parse(first,start+rating+readingEvent('50','2026-12-15T22:00:00Z'));
+ assert.equal(switched.current.bookId,'50');
+ assert.equal(switched.recent[0].bookId,'43');
+});

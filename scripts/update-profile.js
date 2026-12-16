@@ -1410,7 +1410,8 @@ async function main() {
   const cachedInstagramAvatar = generatedInstagramBytes >= 1_500 || previous.instagram?.manual ? generatedInstagramAvatar : null;
   const reviewRun = process.env.MANUAL_REVIEW_RUN_ID;
   const priorCheck = previous.feedChecks?.sources?.goodreads;
-  const coverage = {lastSuccessAt:priorCheck?.shelfCheckedAt || priorCheck?.lastSuccessAt};
+  const coverage = {lastSuccessAt:priorCheck?.shelfCheckedAt || priorCheck?.lastSuccessAt,
+    lastActivityAt:priorCheck?.lastActivityAt};
   const observedReviews = new Set();
   const [goodreadsResult, letterboxdResult, appleMusicResult, instagramResult] = await Promise.all([
     readSource("goodreads", async () => {
@@ -1491,8 +1492,12 @@ async function main() {
   gr.runId = process.env.GITHUB_RUN_ID;
   gr.shelfCheckedAt = goodreadsResult.fresh && (coverage.shelfVerified || coverage.readShelfFetched)
     ? gr.checkedAt : coverage.lastSuccessAt;
+  // Keep the previous activity boundary across outages. It never advances
+  // the full shelf's last-success time.
+  gr.lastActivityAt = goodreadsResult.fresh ? coverage.lastActivityAt : priorCheck?.lastActivityAt;
   if (goodreadsResult.fresh) {
     gr.confirmed = Boolean(coverage.readShelfFetched);
+    if (coverage.currentFromActivity) gr.currentSource = "activity";
     if (!gr.confirmed) gr.observedReviews = [...observedReviews];
     if (coverage.partial) gr.missing = !coverage.readShelfFetched && !coverage.shelfVerified
       ? "current shelf" : coverage.readShelfFetched ? "reading progress" : "some reviews";
