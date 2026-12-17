@@ -526,13 +526,13 @@
   "updatedAt": "2026-12-17T07:05:39.299Z",
   "lastSignalRenderAt": "2026-12-17T07:25:41.138Z",
   "feedChecks": {
-    "checkedAt": "2026-12-17T16:55:45.427Z",
+    "checkedAt": "2026-12-17T17:05:40.623Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-17T16:55:45.427Z",
+        "checkedAt": "2026-12-17T17:05:40.623Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50107033886",
+        "runId": "50109179521",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,14 +547,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-17T16:55:45.427Z",
-        "lastSuccessAt": "2026-12-17T16:55:45.427Z",
+        "checkedAt": "2026-12-17T17:05:40.623Z",
+        "lastSuccessAt": "2026-12-17T17:05:40.623Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-17T16:55:45.427Z",
-        "lastSuccessAt": "2026-12-17T16:55:45.427Z",
+        "checkedAt": "2026-12-17T17:05:40.623Z",
+        "lastSuccessAt": "2026-12-17T17:05:40.623Z",
         "changed": false
       },
       "instagram": {
@@ -584,10 +584,10 @@
       "249246551": "2026-12-17T15:55:36.900Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-16T17:05:34.547Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-16T17:05:34.547Z",
-      "https://letterboxd.com/film/clayface/": "2026-12-16T17:05:34.547Z",
-      "https://letterboxd.com/film/carrie-2026/": "2026-12-16T17:05:34.547Z"
+      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-17T17:05:34.694Z",
+      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-17T17:05:34.694Z",
+      "https://letterboxd.com/film/clayface/": "2026-12-17T17:05:34.694Z",
+      "https://letterboxd.com/film/carrie-2026/": "2026-12-17T17:05:34.694Z"
     }
   }
 }
