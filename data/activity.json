@@ -526,13 +526,13 @@
   "updatedAt": "2026-12-17T07:05:39.299Z",
   "lastSignalRenderAt": "2026-12-17T07:25:41.138Z",
   "feedChecks": {
-    "checkedAt": "2026-12-17T15:45:46.890Z",
+    "checkedAt": "2026-12-17T15:55:40.134Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-17T15:45:46.890Z",
+        "checkedAt": "2026-12-17T15:55:40.134Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50092370018",
+        "runId": "50094513422",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,14 +547,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-17T15:45:46.890Z",
-        "lastSuccessAt": "2026-12-17T15:45:46.890Z",
+        "checkedAt": "2026-12-17T15:55:40.134Z",
+        "lastSuccessAt": "2026-12-17T15:55:40.134Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-17T15:45:46.890Z",
-        "lastSuccessAt": "2026-12-17T15:45:46.890Z",
+        "checkedAt": "2026-12-17T15:55:40.134Z",
+        "lastSuccessAt": "2026-12-17T15:55:40.134Z",
         "changed": false
       },
       "instagram": {
@@ -578,10 +578,10 @@
   },
   "metadataChecks": {
     "goodreads": {
-      "222369481": "2026-12-16T15:55:35.129Z",
-      "240370688": "2026-12-16T15:55:35.129Z",
-      "243250179": "2026-12-16T15:55:35.129Z",
-      "249246551": "2026-12-16T15:55:35.129Z"
+      "222369481": "2026-12-17T15:55:36.900Z",
+      "240370688": "2026-12-17T15:55:36.900Z",
+      "243250179": "2026-12-17T15:55:36.900Z",
+      "249246551": "2026-12-17T15:55:36.900Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-16T17:05:34.547Z",
