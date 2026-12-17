@@ -492,10 +492,10 @@
     ]
   },
   "appleMusic": {
-    "title": "My Moon My Man",
-    "artist": "FINNEAS",
-    "album": "My Moon My Man - Single",
-    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
+    "title": "Fatal Trouble",
+    "artist": "ENHYPEN",
+    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
+    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -511,7 +511,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-17T07:05:39.299Z",
+    "trackSince": "2026-12-17T17:45:37.050Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -523,16 +523,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-17T07:05:39.299Z",
-  "lastSignalRenderAt": "2026-12-17T07:25:41.138Z",
+  "updatedAt": "2026-12-17T17:45:37.050Z",
+  "lastSignalRenderAt": "2026-12-17T17:45:37.050Z",
   "feedChecks": {
-    "checkedAt": "2026-12-17T17:35:38.687Z",
+    "checkedAt": "2026-12-17T17:45:37.269Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-17T17:35:38.687Z",
+        "checkedAt": "2026-12-17T17:45:37.269Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50115562946",
+        "runId": "50117577405",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,15 +547,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-17T17:35:38.687Z",
-        "lastSuccessAt": "2026-12-17T17:35:38.687Z",
+        "checkedAt": "2026-12-17T17:45:37.269Z",
+        "lastSuccessAt": "2026-12-17T17:45:37.269Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-17T17:35:38.687Z",
-        "lastSuccessAt": "2026-12-17T17:35:38.687Z",
-        "changed": false
+        "checkedAt": "2026-12-17T17:45:37.269Z",
+        "lastSuccessAt": "2026-12-17T17:45:37.269Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
