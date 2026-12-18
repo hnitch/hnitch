@@ -526,13 +526,13 @@
   "updatedAt": "2026-12-18T17:00:46.543Z",
   "lastSignalRenderAt": "2026-12-18T17:00:46.543Z",
   "feedChecks": {
-    "checkedAt": "2026-12-18T17:00:46.731Z",
+    "checkedAt": "2026-12-18T17:10:42.766Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-18T17:00:46.731Z",
+        "checkedAt": "2026-12-18T17:10:42.766Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50344347417",
+        "runId": "50346264592",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,15 +547,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-18T17:00:46.731Z",
-        "lastSuccessAt": "2026-12-18T17:00:46.731Z",
+        "checkedAt": "2026-12-18T17:10:42.766Z",
+        "lastSuccessAt": "2026-12-18T17:10:42.766Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-18T17:00:46.731Z",
-        "lastSuccessAt": "2026-12-18T17:00:46.731Z",
-        "changed": true
+        "checkedAt": "2026-12-18T17:10:42.766Z",
+        "lastSuccessAt": "2026-12-18T17:10:42.766Z",
+        "changed": false
       },
       "instagram": {
         "status": "cached",
@@ -584,10 +584,10 @@
       "249246551": "2026-12-18T16:00:42.563Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-17T17:05:34.694Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-17T17:05:34.694Z",
-      "https://letterboxd.com/film/clayface/": "2026-12-17T17:05:34.694Z",
-      "https://letterboxd.com/film/carrie-2026/": "2026-12-17T17:05:34.694Z"
+      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-18T17:10:35.208Z",
+      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-18T17:10:35.208Z",
+      "https://letterboxd.com/film/clayface/": "2026-12-18T17:10:35.208Z",
+      "https://letterboxd.com/film/carrie-2026/": "2026-12-18T17:10:35.208Z"
     }
   }
 }
