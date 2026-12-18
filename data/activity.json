@@ -526,13 +526,13 @@
   "updatedAt": "2026-12-18T01:00:52.073Z",
   "lastSignalRenderAt": "2026-12-18T01:20:45.820Z",
   "feedChecks": {
-    "checkedAt": "2026-12-18T06:40:55.891Z",
+    "checkedAt": "2026-12-18T06:50:45.976Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-18T06:40:55.891Z",
+        "checkedAt": "2026-12-18T06:50:45.976Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50241836467",
+        "runId": "50243188384",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,14 +547,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-18T06:40:55.891Z",
-        "lastSuccessAt": "2026-12-18T06:40:55.891Z",
+        "checkedAt": "2026-12-18T06:50:45.976Z",
+        "lastSuccessAt": "2026-12-18T06:50:45.976Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-18T06:40:55.891Z",
-        "lastSuccessAt": "2026-12-18T06:40:55.891Z",
+        "checkedAt": "2026-12-18T06:50:45.976Z",
+        "lastSuccessAt": "2026-12-18T06:50:45.976Z",
         "changed": false
       },
       "instagram": {
