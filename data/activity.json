@@ -492,13 +492,13 @@
     ]
   },
   "appleMusic": {
-    "title": "Fatal Trouble",
-    "artist": "ENHYPEN",
-    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
-    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
+    "title": "waiting for a listening update",
+    "artist": "no verified playback available",
+    "album": "",
+    "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
-    "source": "apple-history",
-    "playbackState": "recent",
+    "source": "unavailable",
+    "playbackState": "unknown",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -511,7 +511,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-17T17:45:37.050Z",
+    "outageSince": "2026-12-18T00:51:08.138Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -523,16 +523,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-17T17:45:37.050Z",
-  "lastSignalRenderAt": "2026-12-17T18:05:44.093Z",
+  "updatedAt": "2026-12-18T00:51:08.138Z",
+  "lastSignalRenderAt": "2026-12-18T00:51:08.138Z",
   "feedChecks": {
-    "checkedAt": "2026-12-18T00:40:40.746Z",
+    "checkedAt": "2026-12-18T00:51:08.343Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-18T00:40:40.746Z",
+        "checkedAt": "2026-12-18T00:51:08.343Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50194427998",
+        "runId": "50195935816",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,15 +547,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-18T00:40:40.746Z",
-        "lastSuccessAt": "2026-12-18T00:40:40.746Z",
+        "checkedAt": "2026-12-18T00:51:08.343Z",
+        "lastSuccessAt": "2026-12-18T00:51:08.343Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "ok",
-        "checkedAt": "2026-12-18T00:40:40.746Z",
-        "lastSuccessAt": "2026-12-18T00:40:40.746Z",
-        "changed": false
+        "status": "delayed",
+        "checkedAt": "2026-12-18T00:51:08.343Z",
+        "lastSuccessAt": "2026-12-18T00:40:40.746Z"
       },
       "instagram": {
         "status": "cached",
