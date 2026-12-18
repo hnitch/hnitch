@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-18T16:50:46.526Z" format="relative" format-style="long" title="2026-12-18T16:50:46.526Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced; Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-18T16:50:46.659Z" format="relative" format-style="long" title="2026-12-18T16:50:46.659Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-18T17:00:46.543Z" format="relative" format-style="long" title="2026-12-18T17:00:46.543Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-18T17:00:46.731Z" format="relative" format-style="long" title="2026-12-18T17:00:46.731Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/profile/hnitch"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=391ada420c" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=9cf8722be2" width="100%" alt="Apple Music: awaiting a verified listening update" /></picture></a>
+<a href="https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=d983c2e0b7" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=6359cb59c4" width="100%" alt="last played Fatal Trouble by ENHYPEN" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
