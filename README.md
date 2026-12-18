@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-18T01:00:52.073Z" format="relative" format-style="long" title="2026-12-18T01:00:52.073Z">14 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-18T15:50:46.220Z" format="relative" format-style="long" title="2026-12-18T15:50:46.220Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-18T16:00:48.069Z" format="relative" format-style="long" title="2026-12-18T16:00:48.069Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-18T16:00:48.252Z" format="relative" format-style="long" title="2026-12-18T16:00:48.252Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=f6a7afe7f0" /><img src="./assets/activity/goodreads-current.svg?v=7588fcc2dc" width="100%" alt="between books... still deciding what to read next." /></picture></a>
+<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=94edc901a8" /><img src="./assets/activity/goodreads-current.svg?v=30f5ad3478" width="100%" alt="between books... do i start another series or behave?" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8912507648"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=fe57fbd5fc" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=7c35751bf7" width="100%" alt="Read: Blood Over Bright Haven" /></picture></a>
 
@@ -42,7 +42,7 @@
 
 <a href="https://www.goodreads.com/review/show/9166473256"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=f5b6551ecb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=c26aec8c50" width="100%" alt="Read: Immortal Consequences" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4-mobile.svg?v=f6e2d4308e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=32e49cfa07" width="100%" alt="Read: Scorpion Deep" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8092370794"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4-mobile.svg?v=7c8c29c2c5" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-4.svg?v=be8a6c63c0" width="100%" alt="Read: Scorpion Deep" /></picture></a>
 <!-- GOODREADS-FEED:END -->
 
 <br/>
