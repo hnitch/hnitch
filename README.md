@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-19T05:30:39.393Z" format="relative" format-style="long" title="2026-12-19T05:30:39.393Z">6 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-19T12:15:40.440Z" format="relative" format-style="long" title="2026-12-19T12:15:40.440Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-19T12:25:42.540Z" format="relative" format-style="long" title="2026-12-19T12:25:42.540Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-19T12:25:42.701Z" format="relative" format-style="long" title="2026-12-19T12:25:42.701Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -52,13 +52,13 @@
 
 <br/>
 
-<a href="https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=0692a5ea3d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=1c65436cde" width="100%" alt="Watched: The Hunger Games: Sunrise on the Reaping" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/avengers-doomsday/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=009f6ecc5d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=b024644c14" width="100%" alt="Watched: Avengers: Doomsday" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/street-fighter-2026/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2-mobile.svg?v=3d162d0063" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2.svg?v=742150a179" width="100%" alt="Watched: Street Fighter" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2-mobile.svg?v=57e46362b2" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2.svg?v=1c65436cde" width="100%" alt="Watched: The Hunger Games: Sunrise on the Reaping" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/clayface/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3-mobile.svg?v=04b700fa31" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3.svg?v=43b4337066" width="100%" alt="Watched: Clayface" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/street-fighter-2026/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3-mobile.svg?v=873c68f1d7" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3.svg?v=742150a179" width="100%" alt="Watched: Street Fighter" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/carrie-2026/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4-mobile.svg?v=110b58ea6c" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4.svg?v=1ff075f54a" width="100%" alt="Watched: Carrie" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/clayface/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4-mobile.svg?v=36ea6d1572" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4.svg?v=43b4337066" width="100%" alt="Watched: Clayface" /></picture></a>
 <!-- LETTERBOXD-FEED:END -->
 
 <!-- APPLE-MUSIC-FEED:START -->
