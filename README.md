@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-19T12:25:42.540Z" format="relative" format-style="long" title="2026-12-19T12:25:42.540Z">3 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-19T15:55:51.624Z" format="relative" format-style="long" title="2026-12-19T15:55:51.624Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-19T16:05:46.403Z" format="relative" format-style="long" title="2026-12-19T16:05:46.403Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-19T16:05:46.548Z" format="relative" format-style="long" title="2026-12-19T16:05:46.548Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -38,7 +38,7 @@
 
 <a href="https://www.goodreads.com/review/show/8912507648"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=fe57fbd5fc" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=7c35751bf7" width="100%" alt="Read: Blood Over Bright Haven" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8424765158"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=bfdb469d44" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=ccc4d2bd25" width="100%" alt="Read: Dangerous Impulses" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8424765158"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=08a1959ee5" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=950d16d537" width="100%" alt="Read: Dangerous Impulses" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/9166473256"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=f5b6551ecb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=c26aec8c50" width="100%" alt="Read: Immortal Consequences" /></picture></a>
 

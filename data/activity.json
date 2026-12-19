@@ -34,7 +34,7 @@
         "rating": 3,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1773394734i/249246551.jpg",
         "pages": 341,
-        "averageRating": 4.22,
+        "averageRating": 4.21,
         "published": "2026-11-03",
         "dateAdded": "",
         "readAt": "December 13, 2026 22:10",
@@ -528,16 +528,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-19T12:25:42.540Z",
-  "lastSignalRenderAt": "2026-12-19T12:45:42.052Z",
+  "updatedAt": "2026-12-19T16:05:46.403Z",
+  "lastSignalRenderAt": "2026-12-19T16:05:46.403Z",
   "feedChecks": {
-    "checkedAt": "2026-12-19T15:55:51.624Z",
+    "checkedAt": "2026-12-19T16:05:46.548Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-19T15:55:51.624Z",
+        "checkedAt": "2026-12-19T16:05:46.548Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50507723785",
+        "runId": "50508753196",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -548,18 +548,18 @@
           "490dade39a21508e5efccafb3fd9465809265cb6b2a84e82ca79de1ba9bf8d8a"
         ],
         "missing": "current shelf",
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-19T15:55:51.624Z",
-        "lastSuccessAt": "2026-12-19T15:55:51.624Z",
+        "checkedAt": "2026-12-19T16:05:46.548Z",
+        "lastSuccessAt": "2026-12-19T16:05:46.548Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-19T15:55:51.624Z",
-        "lastSuccessAt": "2026-12-19T15:55:51.624Z",
+        "checkedAt": "2026-12-19T16:05:46.548Z",
+        "lastSuccessAt": "2026-12-19T16:05:46.548Z",
         "changed": false
       },
       "instagram": {
@@ -583,10 +583,10 @@
   },
   "metadataChecks": {
     "goodreads": {
-      "222369481": "2026-12-18T16:00:42.563Z",
-      "240370688": "2026-12-18T16:00:42.563Z",
-      "243250179": "2026-12-18T16:00:42.563Z",
-      "249246551": "2026-12-18T16:00:42.563Z"
+      "222369481": "2026-12-19T16:05:41.528Z",
+      "240370688": "2026-12-19T16:05:41.528Z",
+      "243250179": "2026-12-19T16:05:41.528Z",
+      "249246551": "2026-12-19T16:05:41.528Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/avengers-doomsday/": "2026-12-19T12:25:35.222Z",
