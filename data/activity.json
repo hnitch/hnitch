@@ -492,10 +492,10 @@
     ]
   },
   "appleMusic": {
-    "title": "Fatal Trouble",
-    "artist": "ENHYPEN",
-    "album": "DARK MOON SPECIAL ALBUM <MEMORABILIA> - EP",
-    "link": "https://music.apple.com/us/album/fatal-trouble/1743250058?i=1743250314&uo=4",
+    "title": "Blue Hour",
+    "artist": "TOMORROW X TOGETHER",
+    "album": "minisode1 : Blue Hour - EP",
+    "link": "https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -511,7 +511,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-18T17:00:46.543Z",
+    "trackSince": "2026-12-19T05:30:39.393Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -523,16 +523,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-18T17:00:46.543Z",
-  "lastSignalRenderAt": "2026-12-18T17:20:43.675Z",
+  "updatedAt": "2026-12-19T05:30:39.393Z",
+  "lastSignalRenderAt": "2026-12-19T05:30:39.393Z",
   "feedChecks": {
-    "checkedAt": "2026-12-19T05:20:49.644Z",
+    "checkedAt": "2026-12-19T05:30:39.593Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-19T05:20:49.644Z",
+        "checkedAt": "2026-12-19T05:30:39.593Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50448267083",
+        "runId": "50449170554",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -547,15 +547,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-19T05:20:49.644Z",
-        "lastSuccessAt": "2026-12-19T05:20:49.644Z",
+        "checkedAt": "2026-12-19T05:30:39.593Z",
+        "lastSuccessAt": "2026-12-19T05:30:39.593Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-19T05:20:49.644Z",
-        "lastSuccessAt": "2026-12-19T05:20:49.644Z",
-        "changed": false
+        "checkedAt": "2026-12-19T05:30:39.593Z",
+        "lastSuccessAt": "2026-12-19T05:30:39.593Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
