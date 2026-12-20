@@ -3,6 +3,22 @@
     "current": null,
     "recent": [
       {
+        "bookId": "221018153",
+        "title": "The Darkness Bites Back",
+        "author": "Laura R. Samotin",
+        "link": "https://www.goodreads.com/review/show/8965150717",
+        "rating": 3,
+        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1771722627i/221018153.jpg",
+        "pages": 400,
+        "averageRating": 3.5,
+        "published": "2026-09-29",
+        "dateAdded": "",
+        "readAt": "December 19, 2026 23:37",
+        "review": "romeo and juliet but throw in a couple of vampires to spice things up a little… i mean i’m always down for vampires. was this life changing ? noooo but was entertaining tho",
+        "ratingSource": "public-stars",
+        "readAtSource": "first-rating"
+      },
+      {
         "bookId": "222369481",
         "title": "Blood Over Bright Haven",
         "author": "M.L. Wang",
@@ -80,33 +96,15 @@
             "i need answers"
           ]
         }
-      },
-      {
-        "bookId": "243250179",
-        "title": "Scorpion Deep",
-        "author": "C.G. Drews",
-        "link": "https://www.goodreads.com/review/show/8092370794",
-        "rating": 5,
-        "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762011897i/243250179.jpg",
-        "pages": 352,
-        "averageRating": 4.31,
-        "published": "2026-10-27",
-        "dateAdded": "",
-        "readAt": "November 29, 2026 03:00",
-        "review": "if you’d asked me a month ago to choose between any of cg drews’ horrors , i would’ve refused. i love all my little horror rot boys equally and i do NOT pick favorites. well… i fear i might have a favorite now. i’m so sorry laurie. i finished this on the 29th of november and have had quite a bit of time to sit with my thoughts. out of don’t let the forest in , hazelthorn and now scorpion deep , this is by far my favorite in terms of the horror itself. everything felt so much bloodier , rawer and genuinely unsettling compared to the previous two books. i also absolutely LOVED the setting. there’s something about the loneliness of kelcarrow and the idea of living on this little island surrounded by an ocean that nobody fully understands that made the entire reading experience so much eerier. and SCORPION DEEP… oh my god. i was rooting for this creature so HARD for almost the entirety of this book. like that was MY GUY and i was ready to defend him against absolutely anyone. well , until somewhere around the 70% mark when i started to question whether i’d been rooting for the wrong thing this entire time. AND THAT FINAL PAGE ?? genuinely wish i could talk about this without spoiling anything because WHAT THE HELL. i think one of the reasons why i loved this book as much as i did was because i could relate to jonathan on a very personal level. being in college myself , i think i’m at that point in my life where a lot of things are changing all at once and sometimes it’s honestly a little overwhelming. watching the people you’ve grown so accustomed to having around you start making plans for their own futures , knowing that you might not necessarily be a part of those plans anymore… yeah. i could understand exactly where jonathan was coming from. and although i really did like his friends ( ellis especially !! ) , there were definitely moments where i felt they were a little insensitive and dismissive of his feelings. but at the same time , i can’t exactly fault them for wanting to move forward with their lives either. i think a lot of people our age will be able to relate to jonathan in one way or another , which is what makes his relationship with scorpion deep all the more interesting to me. when you’re so terrified of being left behind , the idea of having someone who actually wants to stay with you must be incredibly appealing. now that ending is something my friends and i have quite literally argued over. as much as i enjoy being able to come up with my own theories and discuss them with other people who’ve read the book , there is a part of me that wishes we got a slightly more concrete ending. that being said , i will forever stand by my belief that jonathan was the only one that got away. IYKYK. i think what keeps drawing me back to cg drews’ books is that no matter how horrific or grotesque their stories get , there’s always something about these characters and what they’re going through that feels so painfully real. and i don’t think i expected jonathan’s story to resonate with me as much as it did. i loved the characters , the atmosphere , the horror and all the little discussions this book has sparked even weeks after finishing it. if i could give this more than five stars , i absolutely would.",
-        "readingSessionId": "ea5b85b7-1280-4727-8d78-6f6b4a1dd5e2",
-        "ratingSource": "public-stars",
-        "bookNote": {
-          "key": "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729",
-          "labels": [
-            "i get jonathan",
-            "bloodier horror",
-            "part of me wants a clearer end"
-          ]
-        }
       }
     ],
     "earlier": [
+      {
+        "bookId": "243250179",
+        "title": "Scorpion Deep",
+        "readAt": "November 29, 2026 03:00",
+        "key": "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729"
+      },
       {
         "bookId": "257119361",
         "title": "Steelborn",
@@ -520,27 +518,28 @@
     "autoHidden": false
   },
   "betweenBooks": {
-    "startedAt": "2026-12-16T15:55:39.577Z",
-    "bookId": "222369481",
-    "mood": null,
+    "startedAt": "2026-12-20T16:46:22.434Z",
+    "bookId": "221018153",
+    "mood": "fine",
     "picks": {
-      "fine": 0,
+      "fine": 1,
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T14:55:46.953Z",
-  "lastSignalRenderAt": "2026-12-20T15:15:48.016Z",
+  "updatedAt": "2026-12-20T16:46:22.434Z",
+  "lastSignalRenderAt": "2026-12-20T16:46:22.434Z",
   "feedChecks": {
-    "checkedAt": "2026-12-20T16:35:41.033Z",
+    "checkedAt": "2026-12-20T16:46:23.165Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-20T16:35:41.033Z",
+        "checkedAt": "2026-12-20T16:46:23.165Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50651129910",
+        "runId": "50652206100",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
+          "7042bcf24a3c02f583689f73710fe89f016c85fb4884a0a1de6c5d76a179e1eb",
           "a0aec38b7bf95ddc13d3e1dd840015d30da58cfbcb927ab1a7c1c1d234abd7c6",
           "53363fd2c9107540e98c6e8ada8a048faef07a8f964d1d6e9533c5361e79d01b",
           "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
@@ -548,18 +547,18 @@
           "490dade39a21508e5efccafb3fd9465809265cb6b2a84e82ca79de1ba9bf8d8a"
         ],
         "missing": "current shelf",
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-20T16:35:41.033Z",
-        "lastSuccessAt": "2026-12-20T16:35:41.033Z",
+        "checkedAt": "2026-12-20T16:46:23.165Z",
+        "lastSuccessAt": "2026-12-20T16:46:23.165Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-20T16:35:41.033Z",
-        "lastSuccessAt": "2026-12-20T16:35:41.033Z",
+        "checkedAt": "2026-12-20T16:46:23.165Z",
+        "lastSuccessAt": "2026-12-20T16:46:23.165Z",
         "changed": false
       },
       "instagram": {
@@ -583,9 +582,9 @@
   },
   "metadataChecks": {
     "goodreads": {
+      "221018153": "2026-12-20T16:46:22.423Z",
       "222369481": "2026-12-20T16:15:34.491Z",
       "240370688": "2026-12-20T16:15:34.491Z",
-      "243250179": "2026-12-20T16:15:34.491Z",
       "249246551": "2026-12-20T16:15:34.491Z"
     },
     "letterboxd": {
