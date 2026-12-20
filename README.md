@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-20T17:02:08.470Z" format="relative" format-style="long" title="2026-12-20T17:02:08.470Z">13 minutes ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-20T17:16:04.472Z" format="relative" format-style="long" title="2026-12-20T17:16:04.472Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-20T17:25:41.231Z" format="relative" format-style="long" title="2026-12-20T17:25:41.231Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-20T17:25:41.490Z" format="relative" format-style="long" title="2026-12-20T17:25:41.490Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/tnt/1887671065?i=1887671066&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=031e5dfa3e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=fa17208f68" width="100%" alt="last played TNT by CORTIS" /></picture></a>
+<a href="https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=9a1769a94e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=445788507e" width="100%" alt="last played Blue Hour by TOMORROW X TOGETHER" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>

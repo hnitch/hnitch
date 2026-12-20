@@ -509,10 +509,10 @@
     ]
   },
   "appleMusic": {
-    "title": "TNT",
-    "artist": "CORTIS",
-    "album": "GREENGREEN - EP",
-    "link": "https://music.apple.com/us/album/tnt/1887671065?i=1887671066&uo=4",
+    "title": "Blue Hour",
+    "artist": "TOMORROW X TOGETHER",
+    "album": "minisode1 : Blue Hour - EP",
+    "link": "https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -528,7 +528,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-20T14:55:46.953Z",
+    "trackSince": "2026-12-20T17:25:41.231Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -540,17 +540,17 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T17:02:08.470Z",
-  "lastSignalRenderAt": "2026-12-20T17:05:54.816Z",
+  "updatedAt": "2026-12-20T17:25:41.231Z",
+  "lastSignalRenderAt": "2026-12-20T17:25:41.231Z",
   "feedChecks": {
-    "checkedAt": "2026-12-20T17:16:04.472Z",
+    "checkedAt": "2026-12-20T17:25:41.490Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-20T17:16:04.472Z",
-        "lastSuccessAt": "2026-12-20T17:16:04.472Z",
-        "runId": "50655387666",
-        "shelfCheckedAt": "2026-12-20T17:16:04.472Z",
+        "checkedAt": "2026-12-20T17:25:41.490Z",
+        "lastSuccessAt": "2026-12-20T17:25:41.490Z",
+        "runId": "50656473053",
+        "shelfCheckedAt": "2026-12-20T17:25:41.490Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -565,15 +565,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-20T17:16:04.472Z",
-        "lastSuccessAt": "2026-12-20T17:16:04.472Z",
+        "checkedAt": "2026-12-20T17:25:41.490Z",
+        "lastSuccessAt": "2026-12-20T17:25:41.490Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-20T17:16:04.472Z",
-        "lastSuccessAt": "2026-12-20T17:16:04.472Z",
-        "changed": false
+        "checkedAt": "2026-12-20T17:25:41.490Z",
+        "lastSuccessAt": "2026-12-20T17:25:41.490Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
