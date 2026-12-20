@@ -76,12 +76,28 @@ function ownedActivity(updates) {
 }
 
 function profileShelf(profile,updates) {
- const label=profile('#shelves a[href*="shelf=currently-reading"]').first().text();
+ const shelf=profile('a[href*="shelf=currently-reading"]').filter((_,el)=>{
+  const href=profile(el).attr('href');
+  try{
+   const url=new URL(href,'https://www.goodreads.com');
+   return url.origin==='https://www.goodreads.com' && url.searchParams.get('shelf')==='currently-reading'
+    && (/^\/review\/list\/178629903(?:-[\w-]+)?\/?$/.test(url.pathname) ||
+     (href.startsWith('?') && profile(el).closest('#shelves').length));
+  }catch{return false;}
+ }).first();
+ const label=shelf.text();
  const count=Number(label.match(/\((\d+)\)/)?.[1] ?? NaN);
  if(count===0)return null;
  if(!(count>0))return undefined;
- const heading=profile('#currentlyReadingReviews').length?profile('#currentlyReadingReviews'):updates('h2').filter((_,el)=>/currently reading/i.test(updates(el).text())).first().closest('.bigBox');
- return heading.find('a[href*="/book/show/"]').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
+ for(const page of [profile,updates]){
+  const heading=page('#currentlyReadingReviews').length?page('#currentlyReadingReviews'):page('h2').filter((_,el)=>/currently reading/i.test(page(el).text())).first().closest('.bigBox');
+  const id=heading.find('a[href*="/book/show/"]').first().attr('href')?.match(/\/book\/show\/(\d+)/)?.[1];
+  if(id)return id;
+ }
+}
+
+export function hasPublicShelf(profile,updates=''){
+ return profileShelf(load(profile || ''),load(updates || ''))!==undefined;
 }
 
 // Only the latest start can take the single current slot. An ended session
@@ -106,8 +122,7 @@ function confirmedFinish(event,events,book,lastSuccessAt) {
  return event.time>=baseline;
 }
 
-function bookFromStart(start,edition) {
- const {row,id,date}=start;
+function activityBook({row,id},edition) {
  const title=edition?.title || row.find('.bookTitle').first().text().trim();
  const author=edition?.author || row.find('.authorName').first().text().trim();
  if(!title || !author)return;
@@ -116,7 +131,25 @@ function bookFromStart(start,edition) {
  // Carry only edition metadata into a reread, never the prior review or progress.
  return {bookId:id,title,author,cover,link:`https://www.goodreads.com/book/show/${id}`,
   pages:edition?.pages || null,published:edition?.published || '',averageRating:edition?.averageRating || null,
-  rating:0,review:'',readAt:'',dateAdded:'',activityStartedAt:date,readingSessionId:randomUUID()};
+  rating:0,review:'',readAt:'',dateAdded:''};
+}
+
+function bookFromStart(start,edition) {
+ const book=activityBook(start,edition);
+ if(book)return {...book,activityStartedAt:start.date,readingSessionId:randomUUID()};
+}
+
+// A reader can go straight to Read. Use the first dated rating only for
+// a new book, never to reorder an existing review when its text changes.
+function newRatingDate(event,events,previous,coverage) {
+ const same=events.filter(e=>e.id===event.id);
+ if(same.some(e=>e.verb==='did not finish'))return;
+ const first=same.at(-1);
+ // A review can appear in the feed after a successful profile check.
+ // That check's wall time must not disqualify a delayed new rating.
+ const latest=latestTime(...(previous?.recent||[]).map(book=>book.readAt));
+ const baseline=Number.isFinite(latest)?latest:latestTime(coverage.lastSuccessAt);
+ if(first.time>baseline && first.verb==='rated a book')return first.date;
 }
 
 export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews = new Set(), coverage = {}) {
@@ -149,7 +182,7 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
    coverage.lastActivityAt=date;
   }
   if(verb!=='rated a book' || (coverage.shelfVerified && id===shelfId))continue;
-  const book=known.get(id);
+  const book=known.get(id) || activityBook(event);
   if(!book){coverage.incomplete=true;continue;}
   const reviewRow=row.next('tr.update.no_border');
   const full=reviewRow.find('[id^="freeTextreview"]').first();
@@ -157,8 +190,10 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   const text=full.length?full:short;
   const truncated=!full.length && reviewRow.find('[data-text-id]').length;
   const footer=(reviewRow.length?reviewRow:row).next('tr.feedFooterReview');
-  const reviewId=reviewRow.find('[id^="reviewTextContainer"]').first().attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1]
-    ?? footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
+  const bodyId=reviewRow.find('[id^="reviewTextContainer"]').first().attr('id')?.match(/^reviewTextContainer(\d+)$/)?.[1];
+  const footerId=footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
+  if(bodyId && footerId && bodyId!==footerId){coverage.incomplete=true;continue;}
+  const reviewId=bodyId ?? footerId;
   const textId=text.attr('id')?.match(/review(\d+)$/)?.[1];
   if(textId && reviewId && textId!==reviewId){coverage.incomplete=true;continue;}
   const copy=text.clone();copy.find('br').replaceWith('\n');
@@ -179,8 +214,11 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   }
   const started=events.find(e=>e.id===id && e.verb==='started reading');
   const firstRating=started && events.filter(e=>e.id===id && e.verb==='rated a book' && e.time>=started.time).at(-1);
-  const readAt=transitioned ? (firstRating?.date || date) : book.readAt || archived.get(id)?.readAt || firstRating?.date;
-  if(!coverage.shelfVerified && !readAt){coverage.incomplete=true;continue;}
+  const existing=archived.has(id) || previous?.recent?.some(item=>item.bookId===id);
+  const direct=!transitioned && !existing && !started && rated && reviewId && (verifiedText || footerId)
+    ? newRatingDate(event,events,previous,coverage) : undefined;
+  const readAt=transitioned ? (firstRating?.date || date) : book.readAt || archived.get(id)?.readAt || firstRating?.date || direct;
+  if(!readAt && (!coverage.shelfVerified || !existing)){coverage.incomplete=true;continue;}
   if(transitioned && !coverage.shelfVerified)coverage.lastActivityAt=readAt;
   const {progress,activityStartedAt,...entry}=book;
   if(rated || (!book.rating && !book.displayRating)){
@@ -193,6 +231,7 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   }
   entry.link=reviewId?`https://www.goodreads.com/review/show/${reviewId}`:book.link || `https://www.goodreads.com/book/show/${id}`;
   entry.readAt=readAt || '';
+  if(direct)entry.readAtSource='first-rating';
   recent.push(entry);
   // A missing/truncated body can still confirm a rating. Never submit
   // previously saved text to the verifier as if it came from this fetch.

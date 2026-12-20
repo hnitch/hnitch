@@ -1023,3 +1023,89 @@ test('an inferred current book can finish, stop, or restart without reusing old 
  assert.equal(switched.current.bookId,'50');
  assert.equal(switched.recent[0].bookId,'43');
 });
+
+const emptyPublicShelf='<div id="shelves"><a href="/review/list/178629903?shelf=currently-reading">currently-reading‎ (0)</a></div>';
+const ratedDirectly=activityRow("55","December 19, 2026 23:37",
+ '<span id="freeTextContainerreview955">short but complete review</span>',3);
+const directEdition={bookId:'55',title:'A new book',author:'Author',readAt:'',rating:0,review:''};
+
+test('manual and scheduled sync recover a direct-to-read review even during a profile outage',async()=>{
+ const {readGoodreadsBooks}=await import('./update-profile.js');
+ const {bookNoteKey}=await import('./book-notes.js');
+ for(const manual of [undefined,'501'])for(const rendered of [true,false]){
+  const previous={...fallbackPrevious,current:null};
+  const coverage={lastSuccessAt:previousSuccess},observed=new Set();
+  const updates=activityTable(ratedDirectly+
+   activityRow('40','December 20, 2026 00:10',activityText('40','new text on an old review'))+
+   activityRow('41','December 13, 2026 21:00',activityText('41','old review')));
+  const result=await readGoodreadsBooks(previous,async id=>{assert.equal(id,'55');return directEdition},observed,coverage,manual,async url=>{
+   if(url.includes('delayable_user_show'))return updates;
+   if(url.includes('/user/show/'))return '';
+   throw Error('404');
+  },async()=>{if(rendered)return emptyPublicShelf;throw Error('browser unavailable')});
+  assert.equal(coverage.partial,!rendered);
+  assert.equal(coverage.shelfVerified,rendered);
+  assert.equal(coverage.shelfSource,rendered?'rendered-profile':undefined);
+  assert.equal(result.current,null);
+  assert.deepEqual(result.recent.map(x=>x.bookId),['55','41','40']);
+  assert.equal(result.recent[0].readAt,'December 19, 2026 23:37');
+  assert.equal(result.recent[0].readAtSource,'first-rating');
+  assert.equal(result.recent[0].review,'short but complete review');
+  assert.equal(result.recent[0].rating,3);
+  assert.equal(result.recent[2].readAt,'2026-12-12');
+  assert.ok(result.recent.every(book=>observed.has(bookNoteKey(book))));
+ }
+});
+
+test('old, mismatched, abandoned and unowned ratings do not fabricate new finishes',async()=>{
+ const {parsePublicGoodreads}=await import('./goodreads-fallback.js');
+ const previous={...fallbackPrevious,current:null};
+ const old=activityRow('40','2026-12-16',activityText('40','verified older review'));
+ for(const bad of [
+   ratedDirectly.replace('178629903','887766'),
+   ratedDirectly.replace('December 19, 2026 23:37','December 10, 2026 10:00'),
+   ratedDirectly.replace('stuff_Review955','stuff_Review854'),
+   ratedDirectly.replace('freeTextContainerreview955','freeTextContainerreview765'),
+   ratedDirectly+readingEvent('55','December 20, 2026 00:00','did not finish'),
+   ratedDirectly.replaceAll('p10','p0')
+ ]){
+  const result=parsePublicGoodreads('',activityTable(bad+old),previous,[directEdition],new Set(),{lastSuccessAt:previousSuccess});
+  assert.ok(!result.recent.some(b=>b.bookId==='55'));
+ }
+ const earlier={...previous,earlier:[{bookId:'55',title:'An old read',readAt:'2026-10-01'}]};
+ const result=parsePublicGoodreads('',activityTable(ratedDirectly),earlier,[directEdition],new Set(),{lastSuccessAt:previousSuccess});
+ assert.equal(result.recent.at(-1).readAt,'2026-10-01');
+ const edited=activityRow('55','December 20, 2026 00:00',activityText('55','an update'));
+ const duplicates=parsePublicGoodreads('',activityTable(edited+ratedDirectly),previous,[directEdition]);
+ assert.equal(duplicates.recent[0].review,'an update');
+ assert.equal(duplicates.recent[0].readAt,'December 19, 2026 23:37');
+});
+
+test('signed-out profile rendering validates the shelf owner, checks redirects and always closes',async()=>{
+ const {renderedProfile,profileUrl}=await import('./goodreads-profile.js');
+ for(const [url,html,success] of [[profileUrl,emptyPublicShelf,true],[profileUrl,emptyPublicShelf.replace('178629903','999'),false],
+    ['https://www.goodreads.com/user/sign_in',emptyPublicShelf,false],[profileUrl,'<p>Unable to load</p>',false]]){
+  let closed=false;
+  const page={goto:async to=>assert.equal(to,profileUrl),waitForFunction:async()=>{},url:()=>url,content:async()=>html};
+  const result=await renderedProfile({launch:async opts=>{
+   assert.equal(opts.env.GITHUB_TOKEN,undefined);
+   assert.equal(opts.userDataDir,undefined);
+   return {newPage:async()=>page,close:async()=>{closed=true}};
+  }});
+  assert.equal(Boolean(result),success);
+  assert.equal(closed,true);
+ }
+});
+
+test('a late public update can recover from the rendered profile after the activity request fails',async()=>{
+ const {readGoodreadsBooks}=await import('./update-profile.js');
+ const coverage={lastSuccessAt:'2026-12-20T10:00:00Z'};
+ const prior={current:null,recent:[fallbackPrevious.recent[0]]};
+ const result=await readGoodreadsBooks(prior,async()=>directEdition,new Set(),coverage,undefined,
+   async()=>{throw Error('offline')},async({needActivity})=>{
+    assert.equal(needActivity,true);
+    return emptyPublicShelf+activityTable(ratedDirectly+activityRow('41','2026-12-13',activityText('41','old title')));
+   });
+ assert.equal(result.recent[0].bookId,'55');
+ assert.equal(coverage.partial,false);
+});

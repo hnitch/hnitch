@@ -7,7 +7,8 @@ import {visible, observeMusic, musicChoice} from './music-status.js';
 import {finishedShelf} from './finished-books.js';
 import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
-import { goodreadsReview, statedFractionalRating, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
+import {profileUrl, renderedProfile} from "./goodreads-profile.js";
+import { hasPublicShelf, goodreadsReview, statedFractionalRating, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -249,7 +250,7 @@ export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText, previou
   };
 }
 
-export async function readGoodreadsBooks(previous, readEdition, observedReviews, coverage, reviewRun, fetchFeed = fetchText) {
+export async function readGoodreadsBooks(previous, readEdition, observedReviews, coverage, reviewRun, fetchFeed = fetchText, render = fetchFeed === fetchText ? renderedProfile : null) {
   try {
     const books = await readGoodreadsRss(reviewRun, fetchFeed, previous, coverage);
     coverage.readShelfFetched = true;
@@ -261,11 +262,22 @@ export async function readGoodreadsBooks(previous, readEdition, observedReviews,
   // The profile shell can fail or return a blank HTTP 202 while the activity
   // table still contains dated, account-specific reviews.
   const options = {bypassCache:Boolean(reviewRun)};
-  const [profile, updates] = await Promise.all([
-    fetchFeed("https://www.goodreads.com/user/show/178629903-haarshaan",options).catch(() => ""),
-    fetchFeed("https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false",options),
+  const [shell, updates] = await Promise.all([
+    fetchFeed(profileUrl,options).catch(() => ""),
+    fetchFeed("https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false",options).catch(() => ""),
   ]);
-  return publicGoodreads(profile, updates, previous, readEdition, observedReviews, coverage);
+  const needActivity=!updates.includes("newsfeedUpdates");
+  let profile=shell;
+  if(render && (!hasPublicShelf(shell,updates) || needActivity)){
+    try{
+      profile=await render({needActivity}) || shell;
+    }catch(error){
+      console.warn("Goodreads public shelf did not render (" + error.name + "). Checking dated activity.");
+    }
+  }
+  const books=await publicGoodreads(profile, needActivity ? profile : updates, previous, readEdition, observedReviews, coverage);
+  if(coverage.shelfVerified)coverage.shelfSource=profile===shell?"public-profile":"rendered-profile";
+  return books;
 }
 
 async function readGoodreadsEdition(id) {
@@ -1498,6 +1510,7 @@ async function main() {
   if (goodreadsResult.fresh) {
     gr.confirmed = Boolean(coverage.readShelfFetched);
     if (coverage.currentFromActivity) gr.currentSource = "activity";
+    if (coverage.shelfSource) gr.shelfSource = coverage.shelfSource;
     if (!gr.confirmed) gr.observedReviews = [...observedReviews];
     if (coverage.partial) gr.missing = !coverage.readShelfFetched && !coverage.shelfVerified
       ? "current shelf" : coverage.readShelfFetched ? "reading progress" : "some reviews";
