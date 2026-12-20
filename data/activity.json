@@ -497,13 +497,13 @@
     ]
   },
   "appleMusic": {
-    "title": "TNT",
-    "artist": "CORTIS",
-    "album": "GREENGREEN - EP",
-    "link": "https://music.apple.com/us/album/tnt/1887671065?i=1887671066&uo=4",
+    "title": "waiting for a listening update",
+    "artist": "no verified playback available",
+    "album": "",
+    "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
-    "source": "apple-history",
-    "playbackState": "recent",
+    "source": "unavailable",
+    "playbackState": "unknown",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -516,7 +516,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-20T10:35:43.946Z",
+    "outageSince": "2026-12-20T14:26:00.940Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -528,16 +528,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T10:35:43.946Z",
-  "lastSignalRenderAt": "2026-12-20T10:55:49.392Z",
+  "updatedAt": "2026-12-20T14:26:00.940Z",
+  "lastSignalRenderAt": "2026-12-20T14:26:00.940Z",
   "feedChecks": {
-    "checkedAt": "2026-12-20T14:15:45.284Z",
+    "checkedAt": "2026-12-20T14:26:01.029Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-20T14:15:45.284Z",
+        "checkedAt": "2026-12-20T14:26:01.029Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50636106939",
+        "runId": "50637186368",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -552,15 +552,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-20T14:15:45.284Z",
-        "lastSuccessAt": "2026-12-20T14:15:45.284Z",
+        "checkedAt": "2026-12-20T14:26:01.029Z",
+        "lastSuccessAt": "2026-12-20T14:26:01.029Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "ok",
-        "checkedAt": "2026-12-20T14:15:45.284Z",
-        "lastSuccessAt": "2026-12-20T14:15:45.284Z",
-        "changed": false
+        "status": "delayed",
+        "checkedAt": "2026-12-20T14:26:01.029Z",
+        "lastSuccessAt": "2026-12-20T14:15:45.284Z"
       },
       "instagram": {
         "status": "cached",
