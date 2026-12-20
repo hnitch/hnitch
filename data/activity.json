@@ -16,7 +16,15 @@
         "readAt": "December 19, 2026 23:37",
         "review": "romeo and juliet but throw in a couple of vampires to spice things up a little… i mean i’m always down for vampires. was this life changing ? noooo but was entertaining tho",
         "ratingSource": "public-stars",
-        "readAtSource": "first-rating"
+        "readAtSource": "first-rating",
+        "bookNote": {
+          "key": "7042bcf24a3c02f583689f73710fe89f016c85fb4884a0a1de6c5d76a179e1eb",
+          "labels": [
+            "always down for vampires",
+            "life changing , noooo",
+            "entertaining tho"
+          ]
+        }
       },
       {
         "bookId": "222369481",
@@ -532,7 +540,7 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T16:46:22.434Z",
+  "updatedAt": "2026-12-20T17:02:08.470Z",
   "lastSignalRenderAt": "2026-12-20T16:46:22.434Z",
   "feedChecks": {
     "checkedAt": "2026-12-20T16:56:02.987Z",
