@@ -497,16 +497,15 @@
     ]
   },
   "appleMusic": {
-    "title": "Blue Hour",
-    "artist": "TOMORROW X TOGETHER",
-    "album": "minisode1 : Blue Hour - EP",
-    "link": "https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&uo=4",
+    "title": "ACAI",
+    "artist": "CORTIS",
+    "album": "GREENGREEN - EP",
+    "link": "https://music.apple.com/us/album/acai/1887671065?i=1887671068&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
     "isNowPlaying": false,
-    "observedAt": null,
-    "stale": true
+    "observedAt": null
   },
   "instagram": {
     "username": "hnitch",
@@ -517,7 +516,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-19T05:30:39.393Z",
+    "trackSince": "2026-12-20T10:15:44.650Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -529,16 +528,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T05:35:45.326Z",
-  "lastSignalRenderAt": "2026-12-20T05:55:41.155Z",
+  "updatedAt": "2026-12-20T10:15:44.650Z",
+  "lastSignalRenderAt": "2026-12-20T10:15:44.650Z",
   "feedChecks": {
-    "checkedAt": "2026-12-20T10:05:43.169Z",
+    "checkedAt": "2026-12-20T10:15:44.817Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-20T10:05:43.169Z",
+        "checkedAt": "2026-12-20T10:15:44.817Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50611168300",
+        "runId": "50612161104",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -553,15 +552,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-20T10:05:43.169Z",
-        "lastSuccessAt": "2026-12-20T10:05:43.169Z",
+        "checkedAt": "2026-12-20T10:15:44.817Z",
+        "lastSuccessAt": "2026-12-20T10:15:44.817Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-20T10:05:43.169Z",
-        "lastSuccessAt": "2026-12-20T10:05:43.169Z",
-        "changed": false
+        "checkedAt": "2026-12-20T10:15:44.817Z",
+        "lastSuccessAt": "2026-12-20T10:15:44.817Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
