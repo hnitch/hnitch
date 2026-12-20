@@ -1109,3 +1109,78 @@ test('a late public update can recover from the rendered profile after the activ
  assert.equal(result.recent[0].bookId,'55');
  assert.equal(coverage.partial,false);
 });
+
+function gridSample(shelf, ids) {
+ const cards=ids.map(id=>`<div class="gr_grid_book_container"><a href="https://www.goodreads.com/review/show/9${id}?utm_source=grid_widget"><img alt="reader's pick" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1000l/${id}._SY75_.jpg"></a></div>`).join('');
+ const grid=`<h2><a href="https://www.goodreads.com/review/list/178629903-haarshaan?shelf=${shelf}&amp;utm_source=grid_widget">Books</a></h2>
+  <div class="gr_grid_container">${cards}<br><a class="gr_grid_branding" href="/user/show/178629903-haarshaan">haarshaan's books</a></div>`;
+ const encoded=JSON.stringify(grid).slice(1,-1).replaceAll("'","\\'").replaceAll('</','<\\/');
+ return `  var widget_code = '${encoded}'\n  var widget_div = document.getElementById('gr_grid_widget_')`;
+}
+
+test('only complete, correctly identified Goodreads widgets can confirm an empty or occupied shelf',async()=>{
+ const {parseGrid}=await import('./goodreads-widget.js');
+ const reading=gridSample('currently-reading',['55']);
+ const empty=gridSample('currently-reading',[]);
+ assert.deepEqual(parseGrid(empty,'currently-reading'),[]);
+ assert.deepEqual(parseGrid(reading,'currently-reading'),[{bookId:'55',reviewId:'955'}]);
+ for(const invalid of ['', '<title>Sign in</title>', empty.replace('178629903','1786299039'),
+  empty.replace('/user/show/178629903','/user/show/111'),reading.replace('i.gr-assets.com','other.invalid'),
+  reading.replace('gr_grid_book_container','unknown'),empty.replace('gr_grid_branding','broken'),
+  gridSample('read',[]),gridSample('currently-reading',['55','55']),empty.split('\n')[0]]){
+  assert.equal(parseGrid(invalid,'currently-reading'),undefined);
+ }
+});
+
+test('verified widgets supply the currently reading card, date-read order and exact review coverage for both triggers',async()=>{
+ const {readGoodreadsBooks}=await import('./update-profile.js');
+ const {bookNoteKey}=await import('./book-notes.js');
+ const {finishedShelf}=await import('./finished-books.js');
+ for(const manual of [undefined,'42']){
+  const previous={...fallbackPrevious,current:null};
+  const coverage={lastSuccessAt:previousSuccess}, observed=new Set(),requests=[];
+  const fetchFeed=async(url,options)=>{
+   requests.push(url);
+   assert.equal(options.bypassCache,!!manual);
+   if(url.includes('delayable_user_show'))return activityTable(ratedDirectly+
+    activityRow('41','2026-12-13',activityText('41','a longer text'))+
+    activityRow('40','2026-12-12',activityText('40','another review')));
+   const params=new URL(url).searchParams;
+   assert.equal(params.get('order'),'d');
+   if(params.get('shelf')==='read'){
+    assert.equal(params.get('sort'),'date_read');
+    return gridSample('read',['41','55','40']);
+   }
+   return gridSample('currently-reading',['77']);
+  };
+  const edition=async id=>id==='77'?{bookId:id,title:'Now reading',author:'Someone'}:directEdition;
+  const shelf=await readGoodreadsBooks(previous,edition,observed,coverage,manual,fetchFeed,async()=>assert.fail('unexpected browser'));
+  assert.equal(requests.length,3);
+  assert.equal(coverage.shelfSource,'shelf-widget');
+  assert.equal(coverage.partial,false);
+  assert.equal(shelf.current.title,'Now reading');
+  assert.ok(shelf.current.readingSessionId);
+  assert.deepEqual(shelf.recent.map(b=>b.bookId),['41','55','40']);
+  assert.deepEqual(finishedShelf(shelf.recent,shelf,shelf.current.bookId,shelf.readOrder).recent,shelf.recent);
+  assert.deepEqual([...observed].sort(),shelf.recent.map(bookNoteKey).sort());
+  const updated=await readGoodreadsBooks({...shelf,current:{...shelf.current,progress:{page:40}}},edition,
+    new Set(),{},manual,fetchFeed);
+  assert.equal(updated.current.readingSessionId,shelf.current.readingSessionId);
+  assert.equal(updated.current.progress.page,40);
+ }
+});
+
+test('an empty grid confirms between books while a mismatched review never enters AI verification',async()=>{
+ const {readGoodreadsBooks}=await import('./update-profile.js');
+ const coverage={},observed=new Set();
+ const shelf=await readGoodreadsBooks(fallbackPrevious,async()=>directEdition,observed,coverage,undefined,async url=>{
+  if(url.includes('delayable_user_show'))return activityTable(ratedDirectly);
+  if(url.includes('shelf=read'))return gridSample('read',['55','41','40']).replace('review/show/955','review/show/123');
+  return gridSample('currently-reading',[]);
+ });
+ assert.equal(shelf.current,null);
+ assert.deepEqual(shelf.recent,fallbackPrevious.recent);
+ assert.equal(observed.size,0);
+ assert.equal(coverage.shelfVerified,true);
+ assert.equal(coverage.partial,true);
+});

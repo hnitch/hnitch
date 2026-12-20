@@ -8,6 +8,7 @@ import {finishedShelf} from './finished-books.js';
 import { isDeepStrictEqual } from "node:util";
 import { fetchWithRetry } from "./fetch-retry.js";
 import {profileUrl, renderedProfile} from "./goodreads-profile.js";
+import {readGrid} from "./goodreads-widget.js";
 import { hasPublicShelf, goodreadsReview, statedFractionalRating, parseEdition, publicGoodreads, refreshGoodreadsMetadata } from "./goodreads-fallback.js";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -251,32 +252,37 @@ export async function readGoodreadsRss(reviewRun, fetchFeed = fetchText, previou
 }
 
 export async function readGoodreadsBooks(previous, readEdition, observedReviews, coverage, reviewRun, fetchFeed = fetchText, render = fetchFeed === fetchText ? renderedProfile : null) {
-  try {
-    const books = await readGoodreadsRss(reviewRun, fetchFeed, previous, coverage);
-    coverage.readShelfFetched = true;
-    coverage.partial = Boolean(coverage.progressUnavailable && books.current);
-    return books;
-  } catch {
-    console.warn("Goodreads RSS unavailable; checking public profile updates.");
-  }
-  // The profile shell can fail or return a blank HTTP 202 while the activity
-  // table still contains dated, account-specific reviews.
+  // The public grids provide shelf membership and date-read order. Only
+  // account-owned activity or genuine RSS can confirm the full review text.
   const options = {bypassCache:Boolean(reviewRun)};
-  const [shell, updates] = await Promise.all([
-    fetchFeed(profileUrl,options).catch(() => ""),
+  const [current, read, updates] = await Promise.all([
+    readGrid("currently-reading",fetchFeed,options),
+    readGrid("read",fetchFeed,options),
     fetchFeed("https://www.goodreads.com/user/delayable_user_show/178629903?csm_scope=delayable_user_show&skip_cache=false",options).catch(() => ""),
   ]);
   const needActivity=!updates.includes("newsfeedUpdates");
+  if(!current || !read || needActivity){
+    try {
+      const books = await readGoodreadsRss(reviewRun, fetchFeed, previous, coverage);
+      coverage.readShelfFetched = true;
+      coverage.partial = Boolean(coverage.progressUnavailable && books.current);
+      return books;
+    } catch {
+      console.warn("Goodreads RSS unavailable; checking public profile updates.");
+    }
+  }
+  const shell=current && !needActivity ? "" : await fetchFeed(profileUrl,options).catch(() => "");
   let profile=shell;
-  if(render && (!hasPublicShelf(shell,updates) || needActivity)){
+  if(render && ((!current && !hasPublicShelf(shell,updates)) || needActivity)){
     try{
       profile=await render({needActivity}) || shell;
     }catch(error){
       console.warn("Goodreads public shelf did not render (" + error.name + "). Checking dated activity.");
     }
   }
-  const books=await publicGoodreads(profile, needActivity ? profile : updates, previous, readEdition, observedReviews, coverage);
-  if(coverage.shelfVerified)coverage.shelfSource=profile===shell?"public-profile":"rendered-profile";
+  const shelves={current:current ? current[0]?.bookId ?? null : undefined,read};
+  const books=await publicGoodreads(profile, needActivity ? profile : updates, previous, readEdition, observedReviews, coverage,shelves);
+  if(coverage.shelfVerified)coverage.shelfSource=current?"shelf-widget":profile===shell?"public-profile":"rendered-profile";
   return books;
 }
 
@@ -1552,7 +1558,7 @@ async function renderCached() {
   const snapshot = await readPrevious();
   const beforeEditions = JSON.stringify(snapshot);
   const oldSlots = new Map(snapshot.goodreads.recent.map((book,index)=>[book.bookId,index]));
-  const finished=finishedShelf(snapshot.goodreads.recent,snapshot.goodreads,snapshot.goodreads.current?.bookId);
+  const finished=finishedShelf(snapshot.goodreads.recent,snapshot.goodreads,snapshot.goodreads.current?.bookId,snapshot.goodreads.readOrder);
   if(!finished.earlier)delete snapshot.goodreads.earlier;
   Object.assign(snapshot.goodreads,finished);
   applyBookEditions(snapshot.goodreads, await readBookEditions());

@@ -141,7 +141,7 @@ function bookFromStart(start,edition) {
 
 // A reader can go straight to Read. Use the first dated rating only for
 // a new book, never to reorder an existing review when its text changes.
-function newRatingDate(event,events,previous,coverage) {
+function newRatingDate(event,events,previous,coverage,listed) {
  const same=events.filter(e=>e.id===event.id);
  if(same.some(e=>e.verb==='did not finish'))return;
  const first=same.at(-1);
@@ -149,14 +149,14 @@ function newRatingDate(event,events,previous,coverage) {
  // That check's wall time must not disqualify a delayed new rating.
  const latest=latestTime(...(previous?.recent||[]).map(book=>book.readAt));
  const baseline=Number.isFinite(latest)?latest:latestTime(coverage.lastSuccessAt);
- if(first.time>baseline && first.verb==='rated a book')return first.date;
+ if((listed || first.time>baseline) && first.verb==='rated a book')return first.date;
 }
 
-export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews = new Set(), coverage = {}) {
+export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadata = [], observedReviews = new Set(), coverage = {}, shelves = {}) {
  const profile=load(profileHtml || ''), updates=load(updatesHtml || '');
  const events=ownedActivity(updates);
  const known=new Map([...metadata,previous?.current,...(previous?.recent||[])].filter(Boolean).map(b=>[b.bookId,b]));
- const shelfId=profileShelf(profile,updates);
+ const shelfId=shelves.current===undefined?profileShelf(profile,updates):shelves.current;
  coverage.shelfVerified=shelfId===null || known.has(shelfId);
  let current=coverage.shelfVerified ? (shelfId ? {...known.get(shelfId)} : null) : previous?.current ?? null;
  if(current && coverage.shelfVerified){
@@ -194,6 +194,8 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   const footerId=footer.attr('id')?.match(/^update_comment_stuff_Review(\d+)$/)?.[1];
   if(bodyId && footerId && bodyId!==footerId){coverage.incomplete=true;continue;}
   const reviewId=bodyId ?? footerId;
+  const listed=shelves.read?.find(item=>item.bookId===id);
+  if(listed && reviewId && listed.reviewId!==reviewId){coverage.incomplete=true;continue;}
   const textId=text.attr('id')?.match(/review(\d+)$/)?.[1];
   if(textId && reviewId && textId!==reviewId){coverage.incomplete=true;continue;}
   const copy=text.clone();copy.find('br').replaceWith('\n');
@@ -215,8 +217,10 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   const started=events.find(e=>e.id===id && e.verb==='started reading');
   const firstRating=started && events.filter(e=>e.id===id && e.verb==='rated a book' && e.time>=started.time).at(-1);
   const existing=archived.has(id) || previous?.recent?.some(item=>item.bookId===id);
-  const direct=!transitioned && !existing && !started && rated && reviewId && (verifiedText || footerId)
-    ? newRatingDate(event,events,previous,coverage) : undefined;
+  // A dated review and matching shelf entry can also confirm an unrated read.
+  const direct=!transitioned && !existing && !started && (rated || (listed && verifiedText)) &&
+    reviewId && (verifiedText || footerId) && (!shelves.read || listed)
+    ? newRatingDate(event,events,previous,coverage,listed) : undefined;
   const readAt=transitioned ? (firstRating?.date || date) : book.readAt || archived.get(id)?.readAt || firstRating?.date || direct;
   if(!readAt && (!coverage.shelfVerified || !existing)){coverage.incomplete=true;continue;}
   if(transitioned && !coverage.shelfVerified)coverage.lastActivityAt=readAt;
@@ -252,17 +256,33 @@ export function parsePublicGoodreads(profileHtml, updatesHtml, previous, metadat
   }
   coverage.currentFromActivity=current?.bookId===start.id && current.activityStartedAt===start.date;
  }
- if(!recent.length && !coverage.currentFromActivity && !ended && !(coverage.shelfVerified && events.length))
+ if(!recent.length && !coverage.currentFromActivity && !ended && !(coverage.shelfVerified && (events.length || shelves.current!==undefined)))
   throw Error('No verifiable Goodreads activity for this shelf');
  for(const book of previous?.recent||[])if(!recent.some(b=>b.bookId===book.bookId)&&book.bookId!==current?.bookId)recent.push(book);
- const result={current,...finishedShelf(recent,previous,current?.bookId)};
+ // Never reorder from a short or mismatched grid. Every displayed slot must
+ // correspond to the same edition and review as the activity or saved card.
+ const top=shelves.read?.slice(0,4);
+ let readOrder;
+ if(top){
+  if(top.length===Math.min(4,recent.length) && top.every(({bookId,reviewId})=>
+    recent.some(b=>b.bookId===bookId && b.link==='https://www.goodreads.com/review/show/'+reviewId))){
+   readOrder=top.map(b=>b.bookId);
+  }else coverage.incomplete=true;
+ }
+ if(!readOrder && previous?.readOrder?.length &&
+    previous.readOrder.every(id=>recent.some(b=>b.bookId===id)) &&
+    recent.every(b=>previous.readOrder.includes(b.bookId) || archived.has(b.bookId))){
+  readOrder=previous.readOrder;
+ }
+ const result={current,...finishedShelf(recent,previous,current?.bookId,readOrder)};
+ if(readOrder)result.readOrder=readOrder;
  coverage.partial=!coverage.shelfVerified || !!coverage.incomplete || result.recent.some(book=>!observedReviews.has(bookNoteKey(book)));
  return result;
 }
 
-export function fallbackBookIds(profileHtml, updatesHtml) {
+export function fallbackBookIds(profileHtml, updatesHtml, shelves = {}) {
  const p=load(profileHtml || ''), u=load(updatesHtml || '');
- const shelf=profileShelf(p,u), events=ownedActivity(u);
+ const shelf=shelves.current===undefined?profileShelf(p,u):shelves.current, events=ownedActivity(u);
  const ids=[shelf===undefined?openStart(events)?.id:shelf,...events.filter(e=>e.verb==='rated a book').map(e=>e.id)];
  return [...new Set(ids.filter(Boolean))];
 }
@@ -294,13 +314,13 @@ export function parseEdition(html, id) {
  };
 }
 
-export async function publicGoodreads(profile, updates, previous, readEdition, observedReviews, coverage = {}) {
+export async function publicGoodreads(profile, updates, previous, readEdition, observedReviews, coverage = {}, shelves = {}) {
  const known = new Set([previous?.current, ...(previous?.recent || [])].filter(Boolean).map(book => String(book.bookId)));
- const metadata = await Promise.all(fallbackBookIds(profile, updates).filter(id => !known.has(id)).map(async id=>{
+ const metadata = await Promise.all(fallbackBookIds(profile, updates,shelves).filter(id => !known.has(id)).map(async id=>{
   try {return await readEdition(id);}
   catch {coverage.incomplete=true;return null;}
  }));
- return parsePublicGoodreads(profile, updates, previous, metadata, observedReviews, coverage);
+ return parsePublicGoodreads(profile, updates, previous, metadata, observedReviews, coverage,shelves);
 }
 
 function hasPublicationMonth(value) {
