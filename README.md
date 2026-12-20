@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-19T16:05:46.403Z" format="relative" format-style="long" title="2026-12-19T16:05:46.403Z">13 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-20T05:25:44.476Z" format="relative" format-style="long" title="2026-12-20T05:25:44.476Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-20T05:35:45.326Z" format="relative" format-style="long" title="2026-12-20T05:35:45.326Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-20T05:35:45.508Z" format="relative" format-style="long" title="2026-12-20T05:35:45.508Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=9a1769a94e" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=445788507e" width="100%" alt="last played Blue Hour by TOMORROW X TOGETHER" /></picture></a>
+<a href="https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=ca401dce8b" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=222806abc2" width="100%" alt="last played Blue Hour by TOMORROW X TOGETHER" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
