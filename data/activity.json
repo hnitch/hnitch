@@ -497,10 +497,10 @@
     ]
   },
   "appleMusic": {
-    "title": "My Moon My Man",
-    "artist": "FINNEAS",
-    "album": "My Moon My Man - Single",
-    "link": "https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&uo=4",
+    "title": "TNT",
+    "artist": "CORTIS",
+    "album": "GREENGREEN - EP",
+    "link": "https://music.apple.com/us/album/tnt/1887671065?i=1887671066&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -516,7 +516,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-20T10:25:45.273Z",
+    "trackSince": "2026-12-20T10:35:43.946Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -528,16 +528,16 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-20T10:25:45.273Z",
-  "lastSignalRenderAt": "2026-12-20T10:25:45.273Z",
+  "updatedAt": "2026-12-20T10:35:43.946Z",
+  "lastSignalRenderAt": "2026-12-20T10:35:43.946Z",
   "feedChecks": {
-    "checkedAt": "2026-12-20T10:25:45.610Z",
+    "checkedAt": "2026-12-20T10:35:44.044Z",
     "sources": {
       "goodreads": {
         "status": "partial",
-        "checkedAt": "2026-12-20T10:25:45.610Z",
+        "checkedAt": "2026-12-20T10:35:44.044Z",
         "lastSuccessAt": "2026-12-14T17:10:35.957Z",
-        "runId": "50613145109",
+        "runId": "50614108379",
         "shelfCheckedAt": "2026-12-14T17:10:35.957Z",
         "confirmed": false,
         "observedReviews": [
@@ -552,14 +552,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-20T10:25:45.610Z",
-        "lastSuccessAt": "2026-12-20T10:25:45.610Z",
+        "checkedAt": "2026-12-20T10:35:44.044Z",
+        "lastSuccessAt": "2026-12-20T10:35:44.044Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-20T10:25:45.610Z",
-        "lastSuccessAt": "2026-12-20T10:25:45.610Z",
+        "checkedAt": "2026-12-20T10:35:44.044Z",
+        "lastSuccessAt": "2026-12-20T10:35:44.044Z",
         "changed": true
       },
       "instagram": {

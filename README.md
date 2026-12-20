@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-20T10:25:45.273Z" format="relative" format-style="long" title="2026-12-20T10:25:45.273Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-20T10:25:45.610Z" format="relative" format-style="long" title="2026-12-20T10:25:45.610Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-20T10:35:43.946Z" format="relative" format-style="long" title="2026-12-20T10:35:43.946Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Goodreads partially synced">feeds checked</span> · <relative-time datetime="2026-12-20T10:35:44.044Z" format="relative" format-style="long" title="2026-12-20T10:35:44.044Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/us/album/my-moon-my-man/6836975780?i=6836975962&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=168dd49e09" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=d07f2f0e85" width="100%" alt="last played My Moon My Man by FINNEAS" /></picture></a>
+<a href="https://music.apple.com/us/album/tnt/1887671065?i=1887671066&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=9e7175b61b" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=fa17208f68" width="100%" alt="last played TNT by CORTIS" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>
