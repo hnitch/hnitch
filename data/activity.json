@@ -543,14 +543,14 @@
   "updatedAt": "2026-12-20T17:25:41.231Z",
   "lastSignalRenderAt": "2026-12-20T17:45:44.404Z",
   "feedChecks": {
-    "checkedAt": "2026-12-21T16:10:51.074Z",
+    "checkedAt": "2026-12-21T16:21:02.291Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-21T16:10:51.074Z",
-        "lastSuccessAt": "2026-12-21T16:10:51.074Z",
-        "runId": "50842624512",
-        "shelfCheckedAt": "2026-12-21T16:10:51.074Z",
+        "checkedAt": "2026-12-21T16:21:02.291Z",
+        "lastSuccessAt": "2026-12-21T16:21:02.291Z",
+        "runId": "50844661982",
+        "shelfCheckedAt": "2026-12-21T16:21:02.291Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -565,14 +565,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-21T16:10:51.074Z",
-        "lastSuccessAt": "2026-12-21T16:10:51.074Z",
+        "checkedAt": "2026-12-21T16:21:02.291Z",
+        "lastSuccessAt": "2026-12-21T16:21:02.291Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-21T16:10:51.074Z",
-        "lastSuccessAt": "2026-12-21T16:10:51.074Z",
+        "checkedAt": "2026-12-21T16:21:02.291Z",
+        "lastSuccessAt": "2026-12-21T16:21:02.291Z",
         "changed": false
       },
       "instagram": {
@@ -597,9 +597,9 @@
   "metadataChecks": {
     "goodreads": {
       "221018153": "2026-12-20T16:46:22.423Z",
-      "222369481": "2026-12-20T16:15:34.491Z",
-      "240370688": "2026-12-20T16:15:34.491Z",
-      "249246551": "2026-12-20T16:15:34.491Z"
+      "222369481": "2026-12-21T16:20:56.149Z",
+      "240370688": "2026-12-21T16:20:56.149Z",
+      "249246551": "2026-12-21T16:20:56.149Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/avengers-doomsday/": "2026-12-21T12:30:39.433Z",
