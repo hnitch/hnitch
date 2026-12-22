@@ -150,11 +150,11 @@
       {
         "title": "Avengers: Doomsday",
         "year": "2026",
-        "rating": 4,
+        "rating": 3,
         "liked": false,
         "link": "https://letterboxd.com/hnitch/film/avengers-doomsday/",
         "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
-        "review": "",
+        "review": "i lovee a good villain but we need another movie just for context… unless secret wars is a prequel we ain’t getting it",
         "watchedDate": "2026-12-19",
         "releaseDate": "2026-12-15"
       },
@@ -204,7 +204,7 @@
         "link": "https://letterboxd.com/hnitch/film/avengers-doomsday/",
         "date": "2026-12-19",
         "firstWatch": true,
-        "rating": 4
+        "rating": 3
       },
       {
         "link": "https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/",
@@ -540,17 +540,17 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-22T04:11:08.242Z",
-  "lastSignalRenderAt": "2026-12-22T04:31:08.608Z",
+  "updatedAt": "2026-12-22T08:31:05.586Z",
+  "lastSignalRenderAt": "2026-12-22T08:31:05.586Z",
   "feedChecks": {
-    "checkedAt": "2026-12-22T08:21:04.809Z",
+    "checkedAt": "2026-12-22T08:31:05.919Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-22T08:21:04.809Z",
-        "lastSuccessAt": "2026-12-22T08:21:04.809Z",
-        "runId": "51009380603",
-        "shelfCheckedAt": "2026-12-22T08:21:04.809Z",
+        "checkedAt": "2026-12-22T08:31:05.919Z",
+        "lastSuccessAt": "2026-12-22T08:31:05.919Z",
+        "runId": "51011216173",
+        "shelfCheckedAt": "2026-12-22T08:31:05.919Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -565,13 +565,13 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-22T08:21:04.809Z",
-        "lastSuccessAt": "2026-12-22T08:21:04.809Z",
-        "changed": false
+        "checkedAt": "2026-12-22T08:31:05.919Z",
+        "lastSuccessAt": "2026-12-22T08:31:05.919Z",
+        "changed": true
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-22T08:21:04.809Z",
+        "checkedAt": "2026-12-22T08:31:05.919Z",
         "lastSuccessAt": "2026-12-22T04:00:46.452Z"
       },
       "instagram": {

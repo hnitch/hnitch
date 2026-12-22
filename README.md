@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T04:11:08.242Z" format="relative" format-style="long" title="2026-12-22T04:11:08.242Z">4 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T08:21:04.809Z" format="relative" format-style="long" title="2026-12-22T08:21:04.809Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T08:31:05.586Z" format="relative" format-style="long" title="2026-12-22T08:31:05.586Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T08:31:05.919Z" format="relative" format-style="long" title="2026-12-22T08:31:05.919Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -52,7 +52,7 @@
 
 <br/>
 
-<a href="https://letterboxd.com/hnitch/film/avengers-doomsday/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=009f6ecc5d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=b024644c14" width="100%" alt="Watched: Avengers: Doomsday" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/avengers-doomsday/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=220a9427cc" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=5571164cba" width="100%" alt="Watched: Avengers: Doomsday" /></picture></a>
 
 <a href="https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2-mobile.svg?v=57e46362b2" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2.svg?v=1c65436cde" width="100%" alt="Watched: The Hunger Games: Sunrise on the Reaping" /></picture></a>
 
