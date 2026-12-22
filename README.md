@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T16:31:08.185Z" format="relative" format-style="long" title="2026-12-22T16:31:08.185Z">10 minutes ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T16:41:28.794Z" format="relative" format-style="long" title="2026-12-22T16:41:28.794Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T16:51:10.237Z" format="relative" format-style="long" title="2026-12-22T16:51:10.237Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T16:51:10.460Z" format="relative" format-style="long" title="2026-12-22T16:51:10.460Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -36,7 +36,7 @@
 
 <a href="https://www.goodreads.com/book/show/243806883-bat-eater"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=6138616252" /><img src="./assets/activity/goodreads-current.svg?v=671b177a69" width="100%" alt="currently reading Bat Eater" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=4de718043d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=13f98fa522" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=2550d17adb" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=665c4a3e4b" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8912507648"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=cf49319829" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=7c35751bf7" width="100%" alt="Read: Blood Over Bright Haven" /></picture></a>
 
