@@ -509,16 +509,15 @@
     ]
   },
   "appleMusic": {
-    "title": "Blue Hour",
-    "artist": "TOMORROW X TOGETHER",
-    "album": "minisode1 : Blue Hour - EP",
-    "link": "https://music.apple.com/us/album/blue-hour/1533454951?i=1533455293&uo=4",
+    "title": "waiting for a listening update",
+    "artist": "no verified playback available",
+    "album": "",
+    "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
-    "source": "apple-history",
-    "playbackState": "recent",
+    "source": "unavailable",
+    "playbackState": "unknown",
     "isNowPlaying": false,
-    "observedAt": null,
-    "stale": true
+    "observedAt": null
   },
   "instagram": {
     "username": "hnitch",
@@ -529,7 +528,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2026-12-20T17:25:41.231Z",
+    "outageSince": "2026-12-22T04:11:08.242Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -541,17 +540,17 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-21T17:30:47.828Z",
-  "lastSignalRenderAt": "2026-12-21T17:50:43.202Z",
+  "updatedAt": "2026-12-22T04:11:08.242Z",
+  "lastSignalRenderAt": "2026-12-22T04:11:08.242Z",
   "feedChecks": {
-    "checkedAt": "2026-12-22T04:00:46.452Z",
+    "checkedAt": "2026-12-22T04:11:08.615Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-22T04:00:46.452Z",
-        "lastSuccessAt": "2026-12-22T04:00:46.452Z",
-        "runId": "50968067215",
-        "shelfCheckedAt": "2026-12-22T04:00:46.452Z",
+        "checkedAt": "2026-12-22T04:11:08.615Z",
+        "lastSuccessAt": "2026-12-22T04:11:08.615Z",
+        "runId": "50969585733",
+        "shelfCheckedAt": "2026-12-22T04:11:08.615Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -566,15 +565,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-22T04:00:46.452Z",
-        "lastSuccessAt": "2026-12-22T04:00:46.452Z",
+        "checkedAt": "2026-12-22T04:11:08.615Z",
+        "lastSuccessAt": "2026-12-22T04:11:08.615Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "ok",
-        "checkedAt": "2026-12-22T04:00:46.452Z",
-        "lastSuccessAt": "2026-12-22T04:00:46.452Z",
-        "changed": false
+        "status": "delayed",
+        "checkedAt": "2026-12-22T04:11:08.615Z",
+        "lastSuccessAt": "2026-12-22T04:00:46.452Z"
       },
       "instagram": {
         "status": "cached",
