@@ -3,7 +3,7 @@
   <br/><br/>
   <img src="https://hnitch-discord-card.haarshaan.workers.dev/visitors.svg?v=2" height="28" alt="visitors" />
   <!-- READING-BADGE:START -->
-  <img src="./assets/activity/reading-status.svg?v=c30144c28b" height="28" alt="between books , allegedly" />
+  <img src="./assets/activity/reading-status.svg?v=7858267644" height="28" alt="currently reading , probably" />
   <!-- READING-BADGE:END -->
 </div>
 
@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T08:31:05.586Z" format="relative" format-style="long" title="2026-12-22T08:31:05.586Z">6 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T15:11:07.584Z" format="relative" format-style="long" title="2026-12-22T15:11:07.584Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-22T15:21:23.299Z" format="relative" format-style="long" title="2026-12-22T15:21:23.299Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-22T15:21:23.526Z" format="relative" format-style="long" title="2026-12-22T15:21:23.526Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=f9b8a991f9" /><img src="./assets/activity/goodreads-current.svg?v=5c7a3cd1e3" width="100%" alt="between books... the next five-star read is in here somewhere." /></picture></a>
+<a href="https://www.goodreads.com/book/show/243806883-bat-eater"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=6138616252" /><img src="./assets/activity/goodreads-current.svg?v=671b177a69" width="100%" alt="currently reading Bat Eater" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=4de718043d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=13f98fa522" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
 

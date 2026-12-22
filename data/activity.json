@@ -1,6 +1,20 @@
 {
   "goodreads": {
-    "current": null,
+    "current": {
+      "bookId": "243806883",
+      "title": "Bat Eater",
+      "author": "Kylie Lee Baker",
+      "link": "https://www.goodreads.com/book/show/243806883-bat-eater",
+      "rating": 0,
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762840088i/243806883.jpg",
+      "pages": 336,
+      "averageRating": 4.05,
+      "published": "2026-01-08",
+      "dateAdded": "",
+      "readAt": "",
+      "review": "",
+      "readingSessionId": "d10a8965-ac45-4a59-897d-f4476991f2ec"
+    },
     "recent": [
       {
         "bookId": "221018153",
@@ -532,25 +546,22 @@
     "autoHidden": false
   },
   "betweenBooks": {
-    "startedAt": "2026-12-20T16:46:22.434Z",
-    "bookId": "221018153",
-    "mood": null,
     "picks": {
       "fine": 1,
       "good": 0
     }
   },
-  "updatedAt": "2026-12-22T08:31:05.586Z",
-  "lastSignalRenderAt": "2026-12-22T08:51:04.197Z",
+  "updatedAt": "2026-12-22T15:21:23.299Z",
+  "lastSignalRenderAt": "2026-12-22T15:21:23.299Z",
   "feedChecks": {
-    "checkedAt": "2026-12-22T15:11:07.584Z",
+    "checkedAt": "2026-12-22T15:21:23.526Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-22T15:11:07.584Z",
-        "lastSuccessAt": "2026-12-22T15:11:07.584Z",
-        "runId": "51091835900",
-        "shelfCheckedAt": "2026-12-22T15:11:07.584Z",
+        "checkedAt": "2026-12-22T15:21:23.526Z",
+        "lastSuccessAt": "2026-12-22T15:21:23.526Z",
+        "runId": "51094130420",
+        "shelfCheckedAt": "2026-12-22T15:21:23.526Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -560,17 +571,17 @@
           "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
           "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729"
         ],
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-22T15:11:07.584Z",
-        "lastSuccessAt": "2026-12-22T15:11:07.584Z",
+        "checkedAt": "2026-12-22T15:21:23.526Z",
+        "lastSuccessAt": "2026-12-22T15:21:23.526Z",
         "changed": false
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-22T15:11:07.584Z",
+        "checkedAt": "2026-12-22T15:21:23.526Z",
         "lastSuccessAt": "2026-12-22T04:00:46.452Z"
       },
       "instagram": {
@@ -597,6 +608,7 @@
       "221018153": "2026-12-21T16:50:40.223Z",
       "222369481": "2026-12-21T16:20:56.149Z",
       "240370688": "2026-12-21T16:20:56.149Z",
+      "243806883": "2026-12-22T15:20:56.171Z",
       "249246551": "2026-12-21T16:20:56.149Z"
     },
     "letterboxd": {
