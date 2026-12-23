@@ -170,7 +170,7 @@
         "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
         "review": "i lovee a good villain but we need another movie just for context… unless secret wars is a prequel we ain’t getting it",
         "watchedDate": "2026-12-19",
-        "releaseDate": "2026-12-15"
+        "releaseDate": "2026-12-16"
       },
       {
         "title": "The Hunger Games: Sunrise on the Reaping",
@@ -554,14 +554,14 @@
   "updatedAt": "2026-12-23T09:06:05.417Z",
   "lastSignalRenderAt": "2026-12-23T09:21:07.793Z",
   "feedChecks": {
-    "checkedAt": "2026-12-23T12:21:23.473Z",
+    "checkedAt": "2026-12-23T12:31:13.876Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-23T12:21:23.473Z",
-        "lastSuccessAt": "2026-12-23T12:21:23.473Z",
-        "runId": "51330715644",
-        "shelfCheckedAt": "2026-12-23T12:21:23.473Z",
+        "checkedAt": "2026-12-23T12:31:13.876Z",
+        "lastSuccessAt": "2026-12-23T12:31:13.876Z",
+        "runId": "51332621573",
+        "shelfCheckedAt": "2026-12-23T12:31:13.876Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -575,13 +575,13 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-23T12:21:23.473Z",
-        "lastSuccessAt": "2026-12-23T12:21:23.473Z",
-        "changed": false
+        "checkedAt": "2026-12-23T12:31:13.876Z",
+        "lastSuccessAt": "2026-12-23T12:31:13.876Z",
+        "changed": true
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-23T12:21:23.473Z",
+        "checkedAt": "2026-12-23T12:31:13.876Z",
         "lastSuccessAt": "2026-12-23T08:55:49.134Z"
       },
       "instagram": {
@@ -612,7 +612,7 @@
       "249246551": "2026-12-22T16:30:40.721Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/avengers-doomsday/": "2026-12-22T12:30:41.202Z",
+      "https://letterboxd.com/film/avengers-doomsday/": "2026-12-23T12:30:43.010Z",
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-22T17:30:34.004Z",
       "https://letterboxd.com/film/street-fighter-2026/": "2026-12-22T17:30:34.004Z",
       "https://letterboxd.com/film/clayface/": "2026-12-22T17:30:34.004Z"
