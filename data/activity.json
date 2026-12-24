@@ -536,8 +536,8 @@
   "instagram": {
     "username": "hnitch",
     "avatarHash": "1e93177416ec",
-    "lastAttemptAt": "2026-12-24T01:30:36.753Z",
-    "lastSuccessAt": "2026-12-23T01:29:52.781Z"
+    "lastAttemptAt": "2026-12-24T01:34:01.532Z",
+    "lastSuccessAt": "2026-12-24T01:34:01.532Z"
   },
   "musicStatus": {
     "enabled": true,
@@ -585,14 +585,15 @@
         "lastSuccessAt": "2026-12-23T23:50:55.686Z"
       },
       "instagram": {
-        "status": "delayed",
-        "checkedAt": "2026-12-24T01:31:06.958Z",
-        "lastSuccessAt": "2026-12-23T01:29:52.781Z"
+        "status": "ok",
+        "checkedAt": "2026-12-24T01:34:01.532Z",
+        "lastSuccessAt": "2026-12-24T01:34:01.532Z",
+        "changed": false
       }
     },
     "avatarRequest": {
-      "id": "51218901110",
-      "at": "2026-12-23T01:30:14.540Z",
+      "id": "51483537987",
+      "at": "2026-12-24T01:34:22.141Z",
       "status": "ok"
     },
     "musicRequest": {
