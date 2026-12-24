@@ -7,13 +7,19 @@
       "link": "https://www.goodreads.com/book/show/243806883-bat-eater",
       "rating": 0,
       "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762840088i/243806883.jpg",
-      "pages": 336,
+      "pages": 300,
       "averageRating": 4.05,
       "published": "2026-01-08",
       "dateAdded": "",
       "readAt": "",
       "review": "",
-      "readingSessionId": "d10a8965-ac45-4a59-897d-f4476991f2ec"
+      "readingSessionId": "d10a8965-ac45-4a59-897d-f4476991f2ec",
+      "progress": {
+        "page": 224,
+        "total": 300,
+        "percent": 75,
+        "source": "shortcut"
+      }
     },
     "recent": [
       {
@@ -551,17 +557,17 @@
       "good": 0
     }
   },
-  "updatedAt": "2026-12-24T05:16:07.588Z",
-  "lastSignalRenderAt": "2026-12-24T05:36:15.958Z",
+  "updatedAt": "2026-12-24T16:57:12.763Z",
+  "lastSignalRenderAt": "2026-12-24T16:57:12.763Z",
   "feedChecks": {
-    "checkedAt": "2026-12-24T16:51:19.856Z",
+    "checkedAt": "2026-12-24T16:57:13.013Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-24T16:51:19.856Z",
-        "lastSuccessAt": "2026-12-24T16:51:19.856Z",
-        "runId": "51628446503",
-        "shelfCheckedAt": "2026-12-24T16:51:19.856Z",
+        "checkedAt": "2026-12-24T16:57:13.013Z",
+        "lastSuccessAt": "2026-12-24T16:57:13.013Z",
+        "runId": "51629413671",
+        "shelfCheckedAt": "2026-12-24T16:57:13.013Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -571,17 +577,17 @@
           "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
           "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729"
         ],
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-24T16:51:19.856Z",
-        "lastSuccessAt": "2026-12-24T16:51:19.856Z",
+        "checkedAt": "2026-12-24T16:57:13.013Z",
+        "lastSuccessAt": "2026-12-24T16:57:13.013Z",
         "changed": false
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-24T16:51:19.856Z",
+        "checkedAt": "2026-12-24T16:57:13.013Z",
         "lastSuccessAt": "2026-12-24T05:05:46.180Z"
       },
       "instagram": {
@@ -605,7 +611,7 @@
   },
   "metadataChecks": {
     "goodreads": {
-      "221018153": "2026-12-23T16:55:42.588Z",
+      "221018153": "2026-12-24T16:56:45.148Z",
       "222369481": "2026-12-24T16:40:34.289Z",
       "240370688": "2026-12-24T16:40:34.289Z",
       "243806883": "2026-12-24T15:30:44.279Z",

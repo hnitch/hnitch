@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-24T05:16:07.588Z" format="relative" format-style="long" title="2026-12-24T05:16:07.588Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-24T16:51:19.856Z" format="relative" format-style="long" title="2026-12-24T16:51:19.856Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-24T16:57:12.763Z" format="relative" format-style="long" title="2026-12-24T16:57:12.763Z">just now</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-24T16:57:13.013Z" format="relative" format-style="long" title="2026-12-24T16:57:13.013Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/book/show/243806883-bat-eater"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=6138616252" /><img src="./assets/activity/goodreads-current.svg?v=671b177a69" width="100%" alt="currently reading Bat Eater" /></picture></a>
+<a href="https://www.goodreads.com/book/show/243806883-bat-eater"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=d89c58b115" /><img src="./assets/activity/goodreads-current.svg?v=d851fce81b" width="100%" alt="currently reading Bat Eater" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=4de718043d" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=13f98fa522" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
 
