@@ -542,7 +542,7 @@
   "instagram": {
     "username": "hnitch",
     "avatarHash": "1e93177416ec",
-    "lastAttemptAt": "2026-12-24T01:34:01.532Z",
+    "lastAttemptAt": "2026-12-25T01:40:35.136Z",
     "lastSuccessAt": "2026-12-24T01:34:01.532Z"
   },
   "musicStatus": {
@@ -560,14 +560,14 @@
   "updatedAt": "2026-12-25T00:50:36.979Z",
   "lastSignalRenderAt": "2026-12-25T01:10:39.727Z",
   "feedChecks": {
-    "checkedAt": "2026-12-25T01:30:37.455Z",
+    "checkedAt": "2026-12-25T01:40:37.305Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-25T01:30:37.455Z",
-        "lastSuccessAt": "2026-12-25T01:30:37.455Z",
-        "runId": "51702118276",
-        "shelfCheckedAt": "2026-12-25T01:30:37.455Z",
+        "checkedAt": "2026-12-25T01:40:37.305Z",
+        "lastSuccessAt": "2026-12-25T01:40:37.305Z",
+        "runId": "51703393849",
+        "shelfCheckedAt": "2026-12-25T01:40:37.305Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -581,19 +581,19 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-25T01:30:37.455Z",
-        "lastSuccessAt": "2026-12-25T01:30:37.455Z",
+        "checkedAt": "2026-12-25T01:40:37.305Z",
+        "lastSuccessAt": "2026-12-25T01:40:37.305Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-25T01:30:37.455Z",
-        "lastSuccessAt": "2026-12-25T01:30:37.455Z",
+        "checkedAt": "2026-12-25T01:40:37.305Z",
+        "lastSuccessAt": "2026-12-25T01:40:37.305Z",
         "changed": false
       },
       "instagram": {
-        "status": "cached",
-        "checkedAt": "2026-12-24T01:34:01.532Z",
+        "status": "delayed",
+        "checkedAt": "2026-12-25T01:40:37.305Z",
         "lastSuccessAt": "2026-12-24T01:34:01.532Z"
       }
     },
