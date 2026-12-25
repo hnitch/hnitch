@@ -1,7 +1,15 @@
 [
   {
-    "title": "The Darkness Bites Back",
+    "title": "Bat Eater",
     "index": 0,
+    "key": "258f5ef083c09585d68e954f49f29dd704fb002713ca07af96be6a0d5b631a8f",
+    "editable": false,
+    "labels": [],
+    "signoff": false
+  },
+  {
+    "title": "The Darkness Bites Back",
+    "index": 1,
     "key": "7042bcf24a3c02f583689f73710fe89f016c85fb4884a0a1de6c5d76a179e1eb",
     "editable": true,
     "labels": [
@@ -14,7 +22,7 @@
   },
   {
     "title": "Blood Over Bright Haven",
-    "index": 1,
+    "index": 2,
     "key": "53363fd2c9107540e98c6e8ada8a048faef07a8f964d1d6e9533c5361e79d01b",
     "editable": true,
     "labels": [
@@ -27,7 +35,7 @@
   },
   {
     "title": "Dangerous Impulses",
-    "index": 2,
+    "index": 3,
     "key": "a0aec38b7bf95ddc13d3e1dd840015d30da58cfbcb927ab1a7c1c1d234abd7c6",
     "editable": true,
     "labels": [
@@ -40,16 +48,10 @@
   },
   {
     "title": "Immortal Consequences",
-    "index": 3,
     "key": "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
-    "editable": true,
-    "labels": [
-      "adore olivier and emilio",
-      "a man who yearns earns",
-      "i need answers"
-    ],
-    "signoff": false,
-    "history": []
+    "offProfile": true,
+    "editable": false,
+    "labels": []
   },
   {
     "title": "Scorpion Deep",
