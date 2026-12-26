@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-26T16:40:42.599Z" format="relative" format-style="long" title="2026-12-26T16:40:42.599Z">13 minutes ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-26T16:54:36.021Z" format="relative" format-style="long" title="2026-12-26T16:54:36.021Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-26T17:00:42.978Z" format="relative" format-style="long" title="2026-12-26T17:00:42.978Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-26T17:00:43.265Z" format="relative" format-style="long" title="2026-12-26T17:00:43.265Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -38,7 +38,7 @@
 
 <a href="https://www.goodreads.com/review/show/8531186046"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=752a65a2cf" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=6e7749759b" width="100%" alt="Read: Bat Eater" /></picture></a>
 
-<a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=b3dd30c41c" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=13f98fa522" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
+<a href="https://www.goodreads.com/review/show/8965150717"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2-mobile.svg?v=03e4bdfae8" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-2.svg?v=665c4a3e4b" width="100%" alt="Read: The Darkness Bites Back" /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8912507648"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3-mobile.svg?v=24bd9b0548" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-3.svg?v=7c35751bf7" width="100%" alt="Read: Blood Over Bright Haven" /></picture></a>
 
