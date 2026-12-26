@@ -508,7 +508,8 @@
     "source": "apple-history",
     "playbackState": "recent",
     "isNowPlaying": false,
-    "observedAt": null
+    "observedAt": null,
+    "stale": true
   },
   "instagram": {
     "username": "hnitch",
@@ -531,17 +532,17 @@
       "good": 1
     }
   },
-  "updatedAt": "2026-12-26T17:00:42.978Z",
-  "lastSignalRenderAt": "2026-12-26T17:20:40.694Z",
+  "updatedAt": "2026-12-26T20:45:48.890Z",
+  "lastSignalRenderAt": "2026-12-26T20:45:48.890Z",
   "feedChecks": {
-    "checkedAt": "2026-12-26T20:35:28.467Z",
+    "checkedAt": "2026-12-26T20:45:49.278Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-26T20:35:28.467Z",
-        "lastSuccessAt": "2026-12-26T20:35:28.467Z",
-        "runId": "52005036681",
-        "shelfCheckedAt": "2026-12-26T20:35:28.467Z",
+        "checkedAt": "2026-12-26T20:45:49.278Z",
+        "lastSuccessAt": "2026-12-26T20:45:49.278Z",
+        "runId": "52006215874",
+        "shelfCheckedAt": "2026-12-26T20:45:49.278Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -556,15 +557,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-26T20:35:28.467Z",
-        "lastSuccessAt": "2026-12-26T20:35:28.467Z",
+        "checkedAt": "2026-12-26T20:45:49.278Z",
+        "lastSuccessAt": "2026-12-26T20:45:49.278Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-26T20:35:28.467Z",
-        "lastSuccessAt": "2026-12-26T20:35:28.467Z",
-        "changed": false
+        "checkedAt": "2026-12-26T20:45:49.278Z",
+        "lastSuccessAt": "2026-12-26T20:45:49.278Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
