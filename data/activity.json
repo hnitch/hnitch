@@ -534,14 +534,14 @@
   "updatedAt": "2026-12-26T17:00:42.978Z",
   "lastSignalRenderAt": "2026-12-26T17:20:40.694Z",
   "feedChecks": {
-    "checkedAt": "2026-12-26T17:30:35.877Z",
+    "checkedAt": "2026-12-26T17:40:42.921Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-26T17:30:35.877Z",
-        "lastSuccessAt": "2026-12-26T17:30:35.877Z",
-        "runId": "51982849034",
-        "shelfCheckedAt": "2026-12-26T17:30:35.877Z",
+        "checkedAt": "2026-12-26T17:40:42.921Z",
+        "lastSuccessAt": "2026-12-26T17:40:42.921Z",
+        "runId": "51984053034",
+        "shelfCheckedAt": "2026-12-26T17:40:42.921Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -556,14 +556,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-26T17:30:35.877Z",
-        "lastSuccessAt": "2026-12-26T17:30:35.877Z",
+        "checkedAt": "2026-12-26T17:40:42.921Z",
+        "lastSuccessAt": "2026-12-26T17:40:42.921Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2026-12-26T17:30:35.877Z",
-        "lastSuccessAt": "2026-12-26T17:30:35.877Z",
+        "checkedAt": "2026-12-26T17:40:42.921Z",
+        "lastSuccessAt": "2026-12-26T17:40:42.921Z",
         "changed": false
       },
       "instagram": {
@@ -594,9 +594,9 @@
     },
     "letterboxd": {
       "https://letterboxd.com/film/avengers-doomsday/": "2026-12-26T12:50:40.457Z",
-      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-25T17:40:36.113Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-25T17:40:36.113Z",
-      "https://letterboxd.com/film/clayface/": "2026-12-25T17:40:36.113Z"
+      "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-26T17:40:39.647Z",
+      "https://letterboxd.com/film/street-fighter-2026/": "2026-12-26T17:40:39.647Z",
+      "https://letterboxd.com/film/clayface/": "2026-12-26T17:40:39.647Z"
     }
   }
 }
