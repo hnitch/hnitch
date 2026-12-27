@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-26T20:45:48.890Z" format="relative" format-style="long" title="2026-12-26T20:45:48.890Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-27T08:25:39.518Z" format="relative" format-style="long" title="2026-12-27T08:25:39.518Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-26T20:45:48.890Z" format="relative" format-style="long" title="2026-12-26T20:45:48.890Z">11 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2026-12-27T08:35:41.934Z" format="relative" format-style="long" title="2026-12-27T08:35:41.934Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -34,7 +34,7 @@
 
 <br/>
 
-<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=5cd6e39728" /><img src="./assets/activity/goodreads-current.svg?v=756eeaf7ef" width="100%" alt="between books... nothing to read. apparently." /></picture></a>
+<a href="https://www.goodreads.com/user/show/178629903"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-current-mobile.svg?v=cce93f3783" /><img src="./assets/activity/goodreads-current.svg?v=b4af6b4022" width="100%" alt="between books... perhaps buying another one will help." /></picture></a>
 
 <a href="https://www.goodreads.com/review/show/8531186046"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1-mobile.svg?v=752a65a2cf" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/goodreads-1.svg?v=6e7749759b" width="100%" alt="Read: Bat Eater" /></picture></a>
 
