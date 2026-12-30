@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-29T17:44:31.175Z" format="relative" format-style="long" title="2026-12-29T17:44:31.175Z">6 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-30T00:30:40.477Z" format="relative" format-style="long" title="2026-12-30T00:30:40.477Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2026-12-29T17:44:31.175Z" format="relative" format-style="long" title="2026-12-29T17:44:31.175Z">6 hours ago</relative-time><br/><br/><img src="./assets/signal-delayed.svg?v=3.10.0" height="8" alt="" /> <span title="Apple Music delayed">feeds checked</span> · <relative-time datetime="2026-12-30T00:40:39.639Z" format="relative" format-style="long" title="2026-12-30T00:40:39.639Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
