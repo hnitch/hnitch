@@ -534,14 +534,14 @@
   "updatedAt": "2026-12-30T17:15:39.781Z",
   "lastSignalRenderAt": "2026-12-30T17:35:36.218Z",
   "feedChecks": {
-    "checkedAt": "2026-12-31T12:55:43.054Z",
+    "checkedAt": "2026-12-31T13:05:50.797Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2026-12-31T12:55:43.054Z",
-        "lastSuccessAt": "2026-12-31T12:55:43.054Z",
-        "runId": "52968409165",
-        "shelfCheckedAt": "2026-12-31T12:55:43.054Z",
+        "checkedAt": "2026-12-31T13:05:50.797Z",
+        "lastSuccessAt": "2026-12-31T13:05:50.797Z",
+        "runId": "52969824358",
+        "shelfCheckedAt": "2026-12-31T13:05:50.797Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -556,13 +556,13 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2026-12-31T12:55:43.054Z",
-        "lastSuccessAt": "2026-12-31T12:55:43.054Z",
+        "checkedAt": "2026-12-31T13:05:50.797Z",
+        "lastSuccessAt": "2026-12-31T13:05:50.797Z",
         "changed": false
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2026-12-31T12:55:43.054Z",
+        "checkedAt": "2026-12-31T13:05:50.797Z",
         "lastSuccessAt": "2026-12-29T17:35:39.684Z"
       },
       "instagram": {
@@ -592,7 +592,7 @@
       "249246551": "2026-12-30T16:55:37.288Z"
     },
     "letterboxd": {
-      "https://letterboxd.com/film/avengers-doomsday/": "2026-12-30T13:05:35.046Z",
+      "https://letterboxd.com/film/avengers-doomsday/": "2026-12-31T13:05:48.466Z",
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2026-12-30T17:55:38.951Z",
       "https://letterboxd.com/film/street-fighter-2026/": "2026-12-30T17:55:38.951Z",
       "https://letterboxd.com/film/clayface/": "2026-12-30T17:55:38.951Z"
