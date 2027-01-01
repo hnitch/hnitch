@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-01T17:05:37.775Z" format="relative" format-style="long" title="2027-01-01T17:05:37.775Z">50 minutes ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-01T17:55:38.851Z" format="relative" format-style="long" title="2027-01-01T17:55:38.851Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-01T17:05:37.775Z" format="relative" format-style="long" title="2027-01-01T17:05:37.775Z">59 minutes ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-01T18:05:36.983Z" format="relative" format-style="long" title="2027-01-01T18:05:36.983Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
