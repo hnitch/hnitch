@@ -88,7 +88,7 @@
         "rating": 3,
         "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1773394734i/249246551.jpg",
         "pages": 341,
-        "averageRating": 4.19,
+        "averageRating": 4.18,
         "published": "2026-11-03",
         "dateAdded": "",
         "readAt": "December 13, 2026 22:10",
@@ -542,17 +542,17 @@
       "good": 1
     }
   },
-  "updatedAt": "2027-01-01T09:40:39.870Z",
-  "lastSignalRenderAt": "2027-01-01T10:00:58.273Z",
+  "updatedAt": "2027-01-01T17:05:37.775Z",
+  "lastSignalRenderAt": "2027-01-01T17:05:37.775Z",
   "feedChecks": {
-    "checkedAt": "2027-01-01T16:55:39.401Z",
+    "checkedAt": "2027-01-01T17:05:37.965Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2027-01-01T16:55:39.401Z",
-        "lastSuccessAt": "2027-01-01T16:55:39.401Z",
-        "runId": "53169244474",
-        "shelfCheckedAt": "2027-01-01T16:55:39.401Z",
+        "checkedAt": "2027-01-01T17:05:37.965Z",
+        "lastSuccessAt": "2027-01-01T17:05:37.965Z",
+        "runId": "53170458194",
+        "shelfCheckedAt": "2027-01-01T17:05:37.965Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -562,18 +562,18 @@
           "53363fd2c9107540e98c6e8ada8a048faef07a8f964d1d6e9533c5361e79d01b",
           "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510"
         ],
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2027-01-01T16:55:39.401Z",
-        "lastSuccessAt": "2027-01-01T16:55:39.401Z",
+        "checkedAt": "2027-01-01T17:05:37.965Z",
+        "lastSuccessAt": "2027-01-01T17:05:37.965Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2027-01-01T16:55:39.401Z",
-        "lastSuccessAt": "2027-01-01T16:55:39.401Z",
+        "checkedAt": "2027-01-01T17:05:37.965Z",
+        "lastSuccessAt": "2027-01-01T17:05:37.965Z",
         "changed": false
       },
       "instagram": {
@@ -598,9 +598,9 @@
   "metadataChecks": {
     "goodreads": {
       "221018153": "2026-12-31T17:25:38.420Z",
-      "222369481": "2026-12-31T16:55:40.947Z",
+      "222369481": "2027-01-01T17:05:34.926Z",
       "243806883": "2027-01-01T16:15:31.315Z",
-      "249246551": "2026-12-31T16:55:40.947Z",
+      "249246551": "2027-01-01T17:05:34.926Z",
       "268138733": "2027-01-01T07:20:36.712Z"
     },
     "letterboxd": {
