@@ -1,6 +1,20 @@
 {
   "goodreads": {
-    "current": null,
+    "current": {
+      "bookId": "268138733",
+      "title": "Ruinous Ends",
+      "author": "I.V. Marie",
+      "link": "https://www.goodreads.com/book/show/268138733-ruinous-ends",
+      "rating": 0,
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1796292446i/268138733.jpg",
+      "pages": 421,
+      "averageRating": 3.99,
+      "published": "2026-11-01",
+      "dateAdded": "",
+      "readAt": "",
+      "review": "",
+      "readingSessionId": "8fbe2b84-eea2-45fc-aeb2-47864da36b66"
+    },
     "recent": [
       {
         "bookId": "243806883",
@@ -523,25 +537,22 @@
     "autoHidden": false
   },
   "betweenBooks": {
-    "startedAt": "2026-12-25T08:35:39.802Z",
-    "bookId": "243806883",
-    "mood": null,
     "picks": {
       "fine": 1,
       "good": 1
     }
   },
-  "updatedAt": "2026-12-31T17:25:40.067Z",
-  "lastSignalRenderAt": "2026-12-31T17:45:37.150Z",
+  "updatedAt": "2027-01-01T07:20:36.808Z",
+  "lastSignalRenderAt": "2027-01-01T07:20:36.808Z",
   "feedChecks": {
-    "checkedAt": "2027-01-01T07:10:34.595Z",
+    "checkedAt": "2027-01-01T07:20:37.684Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2027-01-01T07:10:34.595Z",
-        "lastSuccessAt": "2027-01-01T07:10:34.595Z",
-        "runId": "53105051479",
-        "shelfCheckedAt": "2027-01-01T07:10:34.595Z",
+        "checkedAt": "2027-01-01T07:20:37.684Z",
+        "lastSuccessAt": "2027-01-01T07:20:37.684Z",
+        "runId": "53106121847",
+        "shelfCheckedAt": "2027-01-01T07:20:37.684Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -552,17 +563,17 @@
           "c8efa33ee8b07e8c601f16ef9581d5778639eda2a7147421dc829e00bc579510",
           "8bc0f87aa896e20cd4b34eb3bdca91b6d15473f1c27cd0f8d5eefec80e98a729"
         ],
-        "changed": false
+        "changed": true
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2027-01-01T07:10:34.595Z",
-        "lastSuccessAt": "2027-01-01T07:10:34.595Z",
+        "checkedAt": "2027-01-01T07:20:37.684Z",
+        "lastSuccessAt": "2027-01-01T07:20:37.684Z",
         "changed": false
       },
       "appleMusic": {
         "status": "delayed",
-        "checkedAt": "2027-01-01T07:10:34.595Z",
+        "checkedAt": "2027-01-01T07:20:37.684Z",
         "lastSuccessAt": "2026-12-29T17:35:39.684Z"
       },
       "instagram": {
@@ -589,7 +600,8 @@
       "221018153": "2026-12-31T17:25:38.420Z",
       "222369481": "2026-12-31T16:55:40.947Z",
       "243806883": "2026-12-31T16:06:01.431Z",
-      "249246551": "2026-12-31T16:55:40.947Z"
+      "249246551": "2026-12-31T16:55:40.947Z",
+      "268138733": "2027-01-01T07:20:36.712Z"
     },
     "letterboxd": {
       "https://letterboxd.com/film/avengers-doomsday/": "2026-12-31T13:05:48.466Z",
