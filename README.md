@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-01T08:00:37.425Z" format="relative" format-style="long" title="2027-01-01T08:00:37.425Z">1 hour ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-01T09:30:38.521Z" format="relative" format-style="long" title="2027-01-01T09:30:38.521Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-01T09:40:39.870Z" format="relative" format-style="long" title="2027-01-01T09:40:39.870Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-01T09:40:40.180Z" format="relative" format-style="long" title="2027-01-01T09:40:40.180Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -64,7 +64,7 @@
 <!-- APPLE-MUSIC-FEED:START -->
 <br/>
 
-<a href="https://music.apple.com/profile/hnitch"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=da0b1d3f1b" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=dfc17870f1" width="100%" alt="last played brand new chanel$ by Slayyyter" /></picture></a>
+<a href="https://music.apple.com/us/album/highlight/6780548049?i=6780548397&amp;uo=4"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music-mobile.svg?v=6da8966360" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/apple-music.svg?v=fab428af77" width="100%" alt="last played Highlight by ENHYPEN" /></picture></a>
 <!-- APPLE-MUSIC-FEED:END -->
 
 <br/>

@@ -514,10 +514,10 @@
     ]
   },
   "appleMusic": {
-    "title": "brand new chanel$",
-    "artist": "Slayyyter",
-    "album": "album metadata not listed",
-    "link": "https://music.apple.com/profile/hnitch",
+    "title": "Highlight",
+    "artist": "ENHYPEN",
+    "album": "THE SIN : BLISS - EP",
+    "link": "https://music.apple.com/us/album/highlight/6780548049?i=6780548397&uo=4",
     "duration": 0,
     "source": "apple-history",
     "playbackState": "recent",
@@ -533,7 +533,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "trackSince": "2027-01-01T08:00:37.425Z",
+    "trackSince": "2027-01-01T09:40:39.870Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -542,17 +542,17 @@
       "good": 1
     }
   },
-  "updatedAt": "2027-01-01T08:00:37.425Z",
-  "lastSignalRenderAt": "2027-01-01T08:20:46.241Z",
+  "updatedAt": "2027-01-01T09:40:39.870Z",
+  "lastSignalRenderAt": "2027-01-01T09:40:39.870Z",
   "feedChecks": {
-    "checkedAt": "2027-01-01T09:30:38.521Z",
+    "checkedAt": "2027-01-01T09:40:40.180Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2027-01-01T09:30:38.521Z",
-        "lastSuccessAt": "2027-01-01T09:30:38.521Z",
-        "runId": "53119564699",
-        "shelfCheckedAt": "2027-01-01T09:30:38.521Z",
+        "checkedAt": "2027-01-01T09:40:40.180Z",
+        "lastSuccessAt": "2027-01-01T09:40:40.180Z",
+        "runId": "53120631695",
+        "shelfCheckedAt": "2027-01-01T09:40:40.180Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -567,15 +567,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2027-01-01T09:30:38.521Z",
-        "lastSuccessAt": "2027-01-01T09:30:38.521Z",
+        "checkedAt": "2027-01-01T09:40:40.180Z",
+        "lastSuccessAt": "2027-01-01T09:40:40.180Z",
         "changed": false
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2027-01-01T09:30:38.521Z",
-        "lastSuccessAt": "2027-01-01T09:30:38.521Z",
-        "changed": false
+        "checkedAt": "2027-01-01T09:40:40.180Z",
+        "lastSuccessAt": "2027-01-01T09:40:40.180Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
