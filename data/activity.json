@@ -514,13 +514,13 @@
     ]
   },
   "appleMusic": {
-    "title": "waiting for a listening update",
-    "artist": "no verified playback available",
-    "album": "",
+    "title": "brand new chanel$",
+    "artist": "Slayyyter",
+    "album": "album metadata not listed",
     "link": "https://music.apple.com/profile/hnitch",
     "duration": 0,
-    "source": "unavailable",
-    "playbackState": "unknown",
+    "source": "apple-history",
+    "playbackState": "recent",
     "isNowPlaying": false,
     "observedAt": null
   },
@@ -533,7 +533,7 @@
   "musicStatus": {
     "enabled": true,
     "autoHide": false,
-    "outageSince": "2026-12-29T17:44:31.175Z",
+    "trackSince": "2027-01-01T08:00:37.425Z",
     "autoHidden": false
   },
   "betweenBooks": {
@@ -542,17 +542,17 @@
       "good": 1
     }
   },
-  "updatedAt": "2027-01-01T07:20:36.808Z",
-  "lastSignalRenderAt": "2027-01-01T07:40:36.526Z",
+  "updatedAt": "2027-01-01T08:00:37.425Z",
+  "lastSignalRenderAt": "2027-01-01T08:00:37.425Z",
   "feedChecks": {
-    "checkedAt": "2027-01-01T07:50:37.501Z",
+    "checkedAt": "2027-01-01T08:00:38.229Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2027-01-01T07:50:37.501Z",
-        "lastSuccessAt": "2027-01-01T07:50:37.501Z",
-        "runId": "53109207560",
-        "shelfCheckedAt": "2027-01-01T07:50:37.501Z",
+        "checkedAt": "2027-01-01T08:00:38.229Z",
+        "lastSuccessAt": "2027-01-01T08:00:38.229Z",
+        "runId": "53110190338",
+        "shelfCheckedAt": "2027-01-01T08:00:38.229Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -567,14 +567,15 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2027-01-01T07:50:37.501Z",
-        "lastSuccessAt": "2027-01-01T07:50:37.501Z",
+        "checkedAt": "2027-01-01T08:00:38.229Z",
+        "lastSuccessAt": "2027-01-01T08:00:38.229Z",
         "changed": false
       },
       "appleMusic": {
-        "status": "delayed",
-        "checkedAt": "2027-01-01T07:50:37.501Z",
-        "lastSuccessAt": "2026-12-29T17:35:39.684Z"
+        "status": "ok",
+        "checkedAt": "2027-01-01T08:00:38.229Z",
+        "lastSuccessAt": "2027-01-01T08:00:38.229Z",
+        "changed": true
       },
       "instagram": {
         "status": "cached",
