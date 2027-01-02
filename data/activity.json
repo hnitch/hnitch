@@ -153,6 +153,17 @@
   "letterboxd": {
     "recent": [
       {
+        "title": "Jumanji: Open World",
+        "year": "2026",
+        "rating": 2.5,
+        "liked": false,
+        "link": "https://letterboxd.com/hnitch/film/jumanji-open-world/",
+        "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/4/5/2/0/5/1145205-jumanji-open-world-0-600-0-900-crop.jpg?v=af212eb3b5",
+        "review": "",
+        "watchedDate": "2027-01-02",
+        "releaseDate": "2026-12-23"
+      },
+      {
         "title": "Avengers: Doomsday",
         "year": "2026",
         "rating": 3,
@@ -191,20 +202,15 @@
         "review": "",
         "watchedDate": "2026-10-25",
         "releaseDate": "2026-10-14"
-      },
-      {
-        "title": "Clayface",
-        "year": "2026",
-        "rating": 4,
-        "liked": false,
-        "link": "https://letterboxd.com/hnitch/film/clayface/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-600-0-900-crop.jpg?v=eb305849d5",
-        "review": "trust dc to make a good villain origin story ( ALSO BODY HORROR IS SO BACK !! )",
-        "watchedDate": "2026-10-24",
-        "releaseDate": "2026-10-21"
       }
     ],
     "history": [
+      {
+        "link": "https://letterboxd.com/hnitch/film/jumanji-open-world/",
+        "date": "2027-01-02",
+        "firstWatch": true,
+        "rating": 2.5
+      },
       {
         "link": "https://letterboxd.com/hnitch/film/avengers-doomsday/",
         "date": "2026-12-19",
@@ -543,17 +549,17 @@
       "good": 1
     }
   },
-  "updatedAt": "2027-01-02T09:45:40.771Z",
-  "lastSignalRenderAt": "2027-01-02T10:05:57.786Z",
+  "updatedAt": "2027-01-02T13:55:36.783Z",
+  "lastSignalRenderAt": "2027-01-02T13:55:36.783Z",
   "feedChecks": {
-    "checkedAt": "2027-01-02T13:45:39.864Z",
+    "checkedAt": "2027-01-02T13:55:36.975Z",
     "sources": {
       "goodreads": {
         "status": "ok",
-        "checkedAt": "2027-01-02T13:45:39.864Z",
-        "lastSuccessAt": "2027-01-02T13:45:39.864Z",
-        "runId": "53305749767",
-        "shelfCheckedAt": "2027-01-02T13:45:39.864Z",
+        "checkedAt": "2027-01-02T13:55:36.975Z",
+        "lastSuccessAt": "2027-01-02T13:55:36.975Z",
+        "runId": "53306835443",
+        "shelfCheckedAt": "2027-01-02T13:55:36.975Z",
         "confirmed": false,
         "shelfSource": "shelf-widget",
         "observedReviews": [
@@ -567,14 +573,14 @@
       },
       "letterboxd": {
         "status": "ok",
-        "checkedAt": "2027-01-02T13:45:39.864Z",
-        "lastSuccessAt": "2027-01-02T13:45:39.864Z",
-        "changed": false
+        "checkedAt": "2027-01-02T13:55:36.975Z",
+        "lastSuccessAt": "2027-01-02T13:55:36.975Z",
+        "changed": true
       },
       "appleMusic": {
         "status": "ok",
-        "checkedAt": "2027-01-02T13:45:39.864Z",
-        "lastSuccessAt": "2027-01-02T13:45:39.864Z",
+        "checkedAt": "2027-01-02T13:55:36.975Z",
+        "lastSuccessAt": "2027-01-02T13:55:36.975Z",
         "changed": false
       },
       "instagram": {
@@ -605,10 +611,10 @@
       "268138733": "2027-01-02T07:30:33.289Z"
     },
     "letterboxd": {
+      "https://letterboxd.com/film/jumanji-open-world/": "2027-01-02T13:55:31.550Z",
       "https://letterboxd.com/film/avengers-doomsday/": "2027-01-02T13:15:43.973Z",
       "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/": "2027-01-01T18:15:51.690Z",
-      "https://letterboxd.com/film/street-fighter-2026/": "2027-01-01T18:15:51.690Z",
-      "https://letterboxd.com/film/clayface/": "2027-01-01T18:15:51.690Z"
+      "https://letterboxd.com/film/street-fighter-2026/": "2027-01-01T18:15:51.690Z"
     }
   }
 }

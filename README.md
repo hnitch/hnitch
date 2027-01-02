@@ -23,7 +23,7 @@
 
 <div align="center">
   <!-- PROFILE-FRESHNESS:START -->
-  <kbd><img src="./assets/signal-idle.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-02T09:45:40.771Z" format="relative" format-style="long" title="2027-01-02T09:45:40.771Z">3 hours ago</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-02T13:45:39.864Z" format="relative" format-style="long" title="2027-01-02T13:45:39.864Z">just now</relative-time></kbd>
+  <kbd><img src="./assets/signal-fresh.svg?v=3.7.0" height="10" alt="" /> last signal received (content change) · <relative-time datetime="2027-01-02T13:55:36.783Z" format="relative" format-style="long" title="2027-01-02T13:55:36.783Z">just now</relative-time><br/><br/><img src="./assets/signal-fresh.svg?v=3.10.0" height="8" alt="" /> <span title="Scheduled feeds; Discord presence refreshes separately. Checks do not guarantee upstream data is real-time.">feeds checked</span> · <relative-time datetime="2027-01-02T13:55:36.975Z" format="relative" format-style="long" title="2027-01-02T13:55:36.975Z">just now</relative-time></kbd>
   <!-- PROFILE-FRESHNESS:END -->
 </div>
 
@@ -52,13 +52,13 @@
 
 <br/>
 
-<a href="https://letterboxd.com/hnitch/film/avengers-doomsday/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=220a9427cc" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=12df3f46a5" width="100%" alt="Watched: Avengers: Doomsday" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/jumanji-open-world/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1-mobile.svg?v=d7fe85253a" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-1.svg?v=0c45dd4395" width="100%" alt="Watched: Jumanji: Open World" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2-mobile.svg?v=57e46362b2" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2.svg?v=1c65436cde" width="100%" alt="Watched: The Hunger Games: Sunrise on the Reaping" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/avengers-doomsday/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2-mobile.svg?v=ee871f4440" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-2.svg?v=12df3f46a5" width="100%" alt="Watched: Avengers: Doomsday" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/street-fighter-2026/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3-mobile.svg?v=873c68f1d7" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3.svg?v=742150a179" width="100%" alt="Watched: Street Fighter" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/the-hunger-games-sunrise-on-the-reaping/1/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3-mobile.svg?v=8f0b32e05c" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-3.svg?v=1c65436cde" width="100%" alt="Watched: The Hunger Games: Sunrise on the Reaping" /></picture></a>
 
-<a href="https://letterboxd.com/hnitch/film/clayface/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4-mobile.svg?v=36ea6d1572" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4.svg?v=43b4337066" width="100%" alt="Watched: Clayface" /></picture></a>
+<a href="https://letterboxd.com/hnitch/film/street-fighter-2026/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4-mobile.svg?v=a184cfa115" /><img src="https://raw.githubusercontent.com/hnitch/hnitch/main/assets/activity/letterboxd-4.svg?v=742150a179" width="100%" alt="Watched: Street Fighter" /></picture></a>
 <!-- LETTERBOXD-FEED:END -->
 
 <!-- APPLE-MUSIC-FEED:START -->
